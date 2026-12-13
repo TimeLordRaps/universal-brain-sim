@@ -29,9 +29,9 @@ def main() -> int:
     for i, item in enumerate(cab["parcels"]):
         parcels.append({
             "id": i,
-            "name": item.get("parcel", f"Glasser_{i}"),
+            "name": item.get("glasser_label", f"Glasser_{i}"),
             "hemi": "L" if i < 180 else "R",
-            "net": item.get("network_name", f"Net_{item.get('network_id', 0)}"),
+            "net": item.get("network", f"Net_{item.get('network_id', 0)}"),
             "xyz": [round(float(x), 1) for x in centroids[i]],
         })
     for j in range(360, 407):
