@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Brain Sim — Client-Side Connectome Simulator</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #10b981;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-left: 1rem;
+      font-size: 0.9rem;
+    }
+    .links a:hover { text-decoration: underline; }
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      margin-top: 0.9rem;
+    }
+    label:first-child { margin-top: 0; }
+    select, input, button {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    button {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    button:hover { filter: brightness(1.08); }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .stat {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem;
+    }
+    .stat .k { font-size: 0.75rem; color: var(--muted); }
+    .stat .v { font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+    .viz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 1100px) {
+      .viz-grid { grid-template-columns: 1fr; }
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      background: #070b14;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: crosshair;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 0.45rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      background: #1e293b;
+      color: var(--accent);
+    }
+    .homo-row { background: rgba(16, 185, 129, 0.12); }
+    footer {
+      max-width: 1280px;
+      margin: 0 auto 2rem;
+      padding: 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Universal Brain Sim — Client-Side 407-Region Connectome Simulator</h1>
+      <p>Zero-SGD operator extracted from frozen Meta FAIR <code>facebook/universal-brain-*</code> weights · Runs 100% in your browser</p>
+    </div>
+    <div class="links">
+      <a href="https://github.com/TimeLordRaps/universal-brain-sim" target="_blank">GitHub</a>
+      <a href="https://huggingface.co/TimeLordRaps/universal-brain-sim" target="_blank">Hugging Face</a>
+      <a href="https://huggingface.co/TimeLordRaps/universal-brain-sim/blob/main/universal_brain_sim.pdf" target="_blank">Paper (PDF)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <label for="modelSelect">Connectome Operator (<code>top_k=32, ||A||₂=0.50</code>)</label>
+      <select id="modelSelect">
+        <option value="hybrid_ensemble">hybrid_ensemble (4-scale raw + up_proj)</option>
+        <option value="base">base (off_diag, 85M)</option>
+      </select>
+
+      <label for="modeSelect">Simulation Mode</label>
+      <select id="modeSelect">
+        <option value="stim">Focal Stimulation (x_{t+1} = u₀ + A x_t)</option>
+        <option value="lesion">Virtual Lesion Diaschisis (Δx under drive)</option>
+      </select>
+
+      <label for="parcelSelect">Target Parcel (or click on brain map)</label>
+      <select id="parcelSelect"></select>
+
+      <label for="stepsInput">Simulation Steps (20 = near fixed point)</label>
+      <input id="stepsInput" type="number" min="1" max="100" value="20" />
+
+      <button id="runBtn">Run Simulation</button>
+
+      <div class="stats">
+        <div class="stat"><div class="k">Browser Latency</div><div class="v" id="statTime">—</div></div>
+        <div class="stat"><div class="k">Contralateral Homolog</div><div class="v" id="statHomo">—</div></div>
+        <div class="stat"><div class="k">Homolog Rank (/180)</div><div class="v" id="statRank">—</div></div>
+        <div class="stat"><div class="k">Target Network</div><div class="v" id="statNet">—</div></div>
+      </div>
+    </section>
+
+    <section class="viz-grid">
+      <div class="card">
+        <h3 style="margin:0 0 0.75rem;font-size:1rem;">Axial MNI Brain Map (360 Glasser Parcels)</h3>
+        <canvas id="brainCanvas" width="520" height="520"></canvas>
+        <p style="margin:0.5rem 0 0;color:var(--muted);font-size:0.8rem;">
+          Click any parcel to stimulate/lesion it. Cyan ring = target parcel; Green ring = contralateral homolog.
+        </p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 0.75rem;font-size:1rem;">Top 14 Responding Regions</h3>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Parcel</th><th>Hemi</th><th>CAB-NP Network</th><th>Response</th></tr>
+          </thead>
+          <tbody id="topTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Provenance & License:</strong> Code is Apache-2.0; derived connectome operators from <code>facebook/universal-brain-*</code> are CC-BY-NC-4.0 (non-commercial research only). Building on weight-compiled neural execution (RASP / Tracr / looped transformers), this simulator extracts an empirical connectome operator with zero SGD. Not validated for clinical or surgical use.
+  </footer>
+
+  <script>
+    let DATA = null;
+    let ADJ = {};
+    let LAST_RESP = null;
+    let TARGET_ID = 0;
+
+    function buildAdj(edges, n) {
+      const adj = Array.from({ length: n }, () => []);
+      for (const [i, j, w] of edges) {
+        adj[i].push([j, w]);
+        adj[j].push([i, w]);
+      }
+      return adj;
+    }
+
+    function runSteps(adj, u0, steps, lesionIdx = -1) {
+      const n = adj.length;
+      let x = new Float64Array(n);
+      let next = new Float64Array(n);
+      for (let s = 0; s < steps; s++) {
+        for (let i = 0; i < n; i++) {
+          if (i === lesionIdx) { next[i] = 0; continue; }
+          let acc = u0[i];
+          const nbrs = adj[i];
+          for (let k = 0; k < nbrs.length; k++) {
+            const [j, w] = nbrs[k];
+            if (j !== lesionIdx) acc += w * x[j];
+          }
+          next[i] = acc;
+        }
+        const tmp = x; x = next; next = tmp;
+      }
+      return x;
+    }
+
+    function simulate() {
+      if (!DATA) return;
+      const modelKey = document.getElementById("modelSelect").value;
+      const mode = document.getElementById("modeSelect").value;
+      TARGET_ID = parseInt(document.getElementById("parcelSelect").value, 10);
+      const steps = Math.max(1, Math.min(100, parseInt(document.getElementById("stepsInput").value, 10) || 20));
+      const adj = ADJ[modelKey];
+      const n = DATA.n_regions;
+
+      const t0 = performance.now();
+      let resp;
+      if (mode === "stim") {
+        const u0 = new Float64Array(n);
+        u0[TARGET_ID] = 1.0;
+        resp = runSteps(adj, u0, steps, -1);
+      } else {
+        const u0 = new Float64Array(n);
+        u0.fill(0.1);
+        const intact = runSteps(adj, u0, steps, -1);
+        const lesioned = runSteps(adj, u0, steps, TARGET_ID);
+        resp = new Float64Array(n);
+        for (let i = 0; i < n; i++) resp[i] = Math.abs(intact[i] - lesioned[i]);
+      }
+      const dt = performance.now() - t0;
+      LAST_RESP = resp;
+
+      const parcel = DATA.parcels[TARGET_ID];
+      const homoId = TARGET_ID < 180 ? TARGET_ID + 180 : (TARGET_ID < 360 ? TARGET_ID - 180 : -1);
+      document.getElementById("statTime").textContent = dt.toFixed(2) + " ms";
+      document.getElementById("statNet").textContent = parcel.net;
+
+      if (homoId >= 0) {
+        const hemiStart = TARGET_ID < 180 ? 180 : 0;
+        const homoScore = Math.abs(resp[homoId]);
+        let rank = 1;
+        for (let i = hemiStart; i < hemiStart + 180; i++) {
+          if (i !== homoId && Math.abs(resp[i]) > homoScore) rank++;
+        }
+        document.getElementById("statHomo").textContent = DATA.parcels[homoId].name;
+        document.getElementById("statRank").textContent = `${rank} / 180`;
+      } else {
+        document.getElementById("statHomo").textContent = "Subcortical";
+        document.getElementById("statRank").textContent = "—";
+      }
+
+      const items = [];
+      for (let i = 0; i < n; i++) {
+        if (i === TARGET_ID) continue;
+        items.push({ id: i, val: resp[i], abs: Math.abs(resp[i]) });
+      }
+      items.sort((a, b) => b.abs - a.abs);
+
+      const tbody = document.getElementById("topTable");
+      tbody.innerHTML = items.slice(0, 14).map((it, idx) => {
+        const p = DATA.parcels[it.id];
+        const isHomo = it.id === homoId;
+        return `<tr class="${isHomo ? "homo-row" : ""}">
+          <td>${idx + 1}</td>
+          <td>${p.name}${isHomo ? " ★" : ""}</td>
+          <td>${p.hemi}</td>
+          <td><span class="badge">${p.net}</span></td>
+          <td>${it.val >= 0 ? "+" : ""}${it.val.toFixed(4)}</td>
+        </tr>`;
+      }).join("");
+
+      drawBrain(resp, TARGET_ID, homoId);
+    }
+
+    function drawBrain(resp, targetId, homoId) {
+      const canvas = document.getElementById("brainCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      let maxAbs = 1e-6;
+      for (let i = 0; i < 360; i++) {
+        if (i !== targetId) maxAbs = Math.max(maxAbs, Math.abs(resp[i]));
+      }
+
+      const mapX = (x) => W / 2 + x * 2.55;
+      const mapY = (y) => H / 2 - y * 2.15 + 35;
+
+      for (let i = 0; i < 360; i++) {
+        const xyz = DATA.parcels[i].xyz;
+        if (!xyz) continue;
+        const px = mapX(xyz[0]);
+        const py = mapY(xyz[1]);
+        const norm = Math.min(1, Math.abs(resp[i]) / maxAbs);
+        const r = 3.5 + norm * 5.5;
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        if (i === targetId) {
+          ctx.fillStyle = "#38bdf8";
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+        } else if (i === homoId) {
+          ctx.fillStyle = "#10b981";
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = "#a7f3d0";
+          ctx.stroke();
+        } else {
+          const alpha = 0.25 + 0.75 * norm;
+          ctx.fillStyle = resp[i] >= 0 ? `rgba(245, 158, 11, ${alpha})` : `rgba(99, 102, 241, ${alpha})`;
+          ctx.fill();
+        }
+      }
+    }
+
+    async function init() {
+      const res = await fetch("connectome_data.json");
+      DATA = await res.json();
+      ADJ.base = buildAdj(DATA.models.base, DATA.n_regions);
+      ADJ.hybrid_ensemble = buildAdj(DATA.models.hybrid_ensemble, DATA.n_regions);
+
+      const sel = document.getElementById("parcelSelect");
+      sel.innerHTML = DATA.parcels.map(p =>
+        `<option value="${p.id}">[${p.hemi}] ${p.name} (${p.net})</option>`
+      ).join("");
+
+      document.getElementById("runBtn").addEventListener("click", simulate);
+      document.getElementById("modelSelect").addEventListener("change", simulate);
+      document.getElementById("modeSelect").addEventListener("change", simulate);
+      document.getElementById("parcelSelect").addEventListener("change", simulate);
+
+      document.getElementById("brainCanvas").addEventListener("click", (ev) => {
+        const canvas = ev.target;
+        const rect = canvas.getBoundingClientRect();
+        const cx = (ev.clientX - rect.left) * (canvas.width / rect.width);
+        const cy = (ev.clientY - rect.top) * (canvas.height / rect.height);
+        let bestId = 0, bestD = Infinity;
+        for (let i = 0; i < 360; i++) {
+          const xyz = DATA.parcels[i].xyz;
+          const px = canvas.width / 2 + xyz[0] * 2.55;
+          const py = canvas.height / 2 - xyz[1] * 2.15 + 35;
+          const d = (px - cx) ** 2 + (py - cy) ** 2;
+          if (d < bestD) { bestD = d; bestId = i; }
+        }
+        document.getElementById("parcelSelect").value = String(bestId);
+        simulate();
+      });
+
+      simulate();
+    }
+    init();
+  </script>
+</body>
+</html>
