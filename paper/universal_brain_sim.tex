@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{Universal Brain Sim: Extracting a Trace-Gated Human Connectome Simulator from Frozen Universal Brain Weights}}
+\author{Tyler Roost \\
+\small Code: \url{https://github.com/TimeLordRaps/universal-brain-sim} \\
+\small Artifacts: \url{https://huggingface.co/TimeLordRaps/universal-brain-sim}}
+\date{December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Foundation models of human brain activity such as Meta FAIR's \texttt{facebook/universal-brain-base} (85M encoder parameters, 130.4M total) are trained via masked autoencoding on 113,000 hours of multi-modal recordings (EEG, MEG, iEEG, fMRI, fNIRS) and normally deployed as black-box feature extractors. Building on the weight-compilation (\emph{Program-As-Weights}) tradition of RASP, Tracr, and looped programmable transformers~\cite{weiss2021rasp,lindner2023tracr,giannou2023looped}, and extending the \emph{zero-SGD simulator extraction} methodology introduced in CellSim (\texttt{google/cellgemma-e4b}) and ESMFold2 Simulator (\texttt{biohub/ESMFold2}), we ask whether frozen Universal Brain weights already encode an executable dynamical connectome operator over human brain regions. We show that the 407-region fMRI Glasser-plus-subcortex input projection ($W \in \mathbb{R}^{407 \times 1678 \times 64}$) encodes a scale-invariant subspace covariance connectome in its trace-normalized off-diagonal Gram matrices $\hat{G}_i = (W_i^\top W_i / \operatorname{tr}(W_i^\top W_i)) \odot (1 - I_{64})$, eliminating scalar parcel-size confounds by construction. With zero gradient updates (\texttt{0 SGD}), the extracted operator achieves \textbf{88.3\%} Top-1 Left--Right homotopic retrieval across 360 Glasser cortical parcels (median rank \textbf{1.0 / 180}, $159\times$ chance), \textbf{$r = +0.7581$} intra-hemispheric L--L vs.\ R--R connectome symmetry (95\% CI $[+0.7494, +0.7664]$), \textbf{$+0.0187$} intra-hemispheric enrichment on the external Cole--Anticevic 12-Network Partition (95\% CI $[+0.0162, +0.0212]$), and \textbf{$r = +0.1332$} alignment against measured HCP S1200 resting-state functional connectivity across 64,620 pairs (95\% CI $[+0.1237, +0.1423]$; size-only control $r = -0.0677$). Compiling the operator into a frozen PyTorch module (\texttt{CompiledBrain}) passes a fail-closed trace gate against a pure-NumPy specification (\texttt{ReferenceBrain}) to machine precision ($\max\text{rel.\ err} \le 1.15 \times 10^{-16}$, $r = 1.0000$) across linear, \texttt{tanh}, and Hill-saturated regimes, executing 20-step focal stimulation and virtual lesion simulations in \textbf{0.82 ms} on CPU. Sweeping all four released scales (\texttt{xtiny} $\to$ \texttt{base}) reveals a mechanistic rank-specialization tradeoff: effective Gram rank expands from $24.59/64$ (\texttt{xtiny}) to $55.86/64$ (\texttt{base}), driving monotonic gains in parcel-level homotopic and HCP-FC fidelity while concentrating coarse network and modality-physics clustering in narrower bottlenecks.
+\end{abstract}
+
+\section{Introduction}
+Large scientific foundation models are typically consumed as one-shot encoders or generators. Prior work in neural compilation and weight-programmed architectures---including RASP~\cite{weiss2021rasp}, Tracr~\cite{lindner2023tracr}, looped programmable transformers~\cite{giannou2023looped}, and classical recurrent neural-computation constructions~\cite{siegelmann1995}---established that neural network weights can be analytically compiled to execute human-specified programs without gradient descent. Conversely, our line of work on \emph{simulator extraction from frozen foundation models} asks the inverse empirical question: do large pretrained scientific checkpoints \emph{already} contain structured dynamical operators that can be extracted with zero gradient updates (\texttt{0 SGD}) and compiled into exact replay simulators? \emph{CellSim} extracts a contractive gene regulatory operator from \texttt{google/cellgemma-e4b} token embeddings and compiles it into a trace-gated virtual cell~\cite{cellsim}; \emph{ESMFold2 Simulator} extracts a pairwise residue energy landscape from \texttt{biohub/ESMFold2} distogram logits~\cite{esmfold2sim}.
+
+Here we apply the same extraction--compilation--trace-gate--control discipline to neuroscience via Meta FAIR's \texttt{facebook/universal-brain} family (\texttt{xtiny}, \texttt{tiny}, \texttt{small}, \texttt{base})~\cite{universalbrain}. Because Universal Brain is pretrained on heterogeneous neuroimaging modalities, its fMRI tokenizer maps 407 anatomical parcels (360 Glasser HCP-MMP1.0 cortical areas~\cite{glasser2016}---180 Left, 180 Right---plus 47 subcortical structures) from up to 1,678 surface/volume vertices into a shared 64-dimensional bottleneck before a 12-layer \texttt{TitanTransformer}. We show that this projection tensor $W \in \mathbb{R}^{407 \times 1678 \times 64}$ encodes a rich, size-unconfounded human connectome, and we compile it into an executable neural dynamics simulator (\texttt{universal-brain-sim}).
+
+\section{Methods: Zero-SGD Connectome Extraction and Compilation}
+
+\subsection{Zero-SGD Subspace Gram Extraction and Confound Elimination}
+A naive comparison of parcel-mean weights $\bar{w}_i \in \mathbb{R}^{64}$ or unnormalized Gram matrices $G_i = W_i^\top W_i$ is confounded by parcel surface area / vertex count ($\|W_i\|_F$ varies systematically across parcels and correlates between left and right homologs). To eliminate all scalar norm and variance confounds analytically, we extract the trace-normalized off-diagonal Gram descriptor for each parcel $i \in \{0,\dots,406\}$:
+\begin{equation}
+  G_i = W_i^\top W_i \in \mathbb{R}^{64 \times 64}, \qquad
+  \hat{G}_i = \frac{G_i}{\operatorname{tr}(G_i)} \odot (1 - I_{64}).
+\end{equation}
+By construction, $\hat{G}_i$ is invariant to arbitrary per-parcel rescaling $W_i \mapsto c_i W_i$ ($c_i > 0$, verified to $10^{-12}$ in unit tests) and discards diagonal channel variances, isolating pure cross-channel subspace orientation. Flattening $\hat{G}_i \in \mathbb{R}^{4096}$, centering across parcels ($\tilde{g}_i = \hat{g}_i - \bar{g}$), and taking pairwise cosine similarity yields the $407 \times 407$ connectome similarity $S_{ij} = \langle \tilde{g}_i, \tilde{g}_j \rangle / (\|\tilde{g}_i\|_2 \|\tilde{g}_j\|_2)$.
+
+\subsection{Contractive Operator Compilation and Fail-Closed Trace Gate}
+From $S$, we construct a symmetric, zero-diagonal contractive coupling matrix $A \in \mathbb{R}^{407 \times 407}$ by optional symmetric top-$k$ sparsification and spectral rescaling $\|A\|_2 \le \gamma < 1$. Following CellSim's specification-first contract:
+\begin{enumerate}
+  \item \textbf{NumPy Specification (\texttt{ReferenceBrain}):} Defines discrete neural dynamics $x_{t+1} = (1 - \lambda) x_t + \lambda(u_0 + A \phi(x_t))$ (or $x_{t+1} = u_0 + A \phi(x_t)$ at $\lambda = 0$) for $\phi(x) \in \{x, \tanh(x), x / (k + x^2)\}$, with exact linear fixed point $x^* = (I - A)^{-1} u_0$, focal stimulation ($u_0 = e_j$), and virtual lesioning (zeroing rows/columns of $A$).
+  \item \textbf{Exact PyTorch Replay (\texttt{CompiledBrain}):} Compiles $A$ and readout $R$ into frozen \texttt{nn.Linear} layers (\texttt{requires\_grad=False}), supporting exact autograd stimulation sensitivities $\partial \text{readout} / \partial u_0$.
+  \item \textbf{Fail-Closed Trace Gate (\texttt{verify\_torch\_replay}):} Raises \texttt{RuntimeError} unless \texttt{CompiledBrain} reproduces \texttt{ReferenceBrain} across probe trajectories with $\max\text{rel.\ err} < 10^{-2}$ and $\min r > 0.99$. On the extracted \texttt{base} operator (\texttt{float64}), all three regimes pass at machine precision: \texttt{linear} ($\lambda=0$, err $= 1.139 \times 10^{-16}$), \texttt{tanh\_leaky} ($\lambda=0.5$, err $= 1.145 \times 10^{-16}$), and \texttt{hill\_leaky} ($\lambda=0.5$, err $= 1.142 \times 10^{-16}$), all with $r = 1.000000000000$.
+\end{enumerate}
+
+\section{Results}
+
+\subsection{Neuroanatomical Validation Against Negative Controls}
+We compare the extracted \texttt{facebook/universal-brain-base} operator against three controls that preserve matrix scale or spectrum while destroying anatomical subspace structure: (i) \texttt{control\_size\_only} ($-| \|W_i\|_F - \|W_j\|_F |$), (ii) \texttt{control\_shuffled} (jointly permuting rows/columns of $S$ and $A$, preserving exact eigenspectrum), and (iii) \texttt{control\_random} (matched symmetric Gaussian).
+
+\begin{table}[h]
+\centering
+\caption{Connectome and perturbation validation on \texttt{facebook/universal-brain-base} ($\|A\|_2 = 0.85$ unless noted) vs.\ negative controls. $^\dagger$High L--R $r$ in \texttt{control\_size\_only} reflects matched L/R parcel surface areas, while homotopic retrieval, stimulation, and empirical HCP-FC alignment collapse.}
+\label{tab:controls}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Arm & Homo Top-1 & Med.\ Rank & L--R $r$ & Stim Top-1 & Diaschisis & HCP-FC $r$ [95\% CI] \\
+\midrule
+Real dense (\texttt{off\_diag}) & \textbf{88.3\%} & \textbf{1.0} & +0.7581 & 52.2\% & 1.91$\times$ & \textbf{+0.1332} $[+0.1237, +0.1423]$ \\
+Real sparse ($k=16$) & \textbf{88.3\%} & \textbf{1.0} & +0.7581 & 81.1\% & \textbf{5.43$\times$} & --- \\
+Real sparse ($k=32$) & \textbf{88.3\%} & \textbf{1.0} & +0.7581 & \textbf{83.9\%} & 3.47$\times$ & --- \\
+\midrule
+Control: size-only ($\|W_i\|_F$) & 5.0\% & 20.5 & +0.9531$^\dagger$ & 1.7\% & 1.15$\times$ & $-0.0677$ $[-0.0747, -0.0602]$ \\
+Control: shuffled parcels & 1.1\% & 91.5 & $-0.0082$ & 2.8\% & 1.25$\times$ & $+0.0229$ $[+0.0164, +0.0302]$ \\
+Control: random symmetric & 0.6\% & 106.0 & +0.0026 & 0.6\% & 0.72$\times$ & $-0.0005$ $[-0.0082, +0.0072]$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_controls_and_hcp.pdf}
+\caption{Real extracted operator vs.\ negative controls on homotopic retrieval, focal stimulation propagation (left), and empirical HCP S1200 resting-state functional connectivity across 64,620 cortical pairs with 95\% bootstrap CIs (right).}
+\label{fig:controls}
+\end{figure}
+
+Crucially, \texttt{control\_size\_only} actively \emph{anti-correlates} with empirical HCP S1200 resting-state FC~\cite{hcp} ($r = -0.0677$), whereas the size-unconfounded \texttt{off\_diag} Gram operator achieves $r = +0.1332$ ($+0.1132$ on non-homotopic pairs, $+0.1272$ on intra-hemispheric pairs, and $+0.2408$ across the $12 \times 12$ Cole--Anticevic network matrix).
+
+To rule out spatial-proximity confounds, we extracted 3D MNI centroids for all 360 Glasser parcels from the HCP S1200 midthickness surface and regressed out Euclidean distance ($d$, $1/d$, and $\log d$) across all 64,620 pairs: \texttt{base} retains \textbf{$r_{\text{partial}} = +0.0938$} (monotonic across scales: $+0.0711$ \texttt{xtiny}, $+0.0755$ \texttt{tiny}, $+0.0900$ \texttt{small}, $+0.0938$ \texttt{base}), while \texttt{control\_size\_only} drops to $-0.0927$. On strictly long-range connections ($d > 60\text{ mm}$ and $d > 90\text{ mm}$), \texttt{base} achieves $+0.0961$ and $+0.0899$ vs.\ $+0.0166$ and $+0.0095$ for \texttt{control\_shuffled}.
+
+\subsection{Oscillatory Hopf Neural-Mass Extension}
+Beyond fixed-point relaxation, we implemented a coupled Stuart--Landau / Hopf neural-mass simulator~\cite{deco2017hopf} (\texttt{HopfBrain} and frozen PyTorch \texttt{CompiledHopfBrain}), $z_{t+1} = z_t + \Delta t[(\mu + i\omega - |z_t|^2)z_t + g A z_t + u_t]$, in the damped resting-state regime ($\mu = -0.5, f = 10\text{ Hz}, g = 0.4, \Delta t = 5\text{ ms}$). Its fail-closed trace gate passes at $\max\text{rel.\ err} = 2.602 \times 10^{-18}$ ($r = 1.000000000000$). Stimulating 30 cortical parcels with a 10\,Hz alpha drive ($\gamma = 0.50, k = 32$) yields \textbf{80.0\%} Top-1 contralateral homotopic retrieval (median rank \textbf{1.0 / 180}) and a \textbf{32.02$\times$} homotopic-to-non-homotopic amplitude ratio, compared to $0.47\times$ (\texttt{shuffled}) and $0.40\times$ (\texttt{random}).
+
+\subsection{External Functional Modularity and Virtual Network TMS}
+Evaluating intra-hemispheric pairs only (excluding all contralateral homologs) against the external Cole--Anticevic 12-Network Partition (CAB-NP)~\cite{cabnp}:
+\begin{itemize}
+  \item \textbf{CAB-NP Modularity:} Within-network similarity ($+0.0507$) exceeds between-network similarity ($+0.0320$) by \textbf{$+0.0187$} ($+58\%$, 95\% bootstrap CI $[+0.0162, +0.0212]$), whereas \texttt{control\_shuffled} ($+0.0030$, CI $[-0.0007, +0.0066]$) and \texttt{control\_random} ($-0.0007$, CI $[-0.0043, +0.0028]$) both span zero.
+  \item \textbf{Virtual Network TMS:} Driving all parcels in a functional network and measuring indirect fixed-point spread ($\text{cap}=0.50, k=32$) yields \textbf{5.48$\times$} on-network vs.\ off-network specificity (vs.\ 4.10$\times$ for shuffled).
+  \item \textbf{Subcortical--Cortical Bilateral Symmetry:} Across the 47 subcortical parcels ($360\dots 406$), Left vs.\ Right cortical coupling profiles correlate at median \textbf{$r = 0.849$} (range $[0.532, 0.885]$).
+  \item \textbf{Modality-Physics Clustering:} The five frozen modality embeddings (\texttt{768-D}) separate electrophysiology (EEG/MEG/iEEG, mean $\cos = +0.128$) from hemodynamics (fMRI/fNIRS, $\cos = +0.221$), with cross-physics $\cos = -0.041$ (separation gap $+0.193$).
+\end{itemize}
+
+\subsection{Four-Scale Law and Mechanistic Bottleneck Rank}
+Extracting across all four released checkpoints (\texttt{xtiny}, \texttt{tiny}, \texttt{small}, \texttt{base}) reveals an unexpected bifurcation (Table~\ref{tab:scale}, Fig.~\ref{fig:scale}): parcel-level specificity (\texttt{Homo Top-1}, \texttt{Stim Top-1}, and empirical \texttt{HCP-FC r}) scales monotonically up with encoder width, whereas coarse network modularity (\texttt{CAB-NP}) and modality-physics separation are strongest in \texttt{xtiny}. Measuring the effective rank (participation ratio $(\sum \lambda_k)^2 / \sum \lambda_k^2$) of $G_i$ explains this directly: \texttt{xtiny} compresses parcels into a low-rank $24.59/64$ subspace dominated by macro-network axes, while \texttt{base} opens $55.86/64$ effective dimensions for individual parcel identity.
+
+\begin{table}[h]
+\centering
+\caption{Four-scale sweep across released \texttt{facebook/universal-brain} checkpoints.}
+\label{tab:scale}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Model & Params & Eff.\ Rank & Homo Top-1 & Stim ($k=32$) & HCP-FC $r$ & CAB-NP Enrich. & Mod.\ Gap \\
+\midrule
+\texttt{xtiny} & 1.6M & 24.59 / 64 & 68.9\% & 32.2\% & $+0.0993$ & \textbf{+0.0486} & \textbf{+0.527} \\
+\texttt{tiny}  & 5.3M & 31.15 / 64 & 74.4\% & 56.7\% & $+0.1132$ & $+0.0446$ & $+0.269$ \\
+\texttt{small} & 21M  & 40.94 / 64 & 80.0\% & 63.3\% & $+0.1262$ & $+0.0414$ & $+0.225$ \\
+\texttt{base}  & 85M  & \textbf{55.86 / 64} & \textbf{88.3\%} & \textbf{83.9\%} & \textbf{+0.1332} & $+0.0187$ & $+0.193$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_scaling_law.pdf}
+\caption{Four-scale bifurcation: fine-grained parcel identity and empirical HCP-FC alignment scale up with width (A), driven by expanding effective Gram rank from $24.6/64$ to $55.9/64$, while coarse network and modality clustering peak in narrower bottlenecks (B).}
+\label{fig:scale}
+\end{figure}
+
+\subsection{Spectral-Cap \texorpdfstring{$\times$}{x} Sparsity Pareto Tradeoff and Runtime}
+Sweeping $\gamma \in \{0.50, 0.70, 0.85, 0.95, 0.99\}$ and $k \in \{4, 8, 16, 32, 64, \text{dense}\}$ (Fig.~\ref{fig:pareto}) mirrors CellSim's gain-cap behavior: at $\gamma = 0.99$, $\kappa(I - A)$ grows to $102\text{--}150$ and multi-hop diffusion washes out focal stimulation (\texttt{Stim Top-1} drops to $2.2\%\text{--}45.0\%$). At the operating point $\gamma = 0.50, k = 32$ ($\kappa(I - A) = 2.30$), focal stimulation reaches \textbf{88.3\%} Top-1 (matching the static homotopic ceiling) with $16.52\times$ response ratio, $14.50\times$ virtual-lesion diaschisis specificity, and \textbf{0.818 ms/perturbation} CPU latency (20-step trajectory over 407 regions).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_pareto_sweep.pdf}
+\caption{Spectral-cap $\times$ sparsity Pareto sweep on \texttt{base}: $\gamma = 0.50, k = 32$ achieves $88.3\%$ focal stimulation Top-1 at $\kappa(I - A) = 2.30$, whereas $\gamma = 0.99$ destabilizes conditioning and collapses focal specificity.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Refined Multi-Scale \texorpdfstring{\&}{and} \texttt{up\_proj}-Metric Ensemble}
+Because the four checkpoints exhibit complementary strengths---coarse CAB-NP modularity in \texttt{xtiny} ($+0.0486$) vs.\ fine parcel specificity in \texttt{base} ($88.3\%$)---and because \texttt{tokenizers.fmri.input\_proj.module.up.weight} ($U \in \mathbb{R}^{D_{\text{enc}} \times 64}$) weights which bottleneck axes enter the 12-layer \texttt{TitanTransformer}, we tested two zero-SGD refinements: (i) transforming parcel weights by $(U^\top U)^{1/2}$ prior to trace-normalized off-diagonal Gram extraction (preserving exact per-parcel scale invariance), and (ii) fusing all four scales ($0.15\,\texttt{xtiny} + 0.20\,\texttt{tiny} + 0.25\,\texttt{small} + 0.40\,\texttt{base}$). Evaluating the multi-hop linear fixed-point resolvent $(I - A)^{-1}$ at $\gamma = 0.50, k = 32$ (\texttt{ReferenceBrain.resolvent\_fc}) further aligns indirect network propagation with empirical resting-state FC (Table~\ref{tab:refined}).
+
+\begin{table}[h]
+\centering
+\caption{Refined multi-scale and \texttt{up\_proj}-metric ensemble vs.\ single-scale \texttt{base} ($\gamma = 0.50, k = 32$ for dynamical metrics). All trace gates pass to $\le 2.15 \times 10^{-16}$ (\texttt{linear}/\texttt{tanh}/\texttt{hill}) and $\le 4.34 \times 10^{-19}$ (\texttt{Hopf}).}
+\label{tab:refined}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model & Homo Top-1 & L--R $r$ & CAB-NP Enrich. & HCP-FC $r$ & Resolvent $r_{\text{partial}}$ & Diaschisis & Hopf Top-1 \\
+\midrule
+\texttt{base} (\texttt{off\_diag}) & 88.3\% & $+0.7581$ & $+0.0187$ & $+0.1332$ & $+0.1163$ & $14.50\times$ & 80.0\% \\
+\texttt{up\_ensemble\_4scale} & 87.2\% & \textbf{+0.8233} & $+0.0316$ & \textbf{+0.1593} & \textbf{+0.1252} & \textbf{36.30$\times$} & \textbf{90.0\%} \\
+\texttt{hybrid\_ensemble\_4scale} & \textbf{89.4\%} & $+0.8079$ & \textbf{+0.0328} & $+0.1482$ & $+0.1239$ & $24.95\times$ & \textbf{90.0\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Limitations and Epistemic Boundaries}
+\begin{itemize}
+  \item \textbf{Modality Scope:} The 407-region anatomical operator is extracted from the fMRI parcel projection; EEG/MEG/iEEG/fNIRS tokenizers use convolutional or channel-position embeddings without a shared 360-parcel Glasser atlas.
+  \item \textbf{Resting-State vs.\ Perturbation Ground Truth:} Static and network-level alignment is validated against empirical HCP S1200 resting-state FC and CAB-NP, while focal stimulation and virtual lesion diaschisis are evaluated via structural symmetries and negative controls rather than invasive CCEP/TMS-EEG perturbation datasets.
+  \item \textbf{Licensing and Scope:} Code is Apache-2.0; \texttt{facebook/universal-brain-*} weights are CC-BY-NC-4.0 (non-commercial research only). This software is not validated for clinical, diagnostic, or surgical use.
+\end{itemize}
+
+\begin{thebibliography}{15}
+\bibitem{weiss2021rasp}
+G. Weiss, Y. Goldberg, and E. Yahav. Thinking like transformers. In \emph{Proceedings of the 38th International Conference on Machine Learning (ICML)}, PMLR 139, pp.~11080--11090, 2021.
+
+\bibitem{lindner2023tracr}
+D. Lindner, J. Kram\'ar, S. Farquhar, M. Rahtz, T. McGrath, and V. Mikulik. Tracr: Compiled transformers as a laboratory for interpretability. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 36, 2023.
+
+\bibitem{giannou2023looped}
+A. Giannou, S. Rajput, J.-Y. Sohn, K. Lee, J.~D. Lee, and D. Papailiopoulos. Looped transformers as programmable computers. In \emph{Proceedings of the 40th International Conference on Machine Learning (ICML)}, PMLR 202, pp.~11398--11442, 2023.
+
+\bibitem{siegelmann1995}
+H.~T. Siegelmann and E.~D. Sontag. On the computational power of neural nets. \emph{Journal of Computer and System Sciences}, 50(1):132--150, 1995.
+
+\bibitem{universalbrain}
+AI at Meta (FAIR). \emph{Universal Brain Model (\texttt{facebook/universal-brain-base})}. Hugging Face Hub, \url{https://huggingface.co/facebook/universal-brain-base}, 2026.
+
+\bibitem{glasser2016}
+M.~F. Glasser, T.~S. Coalson, E.~C. Robinson, C.~D. Hacker, J. Harwell, E. Yacoub, K. Ugurbil, J. Andersson, C.~F. Beckmann, M. Jenkinson, S.~M. Smith, and D.~C. Van Essen. A multi-modal parcellation of human cerebral cortex. \emph{Nature}, 536(7615):171--178, 2016.
+
+\bibitem{cabnp}
+J.~L. Ji, M. Spronk, K. Kulkarni, G. Repov\v{s}, A. Anticevic, and M.~W. Cole. Mapping the human brain's cortical-subcortical functional network organization. \emph{NeuroImage}, 185:35--57, 2019.
+
+\bibitem{hcp}
+D.~C. Van Essen, S.~M. Smith, D.~M. Barch, T.~E.~J. Behrens, E. Yacoub, and K. Ugurbil. The WU-Minn Human Connectome Project: An overview. \emph{NeuroImage}, 80:62--79, 2013.
+
+\bibitem{deco2017hopf}
+G. Deco, M.~L. Kringelbach, V.~K. Jirsa, and P. Ritter. The dynamics of resting fluctuations in the brain: metastability and its dynamical cortical core. \emph{Scientific Reports}, 7:3095, 2017.
+
+\bibitem{cellsim}
+T. Roost. \emph{CellSim: An In-Weights Embedding Cell Simulator for CellGemma}. \url{https://github.com/TimeLordRaps/cellgemma-plus}, 2026.
+
+\bibitem{esmfold2sim}
+T. Roost. \emph{ESMFold2 Simulator: Extracting a Protein Simulator from Biohub's ESMFold2 Weights}. \url{https://github.com/TimeLordRaps/esmfold2-simulator}, 2026.
+
+\bibitem{ubsim}
+T. Roost. \emph{Universal Brain Sim: Code and Extracted Connectome Artifacts}. \url{https://github.com/TimeLordRaps/universal-brain-sim} and \url{https://huggingface.co/TimeLordRaps/universal-brain-sim}, 2026.
+\end{thebibliography}
+
+\end{document}

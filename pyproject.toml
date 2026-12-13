@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "universal-brain-sim"
+version = "0.1.0"
+description = "Extracting an executable neural dynamics simulator from Meta FAIR's Universal Brain weights via exact compilation (Program-As-Weights)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Tyler Roost" }]
+dependencies = [
+    "numpy",
+    "torch",
+]
+
+[project.optional-dependencies]
+extract = [
+    "huggingface_hub",
+    "safetensors",
+]
+ub = [
+    "huggingface_hub",
+    "safetensors",
+    "universal-brain",
+]
+dev = ["pytest"]
+
+[project.scripts]
+universal-brain-sim = "universal_brain_sim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,302 @@
+[
+  {
+    "spectral_cap": 0.5,
+    "top_k": 4,
+    "cond_I_minus_A": 2.5093111735431366,
+    "stim_top1": 0.75,
+    "stim_top5": 0.8333333333333334,
+    "stim_ratio": 119.99315437509547,
+    "diaschisis_ratio": 298.5225889251365,
+    "diaschisis_win_frac": 0.95
+  },
+  {
+    "spectral_cap": 0.5,
+    "top_k": 8,
+    "cond_I_minus_A": 2.3506891047701584,
+    "stim_top1": 0.7888888888888889,
+    "stim_top5": 0.85,
+    "stim_ratio": 55.643947774330236,
+    "diaschisis_ratio": 71.08213291490284,
+    "diaschisis_win_frac": 1.0
+  },
+  {
+    "spectral_cap": 0.5,
+    "top_k": 16,
+    "cond_I_minus_A": 2.262233217226739,
+    "stim_top1": 0.8388888888888889,
+    "stim_top5": 0.8944444444444445,
+    "stim_ratio": 28.618842641672916,
+    "diaschisis_ratio": 26.767099960034194,
+    "diaschisis_win_frac": 0.95
+  },
+  {
+    "spectral_cap": 0.5,
+    "top_k": 32,
+    "cond_I_minus_A": 2.3024424487086566,
+    "stim_top1": 0.8833333333333333,
+    "stim_top5": 0.9611111111111111,
+    "stim_ratio": 16.52240550508735,
+    "diaschisis_ratio": 14.497052621005045,
+    "diaschisis_win_frac": 1.0
+  },
+  {
+    "spectral_cap": 0.5,
+    "top_k": 64,
+    "cond_I_minus_A": 2.241992022660265,
+    "stim_top1": 0.8722222222222222,
+    "stim_top5": 0.9611111111111111,
+    "stim_ratio": 10.778565506925124,
+    "diaschisis_ratio": 9.559409422737968,
+    "diaschisis_win_frac": 1.0
+  },
+  {
+    "spectral_cap": 0.5,
+    "top_k": null,
+    "cond_I_minus_A": 2.025773219034869,
+    "stim_top1": 0.8555555555555555,
+    "stim_top5": 0.9555555555555556,
+    "stim_ratio": 5.164368670976013,
+    "diaschisis_ratio": 4.104028602725039,
+    "diaschisis_win_frac": 1.0
+  },
+  {
+    "spectral_cap": 0.7,
+    "top_k": 4,
+    "cond_I_minus_A": 4.521726071600649,
+    "stim_top1": 0.75,
+    "stim_top5": 0.8277777777777777,
+    "stim_ratio": 72.2922963910869,
+    "diaschisis_ratio": 115.96103529311303,
+    "diaschisis_win_frac": 0.95
+  },
+  {
+    "spectral_cap": 0.7,
+    "top_k": 8,
+    "cond_I_minus_A": 4.151607911130367,
+    "stim_top1": 0.7833333333333333,
+    "stim_top5": 0.85,
+    "stim_ratio": 32.07113121723719,
+    "diaschisis_ratio": 28.882936671597125,
+    "diaschisis_win_frac": 0.95
+  },
+  {
+    "spectral_cap": 0.7,
+    "top_k": 16,
+    "cond_I_minus_A": 3.9452108401957204,
+    "stim_top1": 0.8222222222222222,
+    "stim_top5": 0.8888888888888888,
+    "stim_ratio": 15.940206173332168,
+    "diaschisis_ratio": 11.939520258196183,
+    "diaschisis_win_frac": 0.9
+  },
+  {
+    "spectral_cap": 0.7,
+    "top_k": 32,
+    "cond_I_minus_A": 4.0390323803201955,
+    "stim_top1": 0.8777777777777778,
+    "stim_top5": 0.9611111111111111,
+    "stim_ratio": 9.255785971214243,
+    "diaschisis_ratio": 6.853077512154338,
+    "diaschisis_win_frac": 1.0
+  },
+  {
+    "spectral_cap": 0.7,
+    "top_k": 64,
+    "cond_I_minus_A": 3.8979813862072827,
+    "stim_top1": 0.8611111111111112,
+    "stim_top5": 0.9611111111111111,
+    "stim_ratio": 6.544941502279606,
+    "diaschisis_ratio": 5.11199489368405,
+    "diaschisis_win_frac": 1.0
+  },
+  {
+    "spectral_cap": 0.7,
+    "top_k": null,
+    "cond_I_minus_A": 3.3934708444146944,
+    "stim_top1": 0.7944444444444444,
+    "stim_top5": 0.95,
+    "stim_ratio": 3.8010082028652006,
+    "diaschisis_ratio": 2.8527450160701067,
+    "diaschisis_win_frac": 1.0
+  },
+  {
+    "spectral_cap": 0.85,
+    "top_k": 4,
+    "cond_I_minus_A": 9.552763316744443,
+    "stim_top1": 0.75,
+    "stim_top5": 0.8277777777777777,
+    "stim_ratio": 39.18964292222898,
+    "diaschisis_ratio": 39.809407388889696,
+    "diaschisis_win_frac": 1.0
+  },
+  {
+    "spectral_cap": 0.85,
+    "top_k": 8,
+    "cond_I_minus_A": 8.653904927030904,
+    "stim_top1": 0.7555555555555555,
+    "stim_top5": 0.8555555555555555,
+    "stim_ratio": 16.71094311157149,
+    "diaschisis_ratio": 11.244134836694776,
+    "diaschisis_win_frac": 0.95
+  },
+  {
+    "spectral_cap": 0.85,
+    "top_k": 16,
+    "cond_I_minus_A": 8.152654897618165,
+    "stim_top1": 0.8111111111111111,
+    "stim_top5": 0.8888888888888888,
+    "stim_ratio": 8.28105220744535,
+    "diaschisis_ratio": 5.431105690411483,
+    "diaschisis_win_frac": 0.9
+  },
+  {
+    "spectral_cap": 0.85,
+    "top_k": 32,
+    "cond_I_minus_A": 8.380507209349052,
+    "stim_top1": 0.8388888888888889,
+    "stim_top5": 0.9611111111111111,
+    "stim_ratio": 5.040267355677194,
+    "diaschisis_ratio": 3.471727061532808,
+    "diaschisis_win_frac": 1.0
+  },
+  {
+    "spectral_cap": 0.85,
+    "top_k": 64,
+    "cond_I_minus_A": 8.03795479507484,
+    "stim_top1": 0.7444444444444445,
+    "stim_top5": 0.95,
+    "stim_ratio": 3.878174342101731,
+    "diaschisis_ratio": 2.8219786454783957,
+    "diaschisis_win_frac": 1.0
+  },
+  {
+    "spectral_cap": 0.85,
+    "top_k": null,
+    "cond_I_minus_A": 6.81271490786426,
+    "stim_top1": 0.5222222222222223,
+    "stim_top5": 0.7888888888888889,
+    "stim_ratio": 2.723755704885857,
+    "diaschisis_ratio": 1.912969838643903,
+    "diaschisis_win_frac": 0.9
+  },
+  {
+    "spectral_cap": 0.95,
+    "top_k": 4,
+    "cond_I_minus_A": 29.67691229731951,
+    "stim_top1": 0.7166666666666667,
+    "stim_top5": 0.8166666666666667,
+    "stim_ratio": 15.267439100871623,
+    "diaschisis_ratio": 10.197208853491123,
+    "diaschisis_win_frac": 0.95
+  },
+  {
+    "spectral_cap": 0.95,
+    "top_k": 8,
+    "cond_I_minus_A": 26.663092990633093,
+    "stim_top1": 0.7444444444444445,
+    "stim_top5": 0.85,
+    "stim_ratio": 6.662787915602619,
+    "diaschisis_ratio": 3.954590778943013,
+    "diaschisis_win_frac": 0.9
+  },
+  {
+    "spectral_cap": 0.95,
+    "top_k": 16,
+    "cond_I_minus_A": 24.982431127307855,
+    "stim_top1": 0.7333333333333333,
+    "stim_top5": 0.8555555555555555,
+    "stim_ratio": 3.641078867594172,
+    "diaschisis_ratio": 2.4227156172916584,
+    "diaschisis_win_frac": 0.85
+  },
+  {
+    "spectral_cap": 0.95,
+    "top_k": 32,
+    "cond_I_minus_A": 25.746406525464543,
+    "stim_top1": 0.5722222222222222,
+    "stim_top5": 0.7722222222222223,
+    "stim_ratio": 2.569381081264384,
+    "diaschisis_ratio": 1.8420604446723405,
+    "diaschisis_win_frac": 0.85
+  },
+  {
+    "spectral_cap": 0.95,
+    "top_k": 64,
+    "cond_I_minus_A": 24.597848430544975,
+    "stim_top1": 0.3333333333333333,
+    "stim_top5": 0.6444444444444445,
+    "stim_ratio": 2.2511918934074617,
+    "diaschisis_ratio": 1.6272730656216288,
+    "diaschisis_win_frac": 0.8
+  },
+  {
+    "spectral_cap": 0.95,
+    "top_k": null,
+    "cond_I_minus_A": 20.489691161662574,
+    "stim_top1": 0.12222222222222222,
+    "stim_top5": 0.31666666666666665,
+    "stim_ratio": 1.9680802976140739,
+    "diaschisis_ratio": 1.3290308984898784,
+    "diaschisis_win_frac": 0.6
+  },
+  {
+    "spectral_cap": 0.99,
+    "top_k": 4,
+    "cond_I_minus_A": 150.4218061807716,
+    "stim_top1": 0.45,
+    "stim_top5": 0.6833333333333333,
+    "stim_ratio": 4.444503416931092,
+    "diaschisis_ratio": 3.403638127678706,
+    "diaschisis_win_frac": 0.9
+  },
+  {
+    "spectral_cap": 0.99,
+    "top_k": 8,
+    "cond_I_minus_A": 134.71822137224783,
+    "stim_top1": 0.22777777777777777,
+    "stim_top5": 0.46111111111111114,
+    "stim_ratio": 2.536662030428139,
+    "diaschisis_ratio": 1.9137054558464306,
+    "diaschisis_win_frac": 0.8
+  },
+  {
+    "spectral_cap": 0.99,
+    "top_k": 16,
+    "cond_I_minus_A": 125.9610885054415,
+    "stim_top1": 0.15,
+    "stim_top5": 0.2777777777777778,
+    "stim_ratio": 1.8447893442367782,
+    "diaschisis_ratio": 1.4455257269673498,
+    "diaschisis_win_frac": 0.7
+  },
+  {
+    "spectral_cap": 0.99,
+    "top_k": 32,
+    "cond_I_minus_A": 129.94180242215913,
+    "stim_top1": 0.08333333333333333,
+    "stim_top5": 0.19444444444444445,
+    "stim_ratio": 1.6338392565344704,
+    "diaschisis_ratio": 1.2878266893057115,
+    "diaschisis_win_frac": 0.6
+  },
+  {
+    "spectral_cap": 0.99,
+    "top_k": 64,
+    "cond_I_minus_A": 123.9572102433651,
+    "stim_top1": 0.05,
+    "stim_top5": 0.12222222222222222,
+    "stim_ratio": 1.62431006631242,
+    "diaschisis_ratio": 1.2028871019044098,
+    "diaschisis_win_frac": 0.55
+  },
+  {
+    "spectral_cap": 0.99,
+    "top_k": null,
+    "cond_I_minus_A": 102.55154868445436,
+    "stim_top1": 0.022222222222222223,
+    "stim_top5": 0.09444444444444444,
+    "stim_ratio": 1.655053921933476,
+    "diaschisis_ratio": 1.1097230648665117,
+    "diaschisis_win_frac": 0.5
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "trace_gate": {
+    "passed": true,
+    "max_relative_error": 2.6020852139652106e-18,
+    "min_correlation": 1.0,
+    "n_probes": 3,
+    "steps": 20,
+    "dtype": "torch.float64"
+  },
+  "arms": {
+    "real_cap050_k32": {
+      "n_stimulated": 30,
+      "freq_hz": 10.0,
+      "homotopic_amp_mean": 0.04854844734827413,
+      "non_homotopic_amp_mean": 0.001516068723749807,
+      "amp_ratio": 32.022590129156946,
+      "median_rank": 1.0,
+      "top1_accuracy": 0.8,
+      "top5_accuracy": 0.9666666666666667
+    },
+    "control_shuffled": {
+      "n_stimulated": 30,
+      "freq_hz": 10.0,
+      "homotopic_amp_mean": 0.002855128010140046,
+      "non_homotopic_amp_mean": 0.0060388233774207,
+      "amp_ratio": 0.4727954158777744,
+      "median_rank": 107.5,
+      "top1_accuracy": 0.0,
+      "top5_accuracy": 0.0
+    },
+    "control_random": {
+      "n_stimulated": 30,
+      "freq_hz": 10.0,
+      "homotopic_amp_mean": 0.01656780705538484,
+      "non_homotopic_amp_mean": 0.04110037721679825,
+      "amp_ratio": 0.40310596099865875,
+      "median_rank": 104.5,
+      "top1_accuracy": 0.0,
+      "top5_accuracy": 0.0
+    }
+  }
+}

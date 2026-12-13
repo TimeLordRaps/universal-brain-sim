@@ -1,0 +1,2527 @@
+{
+  "source": "ColeLab/ColeAnticevicNetPartition (Ji et al., 2019, NeuroImage)",
+  "url": "https://raw.githubusercontent.com/ColeLab/ColeAnticevicNetPartition/master/CortexSubcortex_ColeAnticevic_NetPartition_wSubcorGSR_parcels_LR_LabelKey.txt",
+  "n_parcels": 360,
+  "parcels": [
+    {
+      "index": 0,
+      "hemisphere": "L",
+      "network": "Visual1",
+      "network_id": 1,
+      "glasser_label": "L_V1_ROI"
+    },
+    {
+      "index": 1,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_MST_ROI"
+    },
+    {
+      "index": 2,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_V6_ROI"
+    },
+    {
+      "index": 3,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_V2_ROI"
+    },
+    {
+      "index": 4,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_V3_ROI"
+    },
+    {
+      "index": 5,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_V4_ROI"
+    },
+    {
+      "index": 6,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_V8_ROI"
+    },
+    {
+      "index": 7,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_4_ROI"
+    },
+    {
+      "index": 8,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_3b_ROI"
+    },
+    {
+      "index": 9,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_FEF_ROI"
+    },
+    {
+      "index": 10,
+      "hemisphere": "L",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "L_PEF_ROI"
+    },
+    {
+      "index": 11,
+      "hemisphere": "L",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "L_55b_ROI"
+    },
+    {
+      "index": 12,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_V3A_ROI"
+    },
+    {
+      "index": 13,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_RSC_ROI"
+    },
+    {
+      "index": 14,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_POS2_ROI"
+    },
+    {
+      "index": 15,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_V7_ROI"
+    },
+    {
+      "index": 16,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_IPS1_ROI"
+    },
+    {
+      "index": 17,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_FFC_ROI"
+    },
+    {
+      "index": 18,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_V3B_ROI"
+    },
+    {
+      "index": 19,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_LO1_ROI"
+    },
+    {
+      "index": 20,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_LO2_ROI"
+    },
+    {
+      "index": 21,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_PIT_ROI"
+    },
+    {
+      "index": 22,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_MT_ROI"
+    },
+    {
+      "index": 23,
+      "hemisphere": "L",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "L_A1_ROI"
+    },
+    {
+      "index": 24,
+      "hemisphere": "L",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "L_PSL_ROI"
+    },
+    {
+      "index": 25,
+      "hemisphere": "L",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "L_SFL_ROI"
+    },
+    {
+      "index": 26,
+      "hemisphere": "L",
+      "network": "Posterior-Multimodal",
+      "network_id": 10,
+      "glasser_label": "L_PCV_ROI"
+    },
+    {
+      "index": 27,
+      "hemisphere": "L",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "L_STV_ROI"
+    },
+    {
+      "index": 28,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_7Pm_ROI"
+    },
+    {
+      "index": 29,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_7m_ROI"
+    },
+    {
+      "index": 30,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_POS1_ROI"
+    },
+    {
+      "index": 31,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_23d_ROI"
+    },
+    {
+      "index": 32,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_v23ab_ROI"
+    },
+    {
+      "index": 33,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_d23ab_ROI"
+    },
+    {
+      "index": 34,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_31pv_ROI"
+    },
+    {
+      "index": 35,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_5m_ROI"
+    },
+    {
+      "index": 36,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_5mv_ROI"
+    },
+    {
+      "index": 37,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_23c_ROI"
+    },
+    {
+      "index": 38,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_5L_ROI"
+    },
+    {
+      "index": 39,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_24dd_ROI"
+    },
+    {
+      "index": 40,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_24dv_ROI"
+    },
+    {
+      "index": 41,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_7AL_ROI"
+    },
+    {
+      "index": 42,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_SCEF_ROI"
+    },
+    {
+      "index": 43,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_6ma_ROI"
+    },
+    {
+      "index": 44,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_7Am_ROI"
+    },
+    {
+      "index": 45,
+      "hemisphere": "L",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "L_7PL_ROI"
+    },
+    {
+      "index": 46,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_7PC_ROI"
+    },
+    {
+      "index": 47,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_LIPv_ROI"
+    },
+    {
+      "index": 48,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_VIP_ROI"
+    },
+    {
+      "index": 49,
+      "hemisphere": "L",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "L_MIP_ROI"
+    },
+    {
+      "index": 50,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_1_ROI"
+    },
+    {
+      "index": 51,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_2_ROI"
+    },
+    {
+      "index": 52,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_3a_ROI"
+    },
+    {
+      "index": 53,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_6d_ROI"
+    },
+    {
+      "index": 54,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_6mp_ROI"
+    },
+    {
+      "index": 55,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_6v_ROI"
+    },
+    {
+      "index": 56,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_p24pr_ROI"
+    },
+    {
+      "index": 57,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_33pr_ROI"
+    },
+    {
+      "index": 58,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_a24pr_ROI"
+    },
+    {
+      "index": 59,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_p32pr_ROI"
+    },
+    {
+      "index": 60,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_a24_ROI"
+    },
+    {
+      "index": 61,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_d32_ROI"
+    },
+    {
+      "index": 62,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_8BM_ROI"
+    },
+    {
+      "index": 63,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_p32_ROI"
+    },
+    {
+      "index": 64,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_10r_ROI"
+    },
+    {
+      "index": 65,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_47m_ROI"
+    },
+    {
+      "index": 66,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_8Av_ROI"
+    },
+    {
+      "index": 67,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_8Ad_ROI"
+    },
+    {
+      "index": 68,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_9m_ROI"
+    },
+    {
+      "index": 69,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_8BL_ROI"
+    },
+    {
+      "index": 70,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_9p_ROI"
+    },
+    {
+      "index": 71,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_10d_ROI"
+    },
+    {
+      "index": 72,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_8C_ROI"
+    },
+    {
+      "index": 73,
+      "hemisphere": "L",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "L_44_ROI"
+    },
+    {
+      "index": 74,
+      "hemisphere": "L",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "L_45_ROI"
+    },
+    {
+      "index": 75,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_47l_ROI"
+    },
+    {
+      "index": 76,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_a47r_ROI"
+    },
+    {
+      "index": 77,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_6r_ROI"
+    },
+    {
+      "index": 78,
+      "hemisphere": "L",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "L_IFJa_ROI"
+    },
+    {
+      "index": 79,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_IFJp_ROI"
+    },
+    {
+      "index": 80,
+      "hemisphere": "L",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "L_IFSp_ROI"
+    },
+    {
+      "index": 81,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_IFSa_ROI"
+    },
+    {
+      "index": 82,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_p9-46v_ROI"
+    },
+    {
+      "index": 83,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_46_ROI"
+    },
+    {
+      "index": 84,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_a9-46v_ROI"
+    },
+    {
+      "index": 85,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_9-46d_ROI"
+    },
+    {
+      "index": 86,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_9a_ROI"
+    },
+    {
+      "index": 87,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_10v_ROI"
+    },
+    {
+      "index": 88,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_a10p_ROI"
+    },
+    {
+      "index": 89,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_10pp_ROI"
+    },
+    {
+      "index": 90,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_11l_ROI"
+    },
+    {
+      "index": 91,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_13l_ROI"
+    },
+    {
+      "index": 92,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_OFC_ROI"
+    },
+    {
+      "index": 93,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_47s_ROI"
+    },
+    {
+      "index": 94,
+      "hemisphere": "L",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "L_LIPd_ROI"
+    },
+    {
+      "index": 95,
+      "hemisphere": "L",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "L_6a_ROI"
+    },
+    {
+      "index": 96,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_i6-8_ROI"
+    },
+    {
+      "index": 97,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_s6-8_ROI"
+    },
+    {
+      "index": 98,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_43_ROI"
+    },
+    {
+      "index": 99,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_OP4_ROI"
+    },
+    {
+      "index": 100,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_OP1_ROI"
+    },
+    {
+      "index": 101,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_OP2-3_ROI"
+    },
+    {
+      "index": 102,
+      "hemisphere": "L",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "L_52_ROI"
+    },
+    {
+      "index": 103,
+      "hemisphere": "L",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "L_RI_ROI"
+    },
+    {
+      "index": 104,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_PFcm_ROI"
+    },
+    {
+      "index": 105,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_PoI2_ROI"
+    },
+    {
+      "index": 106,
+      "hemisphere": "L",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "L_TA2_ROI"
+    },
+    {
+      "index": 107,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_FOP4_ROI"
+    },
+    {
+      "index": 108,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_MI_ROI"
+    },
+    {
+      "index": 109,
+      "hemisphere": "L",
+      "network": "Orbito-Affective",
+      "network_id": 12,
+      "glasser_label": "L_Pir_ROI"
+    },
+    {
+      "index": 110,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_AVI_ROI"
+    },
+    {
+      "index": 111,
+      "hemisphere": "L",
+      "network": "Orbito-Affective",
+      "network_id": 12,
+      "glasser_label": "L_AAIC_ROI"
+    },
+    {
+      "index": 112,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_FOP1_ROI"
+    },
+    {
+      "index": 113,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_FOP3_ROI"
+    },
+    {
+      "index": 114,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_FOP2_ROI"
+    },
+    {
+      "index": 115,
+      "hemisphere": "L",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "L_PFt_ROI"
+    },
+    {
+      "index": 116,
+      "hemisphere": "L",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "L_AIP_ROI"
+    },
+    {
+      "index": 117,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_EC_ROI"
+    },
+    {
+      "index": 118,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_PreS_ROI"
+    },
+    {
+      "index": 119,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_H_ROI"
+    },
+    {
+      "index": 120,
+      "hemisphere": "L",
+      "network": "Visual1",
+      "network_id": 1,
+      "glasser_label": "L_ProS_ROI"
+    },
+    {
+      "index": 121,
+      "hemisphere": "L",
+      "network": "Ventral-Multimodal",
+      "network_id": 11,
+      "glasser_label": "L_PeEc_ROI"
+    },
+    {
+      "index": 122,
+      "hemisphere": "L",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "L_STGa_ROI"
+    },
+    {
+      "index": 123,
+      "hemisphere": "L",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "L_PBelt_ROI"
+    },
+    {
+      "index": 124,
+      "hemisphere": "L",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "L_A5_ROI"
+    },
+    {
+      "index": 125,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_PHA1_ROI"
+    },
+    {
+      "index": 126,
+      "hemisphere": "L",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "L_PHA3_ROI"
+    },
+    {
+      "index": 127,
+      "hemisphere": "L",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "L_STSda_ROI"
+    },
+    {
+      "index": 128,
+      "hemisphere": "L",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "L_STSdp_ROI"
+    },
+    {
+      "index": 129,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_STSvp_ROI"
+    },
+    {
+      "index": 130,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_TGd_ROI"
+    },
+    {
+      "index": 131,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_TE1a_ROI"
+    },
+    {
+      "index": 132,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_TE1p_ROI"
+    },
+    {
+      "index": 133,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_TE2a_ROI"
+    },
+    {
+      "index": 134,
+      "hemisphere": "L",
+      "network": "Ventral-Multimodal",
+      "network_id": 11,
+      "glasser_label": "L_TF_ROI"
+    },
+    {
+      "index": 135,
+      "hemisphere": "L",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "L_TE2p_ROI"
+    },
+    {
+      "index": 136,
+      "hemisphere": "L",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "L_PHT_ROI"
+    },
+    {
+      "index": 137,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_PH_ROI"
+    },
+    {
+      "index": 138,
+      "hemisphere": "L",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "L_TPOJ1_ROI"
+    },
+    {
+      "index": 139,
+      "hemisphere": "L",
+      "network": "Posterior-Multimodal",
+      "network_id": 10,
+      "glasser_label": "L_TPOJ2_ROI"
+    },
+    {
+      "index": 140,
+      "hemisphere": "L",
+      "network": "Posterior-Multimodal",
+      "network_id": 10,
+      "glasser_label": "L_TPOJ3_ROI"
+    },
+    {
+      "index": 141,
+      "hemisphere": "L",
+      "network": "Visual1",
+      "network_id": 1,
+      "glasser_label": "L_DVT_ROI"
+    },
+    {
+      "index": 142,
+      "hemisphere": "L",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "L_PGp_ROI"
+    },
+    {
+      "index": 143,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_IP2_ROI"
+    },
+    {
+      "index": 144,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_IP1_ROI"
+    },
+    {
+      "index": 145,
+      "hemisphere": "L",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "L_IP0_ROI"
+    },
+    {
+      "index": 146,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_PFop_ROI"
+    },
+    {
+      "index": 147,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_PF_ROI"
+    },
+    {
+      "index": 148,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_PFm_ROI"
+    },
+    {
+      "index": 149,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_PGi_ROI"
+    },
+    {
+      "index": 150,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_PGs_ROI"
+    },
+    {
+      "index": 151,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_V6A_ROI"
+    },
+    {
+      "index": 152,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_VMV1_ROI"
+    },
+    {
+      "index": 153,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_VMV3_ROI"
+    },
+    {
+      "index": 154,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_PHA2_ROI"
+    },
+    {
+      "index": 155,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_V4t_ROI"
+    },
+    {
+      "index": 156,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_FST_ROI"
+    },
+    {
+      "index": 157,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_V3CD_ROI"
+    },
+    {
+      "index": 158,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_LO3_ROI"
+    },
+    {
+      "index": 159,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_VMV2_ROI"
+    },
+    {
+      "index": 160,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_31pd_ROI"
+    },
+    {
+      "index": 161,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_31a_ROI"
+    },
+    {
+      "index": 162,
+      "hemisphere": "L",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "L_VVC_ROI"
+    },
+    {
+      "index": 163,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_25_ROI"
+    },
+    {
+      "index": 164,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_s32_ROI"
+    },
+    {
+      "index": 165,
+      "hemisphere": "L",
+      "network": "Orbito-Affective",
+      "network_id": 12,
+      "glasser_label": "L_pOFC_ROI"
+    },
+    {
+      "index": 166,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_PoI1_ROI"
+    },
+    {
+      "index": 167,
+      "hemisphere": "L",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "L_Ig_ROI"
+    },
+    {
+      "index": 168,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_FOP5_ROI"
+    },
+    {
+      "index": 169,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_p10p_ROI"
+    },
+    {
+      "index": 170,
+      "hemisphere": "L",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "L_p47r_ROI"
+    },
+    {
+      "index": 171,
+      "hemisphere": "L",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "L_TGv_ROI"
+    },
+    {
+      "index": 172,
+      "hemisphere": "L",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "L_MBelt_ROI"
+    },
+    {
+      "index": 173,
+      "hemisphere": "L",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "L_LBelt_ROI"
+    },
+    {
+      "index": 174,
+      "hemisphere": "L",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "L_A4_ROI"
+    },
+    {
+      "index": 175,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_STSva_ROI"
+    },
+    {
+      "index": 176,
+      "hemisphere": "L",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "L_TE1m_ROI"
+    },
+    {
+      "index": 177,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_PI_ROI"
+    },
+    {
+      "index": 178,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_a32pr_ROI"
+    },
+    {
+      "index": 179,
+      "hemisphere": "L",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "L_p24_ROI"
+    },
+    {
+      "index": 180,
+      "hemisphere": "R",
+      "network": "Visual1",
+      "network_id": 1,
+      "glasser_label": "R_V1_ROI"
+    },
+    {
+      "index": 181,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_MST_ROI"
+    },
+    {
+      "index": 182,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_V6_ROI"
+    },
+    {
+      "index": 183,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_V2_ROI"
+    },
+    {
+      "index": 184,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_V3_ROI"
+    },
+    {
+      "index": 185,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_V4_ROI"
+    },
+    {
+      "index": 186,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_V8_ROI"
+    },
+    {
+      "index": 187,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_4_ROI"
+    },
+    {
+      "index": 188,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_3b_ROI"
+    },
+    {
+      "index": 189,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_FEF_ROI"
+    },
+    {
+      "index": 190,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_PEF_ROI"
+    },
+    {
+      "index": 191,
+      "hemisphere": "R",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "R_55b_ROI"
+    },
+    {
+      "index": 192,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_V3A_ROI"
+    },
+    {
+      "index": 193,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_RSC_ROI"
+    },
+    {
+      "index": 194,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_POS2_ROI"
+    },
+    {
+      "index": 195,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_V7_ROI"
+    },
+    {
+      "index": 196,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_IPS1_ROI"
+    },
+    {
+      "index": 197,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_FFC_ROI"
+    },
+    {
+      "index": 198,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_V3B_ROI"
+    },
+    {
+      "index": 199,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_LO1_ROI"
+    },
+    {
+      "index": 200,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_LO2_ROI"
+    },
+    {
+      "index": 201,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_PIT_ROI"
+    },
+    {
+      "index": 202,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_MT_ROI"
+    },
+    {
+      "index": 203,
+      "hemisphere": "R",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "R_A1_ROI"
+    },
+    {
+      "index": 204,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_PSL_ROI"
+    },
+    {
+      "index": 205,
+      "hemisphere": "R",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "R_SFL_ROI"
+    },
+    {
+      "index": 206,
+      "hemisphere": "R",
+      "network": "Posterior-Multimodal",
+      "network_id": 10,
+      "glasser_label": "R_PCV_ROI"
+    },
+    {
+      "index": 207,
+      "hemisphere": "R",
+      "network": "Posterior-Multimodal",
+      "network_id": 10,
+      "glasser_label": "R_STV_ROI"
+    },
+    {
+      "index": 208,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_7Pm_ROI"
+    },
+    {
+      "index": 209,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_7m_ROI"
+    },
+    {
+      "index": 210,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_POS1_ROI"
+    },
+    {
+      "index": 211,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_23d_ROI"
+    },
+    {
+      "index": 212,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_v23ab_ROI"
+    },
+    {
+      "index": 213,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_d23ab_ROI"
+    },
+    {
+      "index": 214,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_31pv_ROI"
+    },
+    {
+      "index": 215,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_5m_ROI"
+    },
+    {
+      "index": 216,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_5mv_ROI"
+    },
+    {
+      "index": 217,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_23c_ROI"
+    },
+    {
+      "index": 218,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_5L_ROI"
+    },
+    {
+      "index": 219,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_24dd_ROI"
+    },
+    {
+      "index": 220,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_24dv_ROI"
+    },
+    {
+      "index": 221,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_7AL_ROI"
+    },
+    {
+      "index": 222,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_SCEF_ROI"
+    },
+    {
+      "index": 223,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_6ma_ROI"
+    },
+    {
+      "index": 224,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_7Am_ROI"
+    },
+    {
+      "index": 225,
+      "hemisphere": "R",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "R_7PL_ROI"
+    },
+    {
+      "index": 226,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_7PC_ROI"
+    },
+    {
+      "index": 227,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_LIPv_ROI"
+    },
+    {
+      "index": 228,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_VIP_ROI"
+    },
+    {
+      "index": 229,
+      "hemisphere": "R",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "R_MIP_ROI"
+    },
+    {
+      "index": 230,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_1_ROI"
+    },
+    {
+      "index": 231,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_2_ROI"
+    },
+    {
+      "index": 232,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_3a_ROI"
+    },
+    {
+      "index": 233,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_6d_ROI"
+    },
+    {
+      "index": 234,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_6mp_ROI"
+    },
+    {
+      "index": 235,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_6v_ROI"
+    },
+    {
+      "index": 236,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_p24pr_ROI"
+    },
+    {
+      "index": 237,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_33pr_ROI"
+    },
+    {
+      "index": 238,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_a24pr_ROI"
+    },
+    {
+      "index": 239,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_p32pr_ROI"
+    },
+    {
+      "index": 240,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_a24_ROI"
+    },
+    {
+      "index": 241,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_d32_ROI"
+    },
+    {
+      "index": 242,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_8BM_ROI"
+    },
+    {
+      "index": 243,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_p32_ROI"
+    },
+    {
+      "index": 244,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_10r_ROI"
+    },
+    {
+      "index": 245,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_47m_ROI"
+    },
+    {
+      "index": 246,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_8Av_ROI"
+    },
+    {
+      "index": 247,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_8Ad_ROI"
+    },
+    {
+      "index": 248,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_9m_ROI"
+    },
+    {
+      "index": 249,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_8BL_ROI"
+    },
+    {
+      "index": 250,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_9p_ROI"
+    },
+    {
+      "index": 251,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_10d_ROI"
+    },
+    {
+      "index": 252,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_8C_ROI"
+    },
+    {
+      "index": 253,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_44_ROI"
+    },
+    {
+      "index": 254,
+      "hemisphere": "R",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "R_45_ROI"
+    },
+    {
+      "index": 255,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_47l_ROI"
+    },
+    {
+      "index": 256,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_a47r_ROI"
+    },
+    {
+      "index": 257,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_6r_ROI"
+    },
+    {
+      "index": 258,
+      "hemisphere": "R",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "R_IFJa_ROI"
+    },
+    {
+      "index": 259,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_IFJp_ROI"
+    },
+    {
+      "index": 260,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_IFSp_ROI"
+    },
+    {
+      "index": 261,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_IFSa_ROI"
+    },
+    {
+      "index": 262,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_p9-46v_ROI"
+    },
+    {
+      "index": 263,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_46_ROI"
+    },
+    {
+      "index": 264,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_a9-46v_ROI"
+    },
+    {
+      "index": 265,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_9-46d_ROI"
+    },
+    {
+      "index": 266,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_9a_ROI"
+    },
+    {
+      "index": 267,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_10v_ROI"
+    },
+    {
+      "index": 268,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_a10p_ROI"
+    },
+    {
+      "index": 269,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_10pp_ROI"
+    },
+    {
+      "index": 270,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_11l_ROI"
+    },
+    {
+      "index": 271,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_13l_ROI"
+    },
+    {
+      "index": 272,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_OFC_ROI"
+    },
+    {
+      "index": 273,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_47s_ROI"
+    },
+    {
+      "index": 274,
+      "hemisphere": "R",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "R_LIPd_ROI"
+    },
+    {
+      "index": 275,
+      "hemisphere": "R",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "R_6a_ROI"
+    },
+    {
+      "index": 276,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_i6-8_ROI"
+    },
+    {
+      "index": 277,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_s6-8_ROI"
+    },
+    {
+      "index": 278,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_43_ROI"
+    },
+    {
+      "index": 279,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_OP4_ROI"
+    },
+    {
+      "index": 280,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_OP1_ROI"
+    },
+    {
+      "index": 281,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_OP2-3_ROI"
+    },
+    {
+      "index": 282,
+      "hemisphere": "R",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "R_52_ROI"
+    },
+    {
+      "index": 283,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_RI_ROI"
+    },
+    {
+      "index": 284,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_PFcm_ROI"
+    },
+    {
+      "index": 285,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_PoI2_ROI"
+    },
+    {
+      "index": 286,
+      "hemisphere": "R",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "R_TA2_ROI"
+    },
+    {
+      "index": 287,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_FOP4_ROI"
+    },
+    {
+      "index": 288,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_MI_ROI"
+    },
+    {
+      "index": 289,
+      "hemisphere": "R",
+      "network": "Orbito-Affective",
+      "network_id": 12,
+      "glasser_label": "R_Pir_ROI"
+    },
+    {
+      "index": 290,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_AVI_ROI"
+    },
+    {
+      "index": 291,
+      "hemisphere": "R",
+      "network": "Orbito-Affective",
+      "network_id": 12,
+      "glasser_label": "R_AAIC_ROI"
+    },
+    {
+      "index": 292,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_FOP1_ROI"
+    },
+    {
+      "index": 293,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_FOP3_ROI"
+    },
+    {
+      "index": 294,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_FOP2_ROI"
+    },
+    {
+      "index": 295,
+      "hemisphere": "R",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "R_PFt_ROI"
+    },
+    {
+      "index": 296,
+      "hemisphere": "R",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "R_AIP_ROI"
+    },
+    {
+      "index": 297,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_EC_ROI"
+    },
+    {
+      "index": 298,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_PreS_ROI"
+    },
+    {
+      "index": 299,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_H_ROI"
+    },
+    {
+      "index": 300,
+      "hemisphere": "R",
+      "network": "Visual1",
+      "network_id": 1,
+      "glasser_label": "R_ProS_ROI"
+    },
+    {
+      "index": 301,
+      "hemisphere": "R",
+      "network": "Ventral-Multimodal",
+      "network_id": 11,
+      "glasser_label": "R_PeEc_ROI"
+    },
+    {
+      "index": 302,
+      "hemisphere": "R",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "R_STGa_ROI"
+    },
+    {
+      "index": 303,
+      "hemisphere": "R",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "R_PBelt_ROI"
+    },
+    {
+      "index": 304,
+      "hemisphere": "R",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "R_A5_ROI"
+    },
+    {
+      "index": 305,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_PHA1_ROI"
+    },
+    {
+      "index": 306,
+      "hemisphere": "R",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "R_PHA3_ROI"
+    },
+    {
+      "index": 307,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_STSda_ROI"
+    },
+    {
+      "index": 308,
+      "hemisphere": "R",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "R_STSdp_ROI"
+    },
+    {
+      "index": 309,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_STSvp_ROI"
+    },
+    {
+      "index": 310,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_TGd_ROI"
+    },
+    {
+      "index": 311,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_TE1a_ROI"
+    },
+    {
+      "index": 312,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_TE1p_ROI"
+    },
+    {
+      "index": 313,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_TE2a_ROI"
+    },
+    {
+      "index": 314,
+      "hemisphere": "R",
+      "network": "Ventral-Multimodal",
+      "network_id": 11,
+      "glasser_label": "R_TF_ROI"
+    },
+    {
+      "index": 315,
+      "hemisphere": "R",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "R_TE2p_ROI"
+    },
+    {
+      "index": 316,
+      "hemisphere": "R",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "R_PHT_ROI"
+    },
+    {
+      "index": 317,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_PH_ROI"
+    },
+    {
+      "index": 318,
+      "hemisphere": "R",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "R_TPOJ1_ROI"
+    },
+    {
+      "index": 319,
+      "hemisphere": "R",
+      "network": "Posterior-Multimodal",
+      "network_id": 10,
+      "glasser_label": "R_TPOJ2_ROI"
+    },
+    {
+      "index": 320,
+      "hemisphere": "R",
+      "network": "Posterior-Multimodal",
+      "network_id": 10,
+      "glasser_label": "R_TPOJ3_ROI"
+    },
+    {
+      "index": 321,
+      "hemisphere": "R",
+      "network": "Visual1",
+      "network_id": 1,
+      "glasser_label": "R_DVT_ROI"
+    },
+    {
+      "index": 322,
+      "hemisphere": "R",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "R_PGp_ROI"
+    },
+    {
+      "index": 323,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_IP2_ROI"
+    },
+    {
+      "index": 324,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_IP1_ROI"
+    },
+    {
+      "index": 325,
+      "hemisphere": "R",
+      "network": "Dorsal-Attention",
+      "network_id": 5,
+      "glasser_label": "R_IP0_ROI"
+    },
+    {
+      "index": 326,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_PFop_ROI"
+    },
+    {
+      "index": 327,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_PF_ROI"
+    },
+    {
+      "index": 328,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_PFm_ROI"
+    },
+    {
+      "index": 329,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_PGi_ROI"
+    },
+    {
+      "index": 330,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_PGs_ROI"
+    },
+    {
+      "index": 331,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_V6A_ROI"
+    },
+    {
+      "index": 332,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_VMV1_ROI"
+    },
+    {
+      "index": 333,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_VMV3_ROI"
+    },
+    {
+      "index": 334,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_PHA2_ROI"
+    },
+    {
+      "index": 335,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_V4t_ROI"
+    },
+    {
+      "index": 336,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_FST_ROI"
+    },
+    {
+      "index": 337,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_V3CD_ROI"
+    },
+    {
+      "index": 338,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_LO3_ROI"
+    },
+    {
+      "index": 339,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_VMV2_ROI"
+    },
+    {
+      "index": 340,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_31pd_ROI"
+    },
+    {
+      "index": 341,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_31a_ROI"
+    },
+    {
+      "index": 342,
+      "hemisphere": "R",
+      "network": "Visual2",
+      "network_id": 2,
+      "glasser_label": "R_VVC_ROI"
+    },
+    {
+      "index": 343,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_25_ROI"
+    },
+    {
+      "index": 344,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_s32_ROI"
+    },
+    {
+      "index": 345,
+      "hemisphere": "R",
+      "network": "Orbito-Affective",
+      "network_id": 12,
+      "glasser_label": "R_pOFC_ROI"
+    },
+    {
+      "index": 346,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_PoI1_ROI"
+    },
+    {
+      "index": 347,
+      "hemisphere": "R",
+      "network": "Somatomotor",
+      "network_id": 3,
+      "glasser_label": "R_Ig_ROI"
+    },
+    {
+      "index": 348,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_FOP5_ROI"
+    },
+    {
+      "index": 349,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_p10p_ROI"
+    },
+    {
+      "index": 350,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_p47r_ROI"
+    },
+    {
+      "index": 351,
+      "hemisphere": "R",
+      "network": "Language",
+      "network_id": 6,
+      "glasser_label": "R_TGv_ROI"
+    },
+    {
+      "index": 352,
+      "hemisphere": "R",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "R_MBelt_ROI"
+    },
+    {
+      "index": 353,
+      "hemisphere": "R",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "R_LBelt_ROI"
+    },
+    {
+      "index": 354,
+      "hemisphere": "R",
+      "network": "Auditory",
+      "network_id": 8,
+      "glasser_label": "R_A4_ROI"
+    },
+    {
+      "index": 355,
+      "hemisphere": "R",
+      "network": "Default",
+      "network_id": 9,
+      "glasser_label": "R_STSva_ROI"
+    },
+    {
+      "index": 356,
+      "hemisphere": "R",
+      "network": "Frontoparietal",
+      "network_id": 7,
+      "glasser_label": "R_TE1m_ROI"
+    },
+    {
+      "index": 357,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_PI_ROI"
+    },
+    {
+      "index": 358,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_a32pr_ROI"
+    },
+    {
+      "index": 359,
+      "hemisphere": "R",
+      "network": "Cingulo-Opercular",
+      "network_id": 4,
+      "glasser_label": "R_p24_ROI"
+    }
+  ]
+}

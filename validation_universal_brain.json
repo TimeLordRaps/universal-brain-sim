@@ -1,0 +1,656 @@
+{
+  "operator_file": "data/universal_brain_base_connectome.npz",
+  "source_model": "facebook/universal-brain-base",
+  "trace_gates": {
+    "linear": {
+      "passed": true,
+      "max_relative_error": 1.138859145260685e-16,
+      "min_correlation": 0.9999999999999999,
+      "n_probes": 4,
+      "steps": 20,
+      "dtype": "torch.float64",
+      "nonlinearity": "linear",
+      "leak": 0.0
+    },
+    "tanh_leaky": {
+      "passed": true,
+      "max_relative_error": 1.1450517779458144e-16,
+      "min_correlation": 0.9999999999999999,
+      "n_probes": 4,
+      "steps": 20,
+      "dtype": "torch.float64",
+      "nonlinearity": "tanh",
+      "leak": 0.5
+    },
+    "hill_leaky": {
+      "passed": true,
+      "max_relative_error": 1.1420214197105813e-16,
+      "min_correlation": 1.0,
+      "n_probes": 4,
+      "steps": 20,
+      "dtype": "torch.float64",
+      "nonlinearity": "hill",
+      "leak": 0.5
+    }
+  },
+  "arms": {
+    "real_dense": {
+      "source_model": "facebook/universal-brain-base",
+      "mode": "off_diag",
+      "n_regions": 407,
+      "spectral_norm": 0.85,
+      "top_k": null,
+      "homotopic_similarity": {
+        "n_hemi": 180,
+        "homotopic_mean": 0.2780539102224732,
+        "off_diag_mean": 0.03446997947711778,
+        "off_diag_std": 0.07484292611999864,
+        "z_score": 3.2546019159487116,
+        "median_rank": 1.0,
+        "mean_rank": 1.4277777777777778,
+        "top1_accuracy": 0.8833333333333333,
+        "top5_accuracy": 0.9722222222222222,
+        "top10_accuracy": 0.9833333333333333,
+        "chance_top1": 0.005555555555555556
+      },
+      "hemispheric_connectome": {
+        "n_pairs": 16110,
+        "pearson_r": 0.7580715610387725,
+        "ci95_low": 0.7493936066711837,
+        "ci95_high": 0.7664022400636823
+      },
+      "stimulation_propagation": {
+        "homotopic_response_mean": 0.01328431114707927,
+        "non_homotopic_response_mean": 0.0048772036064945,
+        "response_ratio": 2.723755704885857,
+        "median_rank": 1.0,
+        "top1_accuracy": 0.5222222222222223,
+        "top5_accuracy": 0.7888888888888889,
+        "top10_accuracy": 0.8722222222222222
+      },
+      "virtual_lesion_diaschisis": {
+        "n_lesions_tested": 20,
+        "homologous_diaschisis_l2": 0.002810374798894161,
+        "remote_lesion_diaschisis_l2": 0.0014691161052943862,
+        "diaschisis_specificity_ratio": 1.912969838643903,
+        "homolog_gt_remote_fraction": 0.9
+      },
+      "modality_clustering": {
+        "modalities": [
+          "eeg",
+          "meg",
+          "ieeg",
+          "fmri",
+          "fnirs"
+        ],
+        "cosine_matrix": [
+          [
+            1.0000000000000002,
+            0.17109537937624872,
+            0.0963581750693609,
+            -0.0027113554744976585,
+            -0.08787881198371317
+          ],
+          [
+            0.17109537937624872,
+            1.0,
+            0.11655570075966866,
+            0.020213201498305182,
+            -0.10875904925541197
+          ],
+          [
+            0.0963581750693609,
+            0.11655570075966866,
+            1.0,
+            0.0035544079521332445,
+            -0.07198378916543383
+          ],
+          [
+            -0.0027113554744976585,
+            0.020213201498305182,
+            0.0035544079521332445,
+            1.0,
+            0.2211420556893116
+          ],
+          [
+            -0.08787881198371317,
+            -0.10875904925541197,
+            -0.07198378916543383,
+            0.2211420556893116,
+            1.0
+          ]
+        ],
+        "electrophysiology_mean_cos": 0.1280030850684261,
+        "hemodynamic_mean_cos": 0.2211420556893116,
+        "within_physics_mean_cos": 0.15128782772364746,
+        "cross_physics_mean_cos": -0.0412608994047697,
+        "separation_gap": 0.19254872712841717
+      },
+      "cabnp_modularity": {
+        "n_within_pairs": 4195,
+        "n_between_pairs": 28025,
+        "within_network_mean": 0.05066318651500822,
+        "between_network_mean": 0.03195681345790595,
+        "enrichment": 0.018706373057102273,
+        "relative_gain": 0.5853641534611271,
+        "ci95_low": 0.01620804243315899,
+        "ci95_high": 0.021227671980168252
+      }
+    },
+    "real_sparse_k16": {
+      "source_model": "facebook/universal-brain-base",
+      "mode": "off_diag",
+      "n_regions": 407,
+      "spectral_norm": 0.8499999999999996,
+      "top_k": 16,
+      "homotopic_similarity": {
+        "n_hemi": 180,
+        "homotopic_mean": 0.2780539102224732,
+        "off_diag_mean": 0.03446997947711778,
+        "off_diag_std": 0.07484292611999864,
+        "z_score": 3.2546019159487116,
+        "median_rank": 1.0,
+        "mean_rank": 1.4277777777777778,
+        "top1_accuracy": 0.8833333333333333,
+        "top5_accuracy": 0.9722222222222222,
+        "top10_accuracy": 0.9833333333333333,
+        "chance_top1": 0.005555555555555556
+      },
+      "hemispheric_connectome": {
+        "n_pairs": 16110,
+        "pearson_r": 0.7580715610387725,
+        "ci95_low": 0.7493936066711837,
+        "ci95_high": 0.7664022400636823
+      },
+      "stimulation_propagation": {
+        "homotopic_response_mean": 0.015397069683443888,
+        "non_homotopic_response_mean": 0.001859313200513414,
+        "response_ratio": 8.28105220744535,
+        "median_rank": 1.0,
+        "top1_accuracy": 0.8111111111111111,
+        "top5_accuracy": 0.8888888888888888,
+        "top10_accuracy": 0.9
+      },
+      "virtual_lesion_diaschisis": {
+        "n_lesions_tested": 20,
+        "homologous_diaschisis_l2": 0.0021764754611492913,
+        "remote_lesion_diaschisis_l2": 0.00040074260845113333,
+        "diaschisis_specificity_ratio": 5.431105690411483,
+        "homolog_gt_remote_fraction": 0.9
+      },
+      "modality_clustering": {
+        "modalities": [
+          "eeg",
+          "meg",
+          "ieeg",
+          "fmri",
+          "fnirs"
+        ],
+        "cosine_matrix": [
+          [
+            1.0000000000000002,
+            0.17109537937624872,
+            0.0963581750693609,
+            -0.0027113554744976585,
+            -0.08787881198371317
+          ],
+          [
+            0.17109537937624872,
+            1.0,
+            0.11655570075966866,
+            0.020213201498305182,
+            -0.10875904925541197
+          ],
+          [
+            0.0963581750693609,
+            0.11655570075966866,
+            1.0,
+            0.0035544079521332445,
+            -0.07198378916543383
+          ],
+          [
+            -0.0027113554744976585,
+            0.020213201498305182,
+            0.0035544079521332445,
+            1.0,
+            0.2211420556893116
+          ],
+          [
+            -0.08787881198371317,
+            -0.10875904925541197,
+            -0.07198378916543383,
+            0.2211420556893116,
+            1.0
+          ]
+        ],
+        "electrophysiology_mean_cos": 0.1280030850684261,
+        "hemodynamic_mean_cos": 0.2211420556893116,
+        "within_physics_mean_cos": 0.15128782772364746,
+        "cross_physics_mean_cos": -0.0412608994047697,
+        "separation_gap": 0.19254872712841717
+      },
+      "cabnp_modularity": {
+        "n_within_pairs": 4195,
+        "n_between_pairs": 28025,
+        "within_network_mean": 0.05066318651500822,
+        "between_network_mean": 0.03195681345790595,
+        "enrichment": 0.018706373057102273,
+        "relative_gain": 0.5853641534611271,
+        "ci95_low": 0.01620804243315899,
+        "ci95_high": 0.021227671980168252
+      }
+    },
+    "real_sparse_k32": {
+      "source_model": "facebook/universal-brain-base",
+      "mode": "off_diag",
+      "n_regions": 407,
+      "spectral_norm": 0.85,
+      "top_k": 32,
+      "homotopic_similarity": {
+        "n_hemi": 180,
+        "homotopic_mean": 0.2780539102224732,
+        "off_diag_mean": 0.03446997947711778,
+        "off_diag_std": 0.07484292611999864,
+        "z_score": 3.2546019159487116,
+        "median_rank": 1.0,
+        "mean_rank": 1.4277777777777778,
+        "top1_accuracy": 0.8833333333333333,
+        "top5_accuracy": 0.9722222222222222,
+        "top10_accuracy": 0.9833333333333333,
+        "chance_top1": 0.005555555555555556
+      },
+      "hemispheric_connectome": {
+        "n_pairs": 16110,
+        "pearson_r": 0.7580715610387725,
+        "ci95_low": 0.7493936066711837,
+        "ci95_high": 0.7664022400636823
+      },
+      "stimulation_propagation": {
+        "homotopic_response_mean": 0.012036700025164687,
+        "non_homotopic_response_mean": 0.0023881074506111144,
+        "response_ratio": 5.040267355677194,
+        "median_rank": 1.0,
+        "top1_accuracy": 0.8388888888888889,
+        "top5_accuracy": 0.9611111111111111,
+        "top10_accuracy": 0.9666666666666667
+      },
+      "virtual_lesion_diaschisis": {
+        "n_lesions_tested": 20,
+        "homologous_diaschisis_l2": 0.0019120226976348388,
+        "remote_lesion_diaschisis_l2": 0.000550741076054135,
+        "diaschisis_specificity_ratio": 3.471727061532808,
+        "homolog_gt_remote_fraction": 1.0
+      },
+      "modality_clustering": {
+        "modalities": [
+          "eeg",
+          "meg",
+          "ieeg",
+          "fmri",
+          "fnirs"
+        ],
+        "cosine_matrix": [
+          [
+            1.0000000000000002,
+            0.17109537937624872,
+            0.0963581750693609,
+            -0.0027113554744976585,
+            -0.08787881198371317
+          ],
+          [
+            0.17109537937624872,
+            1.0,
+            0.11655570075966866,
+            0.020213201498305182,
+            -0.10875904925541197
+          ],
+          [
+            0.0963581750693609,
+            0.11655570075966866,
+            1.0,
+            0.0035544079521332445,
+            -0.07198378916543383
+          ],
+          [
+            -0.0027113554744976585,
+            0.020213201498305182,
+            0.0035544079521332445,
+            1.0,
+            0.2211420556893116
+          ],
+          [
+            -0.08787881198371317,
+            -0.10875904925541197,
+            -0.07198378916543383,
+            0.2211420556893116,
+            1.0
+          ]
+        ],
+        "electrophysiology_mean_cos": 0.1280030850684261,
+        "hemodynamic_mean_cos": 0.2211420556893116,
+        "within_physics_mean_cos": 0.15128782772364746,
+        "cross_physics_mean_cos": -0.0412608994047697,
+        "separation_gap": 0.19254872712841717
+      },
+      "cabnp_modularity": {
+        "n_within_pairs": 4195,
+        "n_between_pairs": 28025,
+        "within_network_mean": 0.05066318651500822,
+        "between_network_mean": 0.03195681345790595,
+        "enrichment": 0.018706373057102273,
+        "relative_gain": 0.5853641534611271,
+        "ci95_low": 0.01620804243315899,
+        "ci95_high": 0.021227671980168252
+      }
+    },
+    "control_size_only": {
+      "source_model": "facebook/universal-brain-base:size_only",
+      "mode": "size_only_control",
+      "n_regions": 407,
+      "spectral_norm": 0.8499999999999996,
+      "top_k": null,
+      "homotopic_similarity": {
+        "n_hemi": 180,
+        "homotopic_mean": -0.07951412369074536,
+        "off_diag_mean": -0.40125251983159843,
+        "off_diag_std": 0.4275746678936969,
+        "z_score": 0.7524730071727338,
+        "median_rank": 20.5,
+        "mean_rank": 28.944444444444443,
+        "top1_accuracy": 0.05,
+        "top5_accuracy": 0.16666666666666666,
+        "top10_accuracy": 0.28888888888888886,
+        "chance_top1": 0.005555555555555556
+      },
+      "hemispheric_connectome": {
+        "n_pairs": 16110,
+        "pearson_r": 0.9530822638908024,
+        "ci95_low": 0.9508552212294841,
+        "ci95_high": 0.9551513013832862
+      },
+      "stimulation_propagation": {
+        "homotopic_response_mean": 0.010853093838350751,
+        "non_homotopic_response_mean": 0.009151794773834819,
+        "response_ratio": 1.185897860098435,
+        "median_rank": 56.5,
+        "top1_accuracy": 0.016666666666666666,
+        "top5_accuracy": 0.07222222222222222,
+        "top10_accuracy": 0.1
+      },
+      "virtual_lesion_diaschisis": {
+        "n_lesions_tested": 20,
+        "homologous_diaschisis_l2": 0.0026119100965796664,
+        "remote_lesion_diaschisis_l2": 0.0022768501944896314,
+        "diaschisis_specificity_ratio": 1.1471593971799012,
+        "homolog_gt_remote_fraction": 0.55
+      },
+      "modality_clustering": {
+        "modalities": [
+          "eeg",
+          "meg",
+          "ieeg",
+          "fmri",
+          "fnirs"
+        ],
+        "cosine_matrix": [
+          [
+            1.0000000000000002,
+            0.17109537937624872,
+            0.0963581750693609,
+            -0.0027113554744976585,
+            -0.08787881198371317
+          ],
+          [
+            0.17109537937624872,
+            1.0,
+            0.11655570075966866,
+            0.020213201498305182,
+            -0.10875904925541197
+          ],
+          [
+            0.0963581750693609,
+            0.11655570075966866,
+            1.0,
+            0.0035544079521332445,
+            -0.07198378916543383
+          ],
+          [
+            -0.0027113554744976585,
+            0.020213201498305182,
+            0.0035544079521332445,
+            1.0,
+            0.2211420556893116
+          ],
+          [
+            -0.08787881198371317,
+            -0.10875904925541197,
+            -0.07198378916543383,
+            0.2211420556893116,
+            1.0
+          ]
+        ],
+        "electrophysiology_mean_cos": 0.1280030850684261,
+        "hemodynamic_mean_cos": 0.2211420556893116,
+        "within_physics_mean_cos": 0.15128782772364746,
+        "cross_physics_mean_cos": -0.0412608994047697,
+        "separation_gap": 0.19254872712841717
+      },
+      "cabnp_modularity": {
+        "n_within_pairs": 4195,
+        "n_between_pairs": 28025,
+        "within_network_mean": -0.36196768121162476,
+        "between_network_mean": -0.4082809260303172,
+        "enrichment": 0.04631324481869242,
+        "relative_gain": 0.11343475010942196,
+        "ci95_low": 0.03230676990779594,
+        "ci95_high": 0.05892195005037504
+      }
+    },
+    "control_shuffled": {
+      "source_model": "facebook/universal-brain-base:shuffled(seed=0)",
+      "mode": "off_diag_shuffled",
+      "n_regions": 407,
+      "spectral_norm": 0.8499999999999999,
+      "top_k": null,
+      "homotopic_similarity": {
+        "n_hemi": 180,
+        "homotopic_mean": 0.002250074649166397,
+        "off_diag_mean": 0.007240417211051668,
+        "off_diag_std": 0.11212349370253358,
+        "z_score": -0.04450755499221933,
+        "median_rank": 91.5,
+        "mean_rank": 91.55555555555556,
+        "top1_accuracy": 0.011111111111111112,
+        "top5_accuracy": 0.044444444444444446,
+        "top10_accuracy": 0.07777777777777778,
+        "chance_top1": 0.005555555555555556
+      },
+      "hemispheric_connectome": {
+        "n_pairs": 16110,
+        "pearson_r": -0.008181588998103133,
+        "ci95_low": -0.0236876933157569,
+        "ci95_high": 0.00666941536404574
+      },
+      "stimulation_propagation": {
+        "homotopic_response_mean": -5.6432006477058233e-05,
+        "non_homotopic_response_mean": 0.0012345015554243001,
+        "response_ratio": -0.04571238183467696,
+        "median_rank": 95.5,
+        "top1_accuracy": 0.027777777777777776,
+        "top5_accuracy": 0.05,
+        "top10_accuracy": 0.06666666666666667
+      },
+      "virtual_lesion_diaschisis": {
+        "n_lesions_tested": 20,
+        "homologous_diaschisis_l2": 0.0028354851339017174,
+        "remote_lesion_diaschisis_l2": 0.0022597735831063523,
+        "diaschisis_specificity_ratio": 1.254765147756075,
+        "homolog_gt_remote_fraction": 0.5
+      },
+      "modality_clustering": {
+        "modalities": [
+          "eeg",
+          "meg",
+          "ieeg",
+          "fmri",
+          "fnirs"
+        ],
+        "cosine_matrix": [
+          [
+            1.0000000000000002,
+            0.17109537937624872,
+            0.0963581750693609,
+            -0.0027113554744976585,
+            -0.08787881198371317
+          ],
+          [
+            0.17109537937624872,
+            1.0,
+            0.11655570075966866,
+            0.020213201498305182,
+            -0.10875904925541197
+          ],
+          [
+            0.0963581750693609,
+            0.11655570075966866,
+            1.0,
+            0.0035544079521332445,
+            -0.07198378916543383
+          ],
+          [
+            -0.0027113554744976585,
+            0.020213201498305182,
+            0.0035544079521332445,
+            1.0,
+            0.2211420556893116
+          ],
+          [
+            -0.08787881198371317,
+            -0.10875904925541197,
+            -0.07198378916543383,
+            0.2211420556893116,
+            1.0
+          ]
+        ],
+        "electrophysiology_mean_cos": 0.1280030850684261,
+        "hemodynamic_mean_cos": 0.2211420556893116,
+        "within_physics_mean_cos": 0.15128782772364746,
+        "cross_physics_mean_cos": -0.0412608994047697,
+        "separation_gap": 0.19254872712841717
+      },
+      "cabnp_modularity": {
+        "n_within_pairs": 4195,
+        "n_between_pairs": 28025,
+        "within_network_mean": 0.009797154714546848,
+        "between_network_mean": 0.0067697536736517515,
+        "enrichment": 0.003027401040895096,
+        "relative_gain": 0.44719515462991,
+        "ci95_low": -0.0007360408783706626,
+        "ci95_high": 0.006578433815435302
+      }
+    },
+    "control_random": {
+      "source_model": "facebook/universal-brain-base:random(seed=0)",
+      "mode": "off_diag_random",
+      "n_regions": 407,
+      "spectral_norm": 0.8499999999999999,
+      "top_k": null,
+      "homotopic_similarity": {
+        "n_hemi": 180,
+        "homotopic_mean": -0.015790077370844542,
+        "off_diag_mean": -4.032926953427112e-05,
+        "off_diag_std": 0.11160349885853446,
+        "z_score": -0.14112235066459897,
+        "median_rank": 106.0,
+        "mean_rank": 98.57222222222222,
+        "top1_accuracy": 0.005555555555555556,
+        "top5_accuracy": 0.03333333333333333,
+        "top10_accuracy": 0.05,
+        "chance_top1": 0.005555555555555556
+      },
+      "hemispheric_connectome": {
+        "n_pairs": 16110,
+        "pearson_r": 0.002640830694785668,
+        "ci95_low": -0.013612715282260535,
+        "ci95_high": 0.017305700694976566
+      },
+      "stimulation_propagation": {
+        "homotopic_response_mean": -0.0068631105996532805,
+        "non_homotopic_response_mean": -0.00020828658769743693,
+        "response_ratio": -32.95032424086198,
+        "median_rank": 104.5,
+        "top1_accuracy": 0.005555555555555556,
+        "top5_accuracy": 0.016666666666666666,
+        "top10_accuracy": 0.044444444444444446
+      },
+      "virtual_lesion_diaschisis": {
+        "n_lesions_tested": 20,
+        "homologous_diaschisis_l2": 0.025573483606773834,
+        "remote_lesion_diaschisis_l2": 0.035502645330938436,
+        "diaschisis_specificity_ratio": 0.7203261438236567,
+        "homolog_gt_remote_fraction": 0.45
+      },
+      "modality_clustering": {
+        "modalities": [
+          "eeg",
+          "meg",
+          "ieeg",
+          "fmri",
+          "fnirs"
+        ],
+        "cosine_matrix": [
+          [
+            1.0000000000000002,
+            0.17109537937624872,
+            0.0963581750693609,
+            -0.0027113554744976585,
+            -0.08787881198371317
+          ],
+          [
+            0.17109537937624872,
+            1.0,
+            0.11655570075966866,
+            0.020213201498305182,
+            -0.10875904925541197
+          ],
+          [
+            0.0963581750693609,
+            0.11655570075966866,
+            1.0,
+            0.0035544079521332445,
+            -0.07198378916543383
+          ],
+          [
+            -0.0027113554744976585,
+            0.020213201498305182,
+            0.0035544079521332445,
+            1.0,
+            0.2211420556893116
+          ],
+          [
+            -0.08787881198371317,
+            -0.10875904925541197,
+            -0.07198378916543383,
+            0.2211420556893116,
+            1.0
+          ]
+        ],
+        "electrophysiology_mean_cos": 0.1280030850684261,
+        "hemodynamic_mean_cos": 0.2211420556893116,
+        "within_physics_mean_cos": 0.15128782772364746,
+        "cross_physics_mean_cos": -0.0412608994047697,
+        "separation_gap": 0.19254872712841717
+      },
+      "cabnp_modularity": {
+        "n_within_pairs": 4195,
+        "n_between_pairs": 28025,
+        "within_network_mean": -0.0007029135830334764,
+        "between_network_mean": 9.831703767490618e-06,
+        "enrichment": -0.0007127452868009671,
+        "relative_gain": -72.49458523737475,
+        "ci95_low": -0.0043307524421032995,
+        "ci95_high": 0.00283714671287862
+      }
+    }
+  }
+}

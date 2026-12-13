@@ -1,0 +1,314 @@
+{
+  "hcp_fc": {
+    "xtiny": {
+      "all_pairs": {
+        "r": 0.09933865404173647,
+        "ci95_low": 0.09076555937521315,
+        "ci95_high": 0.1072460383355567
+      },
+      "non_homotopic": {
+        "r": 0.08782102805046366,
+        "ci95_low": 0.07958741141170297,
+        "ci95_high": 0.09593600076013586
+      },
+      "intra_hemispheric": {
+        "r": 0.09837421197479701,
+        "ci95_low": 0.08616997672819889,
+        "ci95_high": 0.11042065154757358
+      },
+      "network_12x12_all_r": 0.20423551991041541,
+      "network_12x12_offdiag_r": 0.12641158334442684,
+      "distance_partial_r": 0.07110415738321157,
+      "long_range_60mm_r": 0.08864551705557164,
+      "long_range_90mm_r": 0.08460355724707577
+    },
+    "tiny": {
+      "all_pairs": {
+        "r": 0.11320794920757246,
+        "ci95_low": 0.10469942277116238,
+        "ci95_high": 0.1217843015196348
+      },
+      "non_homotopic": {
+        "r": 0.0999319375111648,
+        "ci95_low": 0.09229335154815912,
+        "ci95_high": 0.10879617665609845
+      },
+      "intra_hemispheric": {
+        "r": 0.1046989522080517,
+        "ci95_low": 0.09201638776309327,
+        "ci95_high": 0.11571301483918688
+      },
+      "network_12x12_all_r": 0.3350094551373012,
+      "network_12x12_offdiag_r": 0.2574106035542267,
+      "distance_partial_r": 0.07547217518766032,
+      "long_range_60mm_r": 0.08339227680967061,
+      "long_range_90mm_r": 0.07171054425787146
+    },
+    "small": {
+      "all_pairs": {
+        "r": 0.12621164668452486,
+        "ci95_low": 0.11778306224959165,
+        "ci95_high": 0.13475306791071123
+      },
+      "non_homotopic": {
+        "r": 0.11173074080833012,
+        "ci95_low": 0.10349288060458513,
+        "ci95_high": 0.12005076068314627
+      },
+      "intra_hemispheric": {
+        "r": 0.11836994470479456,
+        "ci95_low": 0.10502016344363481,
+        "ci95_high": 0.1307833390795247
+      },
+      "network_12x12_all_r": 0.3599528784742596,
+      "network_12x12_offdiag_r": 0.28308014677906806,
+      "distance_partial_r": 0.09000353376633456,
+      "long_range_60mm_r": 0.08981540587107578,
+      "long_range_90mm_r": 0.08528884121022184
+    },
+    "base": {
+      "all_pairs": {
+        "r": 0.13318855734377022,
+        "ci95_low": 0.123708002368997,
+        "ci95_high": 0.14229272185881747
+      },
+      "non_homotopic": {
+        "r": 0.1132215519899548,
+        "ci95_low": 0.10516019183064482,
+        "ci95_high": 0.12200242526907919
+      },
+      "intra_hemispheric": {
+        "r": 0.12721141189004717,
+        "ci95_low": 0.11534485721979011,
+        "ci95_high": 0.13893606332654523
+      },
+      "network_12x12_all_r": 0.3362449973123728,
+      "network_12x12_offdiag_r": 0.24080199262784296,
+      "distance_partial_r": 0.09378225123128188,
+      "long_range_60mm_r": 0.09607687999464837,
+      "long_range_90mm_r": 0.08990490564527838
+    },
+    "control_size_only": {
+      "all_pairs": {
+        "r": -0.06767238248742415,
+        "ci95_low": -0.07474727048561278,
+        "ci95_high": -0.060188247628731636
+      },
+      "non_homotopic": {
+        "r": -0.07349516183417708,
+        "ci95_low": -0.08045766260194082,
+        "ci95_high": -0.06583299774240105
+      },
+      "intra_hemispheric": {
+        "r": -0.05565109958479883,
+        "ci95_low": -0.06701194980204662,
+        "ci95_high": -0.04562508661791589
+      },
+      "network_12x12_all_r": -0.16141760284987128,
+      "network_12x12_offdiag_r": -0.2389204307976131,
+      "distance_partial_r": -0.09271406831341181,
+      "long_range_60mm_r": -0.07786728025527838,
+      "long_range_90mm_r": -0.04482491160565712
+    },
+    "control_shuffled": {
+      "all_pairs": {
+        "r": 0.022910699195358805,
+        "ci95_low": 0.016404289207761526,
+        "ci95_high": 0.030246990065368972
+      },
+      "non_homotopic": {
+        "r": 0.023367127397981424,
+        "ci95_low": 0.01640351164591007,
+        "ci95_high": 0.030956721230404795
+      },
+      "intra_hemispheric": {
+        "r": 0.026397268470982515,
+        "ci95_low": 0.015683055341356805,
+        "ci95_high": 0.037987761457832406
+      },
+      "network_12x12_all_r": 0.2526715264426915,
+      "network_12x12_offdiag_r": 0.3719604732067869,
+      "distance_partial_r": 0.023447815743550662,
+      "long_range_60mm_r": 0.016645985482210603,
+      "long_range_90mm_r": 0.009544027550678189
+    },
+    "control_random": {
+      "all_pairs": {
+        "r": -0.00045984596029020083,
+        "ci95_low": -0.00816902634967439,
+        "ci95_high": 0.007243967163266671
+      },
+      "non_homotopic": {
+        "r": 0.0002418418851259606,
+        "ci95_low": -0.00734408050687718,
+        "ci95_high": 0.007263369295803327
+      },
+      "intra_hemispheric": {
+        "r": -0.006544212229585185,
+        "ci95_low": -0.016875961776020916,
+        "ci95_high": 0.004200178168204707
+      },
+      "network_12x12_all_r": 0.22447328828296534,
+      "network_12x12_offdiag_r": 0.12835943055726626,
+      "distance_partial_r": 0.000983449670331397,
+      "long_range_60mm_r": 0.003944833579576514,
+      "long_range_90mm_r": 0.007549512037678412
+    }
+  },
+  "parcel_norm_vs_vertex_count_r": 0.6170327501549384,
+  "network_tms_real_cap050_k32": {
+    "mean_specificity_ratio": 5.477785659107927,
+    "networks": {
+      "Visual1": {
+        "n_parcels": 6,
+        "on_network_spread": 0.008801898510128026,
+        "off_network_spread": 0.002125016753934132,
+        "specificity_ratio": 4.142037230451338
+      },
+      "Visual2": {
+        "n_parcels": 54,
+        "on_network_spread": 0.03554289195458093,
+        "off_network_spread": 0.014950684910079948,
+        "specificity_ratio": 2.377342052778963
+      },
+      "Somatomotor": {
+        "n_parcels": 39,
+        "on_network_spread": 0.030370247280222466,
+        "off_network_spread": 0.011002979252685643,
+        "specificity_ratio": 2.760183999511732
+      },
+      "Cingulo-Opercular": {
+        "n_parcels": 56,
+        "on_network_spread": 0.03222111412227103,
+        "off_network_spread": 0.020191461330605908,
+        "specificity_ratio": 1.5957792056105795
+      },
+      "Dorsal-Attention": {
+        "n_parcels": 23,
+        "on_network_spread": 0.01593649823464749,
+        "off_network_spread": 0.008473816584895577,
+        "specificity_ratio": 1.8806753810383394
+      },
+      "Language": {
+        "n_parcels": 23,
+        "on_network_spread": 0.014731698433714961,
+        "off_network_spread": 0.0087495589630597,
+        "specificity_ratio": 1.6837075441072655
+      },
+      "Frontoparietal": {
+        "n_parcels": 50,
+        "on_network_spread": 0.030134642600634795,
+        "off_network_spread": 0.017331777727788333,
+        "specificity_ratio": 1.7386931146895228
+      },
+      "Auditory": {
+        "n_parcels": 15,
+        "on_network_spread": 0.010729003958812496,
+        "off_network_spread": 0.004273694594483573,
+        "specificity_ratio": 2.5104751220785286
+      },
+      "Default": {
+        "n_parcels": 77,
+        "on_network_spread": 0.028011665762446673,
+        "off_network_spread": 0.02199619385269535,
+        "specificity_ratio": 1.2734778548523387
+      },
+      "Posterior-Multimodal": {
+        "n_parcels": 7,
+        "on_network_spread": 0.008085909320407314,
+        "off_network_spread": 0.002811463458739127,
+        "specificity_ratio": 2.8760499430547988
+      },
+      "Ventral-Multimodal": {
+        "n_parcels": 4,
+        "on_network_spread": 0.014271790929964667,
+        "off_network_spread": 0.00037066914863317376,
+        "specificity_ratio": 38.5027752716709
+      },
+      "Orbito-Affective": {
+        "n_parcels": 6,
+        "on_network_spread": 0.007766291106244716,
+        "off_network_spread": 0.0017681881420307834,
+        "specificity_ratio": 4.392231189450827
+      }
+    }
+  },
+  "network_tms_shuffled": {
+    "mean_specificity_ratio": 4.098626864552541,
+    "networks": {
+      "Visual1": {
+        "n_parcels": 6,
+        "on_network_spread": 0.0026079043443327787,
+        "off_network_spread": -0.00011927780340168995,
+        "specificity_ratio": 21.86412115211563
+      },
+      "Visual2": {
+        "n_parcels": 54,
+        "on_network_spread": 0.013558268386732306,
+        "off_network_spread": -0.0015954495538978795,
+        "specificity_ratio": 8.498086544703208
+      },
+      "Somatomotor": {
+        "n_parcels": 39,
+        "on_network_spread": -0.007167797451453166,
+        "off_network_spread": -0.005149507358828089,
+        "specificity_ratio": -1.3919384810985869
+      },
+      "Cingulo-Opercular": {
+        "n_parcels": 56,
+        "on_network_spread": -0.008796766743551473,
+        "off_network_spread": -0.005995735662170073,
+        "specificity_ratio": -1.4671705423997303
+      },
+      "Dorsal-Attention": {
+        "n_parcels": 23,
+        "on_network_spread": -0.001692991913863614,
+        "off_network_spread": -0.0022106518353674225,
+        "specificity_ratio": -0.7658338082813613
+      },
+      "Language": {
+        "n_parcels": 23,
+        "on_network_spread": -0.0025438607343488393,
+        "off_network_spread": -0.002153316411189888,
+        "specificity_ratio": -1.181368758037349
+      },
+      "Frontoparietal": {
+        "n_parcels": 50,
+        "on_network_spread": -0.0016775950449374787,
+        "off_network_spread": -0.0026873514866748854,
+        "specificity_ratio": -0.6242559089332974
+      },
+      "Auditory": {
+        "n_parcels": 15,
+        "on_network_spread": 0.005204797169922104,
+        "off_network_spread": 0.0009055271045137175,
+        "specificity_ratio": 5.747809363163307
+      },
+      "Default": {
+        "n_parcels": 77,
+        "on_network_spread": -0.009716341302115974,
+        "off_network_spread": -0.007465404493588144,
+        "specificity_ratio": -1.3015157196721365
+      },
+      "Posterior-Multimodal": {
+        "n_parcels": 7,
+        "on_network_spread": 0.0018234155913035646,
+        "off_network_spread": -0.0004849010881839617,
+        "specificity_ratio": 3.7603866762447797
+      },
+      "Ventral-Multimodal": {
+        "n_parcels": 4,
+        "on_network_spread": 0.0016709962325152095,
+        "off_network_spread": -0.00018808520294284298,
+        "specificity_ratio": 8.884251426323031
+      },
+      "Orbito-Affective": {
+        "n_parcels": 6,
+        "on_network_spread": 0.02895277456753868,
+        "off_network_spread": -0.004043146904663741,
+        "specificity_ratio": 7.160950430502998
+      }
+    }
+  },
+  "cpu_ms_per_20step_sim": 0.7206874999974389
+}

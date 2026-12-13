@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.safetensors
+*.pt
+*.pth
+.venv/
+paper/*.aux
+paper/*.log
+paper/*.out
+

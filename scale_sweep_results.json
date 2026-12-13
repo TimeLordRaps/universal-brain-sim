@@ -1,0 +1,74 @@
+{
+  "xtiny": {
+    "model_id": "facebook/universal-brain-xtiny",
+    "homo_top1": 0.6888888888888889,
+    "homo_med_rank": 1.0,
+    "lr_connectome_r": 0.7875859036800595,
+    "lr_ci95": [
+      0.7805098191765609,
+      0.7946401977534973
+    ],
+    "cabnp_within_hemi": 0.06764037319591709,
+    "cabnp_between_hemi": 0.01906702919171417,
+    "cabnp_enrichment": 0.04857334400420292,
+    "stim_top1_dense": 0.12777777777777777,
+    "stim_top1_k16": 0.5,
+    "stim_top1_k32": 0.32222222222222224,
+    "diaschisis_k16": 5.273693242709616,
+    "modality_gap": 0.5266877349147017
+  },
+  "tiny": {
+    "model_id": "facebook/universal-brain-tiny",
+    "homo_top1": 0.7444444444444445,
+    "homo_med_rank": 1.0,
+    "lr_connectome_r": 0.6696208819794112,
+    "lr_ci95": [
+      0.6571539199981844,
+      0.6803321135156875
+    ],
+    "cabnp_within_hemi": 0.06610758112411824,
+    "cabnp_between_hemi": 0.021553425478310483,
+    "cabnp_enrichment": 0.04455415564580776,
+    "stim_top1_dense": 0.31666666666666665,
+    "stim_top1_k16": 0.6222222222222222,
+    "stim_top1_k32": 0.5666666666666667,
+    "diaschisis_k16": 6.257062272657573,
+    "modality_gap": 0.26935337421736216
+  },
+  "small": {
+    "model_id": "facebook/universal-brain-small",
+    "homo_top1": 0.8,
+    "homo_med_rank": 1.0,
+    "lr_connectome_r": 0.708959143692142,
+    "lr_ci95": [
+      0.6980108202996154,
+      0.719416805144124
+    ],
+    "cabnp_within_hemi": 0.07861088689467323,
+    "cabnp_between_hemi": 0.03725537592102698,
+    "cabnp_enrichment": 0.04135551097364625,
+    "stim_top1_dense": 0.28888888888888886,
+    "stim_top1_k16": 0.6944444444444444,
+    "stim_top1_k32": 0.6333333333333333,
+    "diaschisis_k16": 6.581769825056529,
+    "modality_gap": 0.22496613228479725
+  },
+  "base": {
+    "model_id": "facebook/universal-brain-base",
+    "homo_top1": 0.8833333333333333,
+    "homo_med_rank": 1.0,
+    "lr_connectome_r": 0.7580715610387725,
+    "lr_ci95": [
+      0.7493936066711837,
+      0.7664022400636823
+    ],
+    "cabnp_within_hemi": 0.05066318651500822,
+    "cabnp_between_hemi": 0.03195681345790595,
+    "cabnp_enrichment": 0.018706373057102273,
+    "stim_top1_dense": 0.5222222222222223,
+    "stim_top1_k16": 0.8111111111111111,
+    "stim_top1_k32": 0.8388888888888889,
+    "diaschisis_k16": 5.431105690411483,
+    "modality_gap": 0.19254872712841717
+  }
+}

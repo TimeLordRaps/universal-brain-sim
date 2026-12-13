@@ -1,0 +1,429 @@
+{
+  "ensemble_trace_gates": {
+    "linear": {
+      "passed": true,
+      "max_relative_error": 2.1496627538849183e-16,
+      "min_correlation": 0.9999999999999998,
+      "n_probes": 4,
+      "steps": 20,
+      "dtype": "torch.float64",
+      "nonlinearity": "linear",
+      "leak": 0.0
+    },
+    "tanh_leaky": {
+      "passed": true,
+      "max_relative_error": 1.1395619603395237e-16,
+      "min_correlation": 0.9999999999999999,
+      "n_probes": 4,
+      "steps": 20,
+      "dtype": "torch.float64",
+      "nonlinearity": "tanh",
+      "leak": 0.5
+    },
+    "hill_leaky": {
+      "passed": true,
+      "max_relative_error": 5.714194434475572e-17,
+      "min_correlation": 0.9999999999999999,
+      "n_probes": 4,
+      "steps": 20,
+      "dtype": "torch.float64",
+      "nonlinearity": "hill",
+      "leak": 0.5
+    }
+  },
+  "arms": {
+    "base_off_diag": {
+      "homotopic_symmetry": {
+        "n_hemi": 180,
+        "homotopic_mean": 0.2780539102224732,
+        "off_diag_mean": 0.03446997947711778,
+        "off_diag_std": 0.07484292611999864,
+        "z_score": 3.2546019159487116,
+        "median_rank": 1.0,
+        "mean_rank": 1.4277777777777778,
+        "top1_accuracy": 0.8833333333333333,
+        "top5_accuracy": 0.9722222222222222,
+        "top10_accuracy": 0.9833333333333333,
+        "chance_top1": 0.005555555555555556
+      },
+      "hemispheric_connectome": {
+        "n_pairs": 16110,
+        "pearson_r": 0.7580715610387725,
+        "ci95_low": 0.7493936066711837,
+        "ci95_high": 0.7664022400636823
+      },
+      "cabnp_modularity": {
+        "n_within_pairs": 4195,
+        "n_between_pairs": 28025,
+        "within_network_mean": 0.05066318651500822,
+        "between_network_mean": 0.03195681345790595,
+        "enrichment": 0.018706373057102273,
+        "relative_gain": 0.5853641534611271,
+        "ci95_low": 0.01620804243315899,
+        "ci95_high": 0.021227671980168252
+      },
+      "hcp_fc_similarity": {
+        "all_pairs": {
+          "r": 0.13318855734377022,
+          "ci95_low": 0.123708002368997,
+          "ci95_high": 0.14229272185881747
+        },
+        "non_homotopic": {
+          "r": 0.1132215519899548,
+          "ci95_low": 0.10516019183064482,
+          "ci95_high": 0.12200242526907919
+        },
+        "intra_hemispheric": {
+          "r": 0.12721141189004717,
+          "ci95_low": 0.11534485721979011,
+          "ci95_high": 0.13893606332654523
+        },
+        "network_12x12_all_r": 0.3362449973123728,
+        "network_12x12_offdiag_r": 0.24080199262784296,
+        "distance_partial_r": 0.09378225123128188,
+        "long_range_60mm_r": 0.09607687999464837,
+        "long_range_90mm_r": 0.08990490564527838
+      },
+      "hcp_fc_resolvent_k32_c0.5": {
+        "all_pairs": {
+          "r": 0.14243937123900033,
+          "ci95_low": 0.1290745336167299,
+          "ci95_high": 0.15387999035558458
+        },
+        "non_homotopic": {
+          "r": 0.11029641520205131,
+          "ci95_low": 0.099407264448378,
+          "ci95_high": 0.12053837480916052
+        },
+        "intra_hemispheric": {
+          "r": 0.11724320475216478,
+          "ci95_low": 0.1021840243665368,
+          "ci95_high": 0.13096421584220577
+        },
+        "network_12x12_all_r": 0.25500937238805854,
+        "network_12x12_offdiag_r": 0.3090053317917323,
+        "distance_partial_r": 0.11628140490584891,
+        "long_range_60mm_r": 0.11568407362604577,
+        "long_range_90mm_r": 0.09665004192840067
+      },
+      "hcp_fc_steady_cov_k32_c0.5": {
+        "all_pairs": {
+          "r": 0.12378879227687162,
+          "ci95_low": 0.11150785876827168,
+          "ci95_high": 0.13462012901571885
+        },
+        "non_homotopic": {
+          "r": 0.09439642045999494,
+          "ci95_low": 0.08428590279117246,
+          "ci95_high": 0.10371975679923212
+        },
+        "intra_hemispheric": {
+          "r": 0.10089647729800395,
+          "ci95_low": 0.08691698373694111,
+          "ci95_high": 0.11388878467792155
+        },
+        "network_12x12_all_r": 0.3078680544382493,
+        "network_12x12_offdiag_r": 0.3290859752384525,
+        "distance_partial_r": 0.09830658852925545,
+        "long_range_60mm_r": 0.09982357436924581,
+        "long_range_90mm_r": 0.08295311647056572
+      },
+      "stimulation_k32_c0.5": {
+        "homotopic_response_mean": 0.005456324472483355,
+        "non_homotopic_response_mean": 0.00033023789851927547,
+        "response_ratio": 16.52240550508735,
+        "median_rank": 1.0,
+        "top1_accuracy": 0.8833333333333333,
+        "top5_accuracy": 0.9611111111111111,
+        "top10_accuracy": 0.9722222222222222
+      },
+      "diaschisis_k32_c0.5": {
+        "n_lesions_tested": 20,
+        "homologous_diaschisis_l2": 0.0001742414706615622,
+        "remote_lesion_diaschisis_l2": 1.201909624092145e-05,
+        "diaschisis_specificity_ratio": 14.497052621005045,
+        "homolog_gt_remote_fraction": 1.0
+      },
+      "hopf_k32_c0.5": {
+        "hopf_trace_gate": {
+          "passed": true,
+          "max_relative_error": 0.0,
+          "min_correlation": 1.0,
+          "n_probes": 3,
+          "steps": 16,
+          "dtype": "torch.float64"
+        },
+        "n_stimulated": 30,
+        "freq_hz": 10.0,
+        "homotopic_amp_mean": 0.04854844734827413,
+        "non_homotopic_amp_mean": 0.001516068723749807,
+        "amp_ratio": 32.022590129156946,
+        "median_rank": 1.0,
+        "top1_accuracy": 0.8,
+        "top5_accuracy": 0.9666666666666667
+      }
+    },
+    "up_ensemble_4scale": {
+      "homotopic_symmetry": {
+        "n_hemi": 180,
+        "homotopic_mean": 0.3645164204277573,
+        "off_diag_mean": 0.021266164741858426,
+        "off_diag_std": 0.10965292926193426,
+        "z_score": 3.130333662732869,
+        "median_rank": 1.0,
+        "mean_rank": 1.5944444444444446,
+        "top1_accuracy": 0.8722222222222222,
+        "top5_accuracy": 0.9555555555555556,
+        "top10_accuracy": 0.9777777777777777,
+        "chance_top1": 0.005555555555555556
+      },
+      "hemispheric_connectome": {
+        "n_pairs": 16110,
+        "pearson_r": 0.8233183364191915,
+        "ci95_low": 0.8168081822127525,
+        "ci95_high": 0.8296183525031466
+      },
+      "cabnp_modularity": {
+        "n_within_pairs": 4195,
+        "n_between_pairs": 28025,
+        "within_network_mean": 0.0484695966235949,
+        "between_network_mean": 0.016827402909800095,
+        "enrichment": 0.03164219371379481,
+        "relative_gain": 1.880396748292438,
+        "ci95_low": 0.028228987857517904,
+        "ci95_high": 0.03523016372277924
+      },
+      "hcp_fc_similarity": {
+        "all_pairs": {
+          "r": 0.15926395181164293,
+          "ci95_low": 0.15043067094696153,
+          "ci95_high": 0.16782517455551604
+        },
+        "non_homotopic": {
+          "r": 0.14044512851973673,
+          "ci95_low": 0.13223094064887989,
+          "ci95_high": 0.14942071748496003
+        },
+        "intra_hemispheric": {
+          "r": 0.1517338336585141,
+          "ci95_low": 0.13845756479463334,
+          "ci95_high": 0.16321125761622138
+        },
+        "network_12x12_all_r": 0.36908318931834433,
+        "network_12x12_offdiag_r": 0.2699731674723281,
+        "distance_partial_r": 0.11014420380878769,
+        "long_range_60mm_r": 0.0887133598115962,
+        "long_range_90mm_r": 0.08758185971464508
+      },
+      "hcp_fc_resolvent_k32_c0.5": {
+        "all_pairs": {
+          "r": 0.16203803516197712,
+          "ci95_low": 0.15008359070116434,
+          "ci95_high": 0.1730735881929979
+        },
+        "non_homotopic": {
+          "r": 0.1365216374298509,
+          "ci95_low": 0.12567327715079926,
+          "ci95_high": 0.14673899118498263
+        },
+        "intra_hemispheric": {
+          "r": 0.15009626493544712,
+          "ci95_low": 0.13482747059359765,
+          "ci95_high": 0.16399105503738823
+        },
+        "network_12x12_all_r": 0.23810356887331427,
+        "network_12x12_offdiag_r": 0.21016673022320229,
+        "distance_partial_r": 0.12517547093978806,
+        "long_range_60mm_r": 0.1044044409562979,
+        "long_range_90mm_r": 0.08793015958445974
+      },
+      "hcp_fc_steady_cov_k32_c0.5": {
+        "all_pairs": {
+          "r": 0.15464304058635708,
+          "ci95_low": 0.14317440762980593,
+          "ci95_high": 0.16548579856309725
+        },
+        "non_homotopic": {
+          "r": 0.13081433433265774,
+          "ci95_low": 0.12040440148956617,
+          "ci95_high": 0.14115535038533708
+        },
+        "intra_hemispheric": {
+          "r": 0.1431167098474571,
+          "ci95_low": 0.12808939583375772,
+          "ci95_high": 0.1562314336127186
+        },
+        "network_12x12_all_r": 0.25975794622023785,
+        "network_12x12_offdiag_r": 0.26912359102497235,
+        "distance_partial_r": 0.11836947344176327,
+        "long_range_60mm_r": 0.09829326531143742,
+        "long_range_90mm_r": 0.08359393965700769
+      },
+      "stimulation_k32_c0.5": {
+        "homotopic_response_mean": 0.008626618710025426,
+        "non_homotopic_response_mean": 0.0003882314559155644,
+        "response_ratio": 22.22029817156704,
+        "median_rank": 1.0,
+        "top1_accuracy": 0.8277777777777777,
+        "top5_accuracy": 0.9166666666666666,
+        "top10_accuracy": 0.95
+      },
+      "diaschisis_k32_c0.5": {
+        "n_lesions_tested": 20,
+        "homologous_diaschisis_l2": 0.00032706547992258987,
+        "remote_lesion_diaschisis_l2": 9.009891358822225e-06,
+        "diaschisis_specificity_ratio": 36.30071294947822,
+        "homolog_gt_remote_fraction": 1.0
+      },
+      "hopf_k32_c0.5": {
+        "hopf_trace_gate": {
+          "passed": true,
+          "max_relative_error": 4.336808689942018e-19,
+          "min_correlation": 1.0,
+          "n_probes": 3,
+          "steps": 16,
+          "dtype": "torch.float64"
+        },
+        "n_stimulated": 30,
+        "freq_hz": 10.0,
+        "homotopic_amp_mean": 0.0763288722586511,
+        "non_homotopic_amp_mean": 0.004213041319994815,
+        "amp_ratio": 18.117285462261986,
+        "median_rank": 1.0,
+        "top1_accuracy": 0.9,
+        "top5_accuracy": 0.9333333333333333
+      }
+    },
+    "hybrid_ensemble_4scale": {
+      "homotopic_symmetry": {
+        "n_hemi": 180,
+        "homotopic_mean": 0.3857678587255815,
+        "off_diag_mean": 0.027674981380104952,
+        "off_diag_std": 0.12067907426236231,
+        "z_score": 2.967315415156109,
+        "median_rank": 1.0,
+        "mean_rank": 1.4944444444444445,
+        "top1_accuracy": 0.8944444444444445,
+        "top5_accuracy": 0.9611111111111111,
+        "top10_accuracy": 0.9833333333333333,
+        "chance_top1": 0.005555555555555556
+      },
+      "hemispheric_connectome": {
+        "n_pairs": 16110,
+        "pearson_r": 0.8078871038888388,
+        "ci95_low": 0.8004928221534802,
+        "ci95_high": 0.8145806071312639
+      },
+      "cabnp_modularity": {
+        "n_within_pairs": 4195,
+        "n_between_pairs": 28025,
+        "within_network_mean": 0.05587758257873886,
+        "between_network_mean": 0.023047355873819217,
+        "enrichment": 0.03283022670491964,
+        "relative_gain": 1.4244682507034716,
+        "ci95_low": 0.029227232087291413,
+        "ci95_high": 0.03687241837722695
+      },
+      "hcp_fc_similarity": {
+        "all_pairs": {
+          "r": 0.14821735089437432,
+          "ci95_low": 0.13925920510145245,
+          "ci95_high": 0.15648866367984335
+        },
+        "non_homotopic": {
+          "r": 0.13045820693865348,
+          "ci95_low": 0.12227652387117001,
+          "ci95_high": 0.13953470947501753
+        },
+        "intra_hemispheric": {
+          "r": 0.14117217951009028,
+          "ci95_low": 0.1284733728573088,
+          "ci95_high": 0.15318225753951192
+        },
+        "network_12x12_all_r": 0.3498408217327799,
+        "network_12x12_offdiag_r": 0.26414181066842696,
+        "distance_partial_r": 0.10325316283455012,
+        "long_range_60mm_r": 0.09865533902786698,
+        "long_range_90mm_r": 0.09456520678247447
+      },
+      "hcp_fc_resolvent_k32_c0.5": {
+        "all_pairs": {
+          "r": 0.15529108973725309,
+          "ci95_low": 0.14386343209093325,
+          "ci95_high": 0.16623560182107186
+        },
+        "non_homotopic": {
+          "r": 0.13018433407993865,
+          "ci95_low": 0.11968299393225887,
+          "ci95_high": 0.14114396388952855
+        },
+        "intra_hemispheric": {
+          "r": 0.14198961294888848,
+          "ci95_low": 0.12667076424367818,
+          "ci95_high": 0.1558727199989487
+        },
+        "network_12x12_all_r": 0.21953839422768082,
+        "network_12x12_offdiag_r": 0.1796167089564028,
+        "distance_partial_r": 0.1239214652174297,
+        "long_range_60mm_r": 0.11040822217766974,
+        "long_range_90mm_r": 0.09077831051783952
+      },
+      "hcp_fc_steady_cov_k32_c0.5": {
+        "all_pairs": {
+          "r": 0.144990881797673,
+          "ci95_low": 0.1338730275373567,
+          "ci95_high": 0.15562546394180563
+        },
+        "non_homotopic": {
+          "r": 0.121879995226705,
+          "ci95_low": 0.1116146402714872,
+          "ci95_high": 0.1324408449164415
+        },
+        "intra_hemispheric": {
+          "r": 0.13221249805555133,
+          "ci95_low": 0.1171881751592802,
+          "ci95_high": 0.14557923716813434
+        },
+        "network_12x12_all_r": 0.23511556140332845,
+        "network_12x12_offdiag_r": 0.2281527236986669,
+        "distance_partial_r": 0.11468411438852377,
+        "long_range_60mm_r": 0.10390931860582593,
+        "long_range_90mm_r": 0.08670058914163245
+      },
+      "stimulation_k32_c0.5": {
+        "homotopic_response_mean": 0.00796776230402476,
+        "non_homotopic_response_mean": 0.0003239703790985506,
+        "response_ratio": 24.594107418693966,
+        "median_rank": 1.0,
+        "top1_accuracy": 0.8333333333333334,
+        "top5_accuracy": 0.9555555555555556,
+        "top10_accuracy": 0.9666666666666667
+      },
+      "diaschisis_k32_c0.5": {
+        "n_lesions_tested": 20,
+        "homologous_diaschisis_l2": 0.000294578544391214,
+        "remote_lesion_diaschisis_l2": 1.1807683626065259e-05,
+        "diaschisis_specificity_ratio": 24.948038389251632,
+        "homolog_gt_remote_fraction": 1.0
+      },
+      "hopf_k32_c0.5": {
+        "hopf_trace_gate": {
+          "passed": true,
+          "max_relative_error": 5.421010862427522e-20,
+          "min_correlation": 1.0,
+          "n_probes": 3,
+          "steps": 16,
+          "dtype": "torch.float64"
+        },
+        "n_stimulated": 30,
+        "freq_hz": 10.0,
+        "homotopic_amp_mean": 0.06962762424678938,
+        "non_homotopic_amp_mean": 0.003690505562764461,
+        "amp_ratio": 18.866689959581894,
+        "median_rank": 1.0,
+        "top1_accuracy": 0.9,
+        "top5_accuracy": 0.9333333333333333
+      }
+    }
+  }
+}
