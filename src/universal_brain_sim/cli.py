@@ -1,4 +1,4 @@
-"""Command-line interface for universal-brain-sim."""
+"""Command-line interface for universal-brain-sim (zero-SGD simulator extraction)."""
 
 from __future__ import annotations
 

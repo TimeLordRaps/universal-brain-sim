@@ -1,7 +1,9 @@
 """Oscillatory Stuart-Landau / Hopf neural-mass dynamics & exact Torch replay.
 
-Extends the Program-As-Weights contract from fixed-point relaxation to
-whole-brain oscillatory dynamics:
+Extends the specification-first, fail-closed trace-gated simulator-extraction
+contract (building on weight-compiled execution in Zhang et al., 2026 /
+Lindner et al., 2023) from fixed-point relaxation to whole-brain oscillatory
+dynamics (Deco et al., 2017):
     z_{t+1} = z_t + dt * ((mu + i * omega - |z_t|^2) * z_t + g * (A @ z_t) + u_t)
 
 where z_t in C^N is represented as real/imaginary components (x_t, y_t) in R^{N x 2},

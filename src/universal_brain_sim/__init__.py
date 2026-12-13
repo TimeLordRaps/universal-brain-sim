@@ -1,4 +1,4 @@
-"""Universal Brain Sim: Program-As-Weights neural dynamics from facebook/universal-brain-base."""
+"""Universal Brain Sim: Zero-SGD, trace-gated simulator extraction from facebook/universal-brain-*."""
 
 from .controls import (
     random_operator,

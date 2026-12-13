@@ -25,7 +25,7 @@
 \maketitle
 
 \begin{abstract}
-Foundation models of human brain activity such as Meta FAIR's \texttt{facebook/universal-brain-base} (85M encoder parameters, 130.4M total) are trained via masked autoencoding on 113,000 hours of multi-modal recordings (EEG, MEG, iEEG, fMRI, fNIRS) and normally deployed as black-box feature extractors. Building on the weight-compilation (\emph{Program-As-Weights}) tradition of RASP, Tracr, and looped programmable transformers~\cite{weiss2021rasp,lindner2023tracr,giannou2023looped}, and extending the \emph{zero-SGD simulator extraction} methodology introduced in CellSim (\texttt{google/cellgemma-e4b}) and ESMFold2 Simulator (\texttt{biohub/ESMFold2}), we ask whether frozen Universal Brain weights already encode an executable dynamical connectome operator over human brain regions. We show that the 407-region fMRI Glasser-plus-subcortex input projection ($W \in \mathbb{R}^{407 \times 1678 \times 64}$) encodes a scale-invariant subspace covariance connectome in its trace-normalized off-diagonal Gram matrices $\hat{G}_i = (W_i^\top W_i / \operatorname{tr}(W_i^\top W_i)) \odot (1 - I_{64})$, eliminating scalar parcel-size confounds by construction. With zero gradient updates (\texttt{0 SGD}), the extracted operator achieves \textbf{88.3\%} Top-1 Left--Right homotopic retrieval across 360 Glasser cortical parcels (median rank \textbf{1.0 / 180}, $159\times$ chance), \textbf{$r = +0.7581$} intra-hemispheric L--L vs.\ R--R connectome symmetry (95\% CI $[+0.7494, +0.7664]$), \textbf{$+0.0187$} intra-hemispheric enrichment on the external Cole--Anticevic 12-Network Partition (95\% CI $[+0.0162, +0.0212]$), and \textbf{$r = +0.1332$} alignment against measured HCP S1200 resting-state functional connectivity across 64,620 pairs (95\% CI $[+0.1237, +0.1423]$; size-only control $r = -0.0677$). Compiling the operator into a frozen PyTorch module (\texttt{CompiledBrain}) passes a fail-closed trace gate against a pure-NumPy specification (\texttt{ReferenceBrain}) to machine precision ($\max\text{rel.\ err} \le 1.15 \times 10^{-16}$, $r = 1.0000$) across linear, \texttt{tanh}, and Hill-saturated regimes, executing 20-step focal stimulation and virtual lesion simulations in \textbf{0.82 ms} on CPU. Sweeping all four released scales (\texttt{xtiny} $\to$ \texttt{base}) reveals a mechanistic rank-specialization tradeoff: effective Gram rank expands from $24.59/64$ (\texttt{xtiny}) to $55.86/64$ (\texttt{base}), driving monotonic gains in parcel-level homotopic and HCP-FC fidelity while concentrating coarse network and modality-physics clustering in narrower bottlenecks.
+Foundation models of human brain activity such as Meta FAIR's \texttt{facebook/universal-brain-base} (85M encoder parameters, 130.4M total) are trained via masked autoencoding on 113,000 hours of multi-modal recordings (EEG, MEG, iEEG, fMRI, fNIRS) and normally deployed as black-box feature extractors. Building on the weight-compilation (\emph{Program-As-Weights}) tradition of Zhang et al.~\cite{zhang2026programasweights}, RASP~\cite{weiss2021rasp}, Tracr~\cite{lindner2023tracr}, Transformer Programs~\cite{friedman2023learning}, and looped programmable transformers~\cite{giannou2023looped}---and distinct from general model-extraction or world-model probing~\cite{cranmer2020,li2023,vafa2024}---we extend the \emph{zero-SGD, specification-first, fail-closed trace-gated simulator extraction} methodology introduced in CellSim (\texttt{google/cellgemma-e4b}) and ESMFold2 Simulator (\texttt{biohub/ESMFold2}) to frozen Universal Brain weights. We show that the 407-region fMRI Glasser-plus-subcortex input projection ($W \in \mathbb{R}^{407 \times 1678 \times 64}$) encodes a scale-invariant subspace covariance connectome in its trace-normalized off-diagonal Gram matrices $\hat{G}_i = (W_i^\top W_i / \operatorname{tr}(W_i^\top W_i)) \odot (1 - I_{64})$, eliminating scalar parcel-size confounds by construction. With zero gradient updates (\texttt{0 SGD}), the extracted operator achieves \textbf{88.3\%} Top-1 Left--Right homotopic retrieval across 360 Glasser cortical parcels (median rank \textbf{1.0 / 180}, $159\times$ chance), \textbf{$r = +0.7581$} intra-hemispheric L--L vs.\ R--R connectome symmetry (95\% CI $[+0.7494, +0.7664]$), \textbf{$+0.0187$} intra-hemispheric enrichment on the external Cole--Anticevic 12-Network Partition (95\% CI $[+0.0162, +0.0212]$), and \textbf{$r = +0.1332$} alignment against measured HCP S1200 resting-state functional connectivity across 64,620 pairs (95\% CI $[+0.1237, +0.1423]$; size-only control $r = -0.0677$). Compiling the operator into a frozen PyTorch module (\texttt{CompiledBrain}) passes a fail-closed trace gate against a pure-NumPy specification (\texttt{ReferenceBrain}) to machine precision ($\max\text{rel.\ err} \le 1.15 \times 10^{-16}$, $r = 1.0000$) across linear, \texttt{tanh}, and Hill-saturated regimes, executing 20-step focal stimulation and virtual lesion simulations in \textbf{0.82 ms} on CPU. Sweeping all four released scales (\texttt{xtiny} $\to$ \texttt{base}) reveals a mechanistic rank-specialization tradeoff: effective Gram rank expands from $24.59/64$ (\texttt{xtiny}) to $55.86/64$ (\texttt{base}), driving monotonic gains in parcel-level homotopic and HCP-FC fidelity while concentrating coarse network and modality-physics clustering in narrower bottlenecks.
 \end{abstract}
 
 \section{Introduction}
@@ -165,12 +165,18 @@ Model & Homo Top-1 & L--R $r$ & CAB-NP Enrich. & HCP-FC $r$ & Resolvent $r_{\tex
   \item \textbf{Licensing and Scope:} Code is Apache-2.0; \texttt{facebook/universal-brain-*} weights are CC-BY-NC-4.0 (non-commercial research only). This software is not validated for clinical, diagnostic, or surgical use.
 \end{itemize}
 
-\begin{thebibliography}{15}
+\begin{thebibliography}{20}
+\bibitem{zhang2026programasweights}
+X. Zhang et al. Program-As-Weights: Compiling programs into neural network weights. \emph{arXiv preprint arXiv:2607.02512}, 2026.
+
 \bibitem{weiss2021rasp}
 G. Weiss, Y. Goldberg, and E. Yahav. Thinking like transformers. In \emph{Proceedings of the 38th International Conference on Machine Learning (ICML)}, PMLR 139, pp.~11080--11090, 2021.
 
 \bibitem{lindner2023tracr}
 D. Lindner, J. Kram\'ar, S. Farquhar, M. Rahtz, T. McGrath, and V. Mikulik. Tracr: Compiled transformers as a laboratory for interpretability. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 36, 2023.
+
+\bibitem{friedman2023learning}
+D. Friedman, A. Wettig, and D. Chen. Learning transformer programs. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 36, 2023.
 
 \bibitem{giannou2023looped}
 A. Giannou, S. Rajput, J.-Y. Sohn, K. Lee, J.~D. Lee, and D. Papailiopoulos. Looped transformers as programmable computers. In \emph{Proceedings of the 40th International Conference on Machine Learning (ICML)}, PMLR 202, pp.~11398--11442, 2023.
@@ -178,11 +184,20 @@ A. Giannou, S. Rajput, J.-Y. Sohn, K. Lee, J.~D. Lee, and D. Papailiopoulos. Loo
 \bibitem{siegelmann1995}
 H.~T. Siegelmann and E.~D. Sontag. On the computational power of neural nets. \emph{Journal of Computer and System Sciences}, 50(1):132--150, 1995.
 
+\bibitem{cranmer2020}
+M. Cranmer, A. Sanchez-Gonzalez, P. Battaglia, R. Xu, K. Cranmer, D. Spergel, and S. Ho. Discovering symbolic models from deep learning with inductive biases. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 33, 2020.
+
+\bibitem{li2023}
+K. Li, A.~K. Hopkins, D. Bau, F. Vi\'egas, H. Pfister, and M. Wattenberg. Emergent world representations: Exploring a sequence model trained on a synthetic task. In \emph{International Conference on Learning Representations (ICLR)}, 2023.
+
+\bibitem{vafa2024}
+K. Vafa, J.~Y. Chen, A. Rambachan, J. Kleinberg, and S. Mullainathan. Evaluating the world model implicit in a generative model. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 37, 2024.
+
 \bibitem{universalbrain}
-AI at Meta (FAIR). \emph{Universal Brain Model (\texttt{facebook/universal-brain-base})}. Hugging Face Hub, \url{https://huggingface.co/facebook/universal-brain-base}, 2026.
+AI at Meta (FAIR). \emph{Universal Brain Model Family (\texttt{facebook/universal-brain-\{xtiny,tiny,small,base\}})}. Hugging Face Hub, \url{https://huggingface.co/facebook/universal-brain-base}, 2026.
 
 \bibitem{glasser2016}
-M.~F. Glasser, T.~S. Coalson, E.~C. Robinson, C.~D. Hacker, J. Harwell, E. Yacoub, K. Ugurbil, J. Andersson, C.~F. Beckmann, M. Jenkinson, S.~M. Smith, and D.~C. Van Essen. A multi-modal parcellation of human cerebral cortex. \emph{Nature}, 536(7615):171--178, 2016.
+M.~F. Glasser, T.~S. Coalson, E.~C. Robinson, C.~D. Hacker, J. Harwell, E. Yacoub, K. Ugurbil, J. Andersson, C.~F. Beckmann, M. Jenkinson, S.~M. Smith, and D.~C. Van Essen. A multi-modal parcellation of human cerebral cortex. \emph{Nature}, 536(7615):171--178, 2016. doi:\texttt{10.1038/nature18933}.
 
 \bibitem{cabnp}
 J.~L. Ji, M. Spronk, K. Kulkarni, G. Repov\v{s}, A. Anticevic, and M.~W. Cole. Mapping the human brain's cortical-subcortical functional network organization. \emph{NeuroImage}, 185:35--57, 2019.
