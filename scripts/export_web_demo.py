@@ -43,10 +43,13 @@ def main() -> int:
             "xyz": None,
         })
 
-    base = BrainOperator.load("data/universal_brain_base_connectome.npz").with_operator(
+    up_ens = BrainOperator.load("data/universal_brain_up_ensemble_connectome.npz").with_operator(
         spectral_cap=0.50, top_k=32
     )
     ens = BrainOperator.load("data/universal_brain_ensemble_connectome.npz").with_operator(
+        spectral_cap=0.50, top_k=32
+    )
+    base = BrainOperator.load("data/universal_brain_base_connectome.npz").with_operator(
         spectral_cap=0.50, top_k=32
     )
 
@@ -56,8 +59,9 @@ def main() -> int:
         "top_k": 32,
         "parcels": parcels,
         "models": {
-            "base": _upper_edges(base.operator),
+            "up_ensemble": _upper_edges(up_ens.operator),
             "hybrid_ensemble": _upper_edges(ens.operator),
+            "base": _upper_edges(base.operator),
         },
     }
     out = Path("docs/connectome_data.json")

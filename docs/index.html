@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Universal Brain Sim — Client-Side Connectome Simulator</title>
+  <title>Universal Brain Sim — 3D Connectome &amp; Perturbation Lab</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <style>
     :root {
       --bg: #0b1120;
       --card: #111827;
+      --panel: #0f172a;
       --border: #1e293b;
       --text: #e2e8f0;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent2: #10b981;
-      --warn: #f59e0b;
+      --warn: #facc15;
+      --danger: #f43f5e;
     }
     * { box-sizing: border-box; }
     body {
@@ -24,372 +27,976 @@
       line-height: 1.5;
     }
     header {
-      padding: 1.5rem 2rem;
+      padding: 1.1rem 1.75rem;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
+      background: rgba(17, 24, 39, 0.7);
     }
-    header h1 { margin: 0; font-size: 1.35rem; }
-    header p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.85rem; }
     .links a {
       color: var(--accent);
       text-decoration: none;
       margin-left: 1rem;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 500;
     }
     .links a:hover { text-decoration: underline; }
-    main {
-      max-width: 1280px;
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.9rem 1.75rem 0;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 1.5rem;
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 1.5rem;
     }
-    @media (max-width: 900px) {
-      main { grid-template-columns: 1fr; }
+    .tab-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: auto;
+      margin: 0;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #fff;
+      border-color: transparent;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.15rem 1.75rem 2rem;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.25rem;
+      padding: 1.1rem;
     }
     label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 0.35rem;
-      margin-top: 0.9rem;
+      margin-bottom: 0.25rem;
+      margin-top: 0.75rem;
     }
     label:first-child { margin-top: 0; }
-    select, input, button {
+    select, input, button.primary {
       width: 100%;
-      padding: 0.55rem 0.75rem;
+      padding: 0.5rem 0.7rem;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: #0f172a;
+      background: var(--panel);
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
-    button {
+    button.primary {
       background: linear-gradient(135deg, #0284c7, #0ea5e9);
       border: none;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 1rem;
+      margin-top: 0.9rem;
     }
-    button:hover { filter: brightness(1.08); }
+    button.primary:hover { filter: brightness(1.08); }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+    }
+    .preset-btn {
+      padding: 0.38rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
     .stats {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-      margin-top: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1rem;
     }
     .stat {
-      background: #0f172a;
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.65rem;
+      padding: 0.6rem 0.75rem;
     }
-    .stat .k { font-size: 0.75rem; color: var(--muted); }
-    .stat .v { font-size: 1.05rem; font-weight: 700; color: var(--accent); }
-    .viz-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-    @media (max-width: 1100px) {
-      .viz-grid { grid-template-columns: 1fr; }
-    }
-    canvas {
+    .stat .k { font-size: 0.72rem; color: var(--muted); }
+    .stat .v { font-size: 1.02rem; font-weight: 700; color: var(--accent); }
+    .stat .v.good { color: var(--accent2); }
+    .plot-box {
       width: 100%;
-      height: auto;
+      min-height: 500px;
       background: #070b14;
       border-radius: 10px;
       border: 1px solid var(--border);
-      cursor: crosshair;
+      overflow: hidden;
+    }
+    .plot-box.short { min-height: 300px; margin-top: 1rem; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+    @media (max-width: 1050px) {
+      .two-col { grid-template-columns: 1fr; }
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
+      margin-top: 1rem;
     }
     th, td {
-      padding: 0.45rem 0.5rem;
-      border-bottom: 1px solid var(--border);
       text-align: left;
+      padding: 0.42rem 0.55rem;
+      border-bottom: 1px solid var(--border);
     }
     th { color: var(--muted); font-weight: 600; }
     .badge {
       display: inline-block;
-      padding: 0.1rem 0.45rem;
+      padding: 0.12rem 0.45rem;
       border-radius: 999px;
-      font-size: 0.74rem;
-      background: #1e293b;
+      font-size: 0.72rem;
+      background: rgba(56, 189, 248, 0.14);
       color: var(--accent);
     }
-    .homo-row { background: rgba(16, 185, 129, 0.12); }
-    footer {
-      max-width: 1280px;
-      margin: 0 auto 2rem;
-      padding: 0 1.5rem;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .hint { font-size: 0.76rem; color: var(--muted); margin-top: 0.6rem; }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>Universal Brain Sim — Client-Side 407-Region Connectome Simulator</h1>
-      <p>Zero-SGD operator extracted from frozen Meta FAIR <code>facebook/universal-brain-*</code> weights · Runs 100% in your browser</p>
+      <h1>🧠 Universal Brain Sim — 3D Connectome &amp; Perturbation Lab</h1>
+      <p>Zero-SGD 407-region connectome extracted from frozen <code>facebook/universal-brain-*</code> weights · 100% client-side in your browser</p>
     </div>
     <div class="links">
+      <a href="https://huggingface.co/TimeLordRaps/universal-brain-sim" target="_blank">HF Model</a>
+      <a href="https://huggingface.co/spaces/TimeLordRaps/universal-brain-sim" target="_blank">HF Space</a>
       <a href="https://github.com/TimeLordRaps/universal-brain-sim" target="_blank">GitHub</a>
-      <a href="https://huggingface.co/TimeLordRaps/universal-brain-sim" target="_blank">Hugging Face</a>
-      <a href="https://huggingface.co/TimeLordRaps/universal-brain-sim/blob/main/universal_brain_sim.pdf" target="_blank">Paper (PDF)</a>
+      <a href="https://huggingface.co/TimeLordRaps/universal-brain-sim/blob/main/universal_brain_sim.pdf" target="_blank">Paper PDF</a>
     </div>
   </header>
 
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="stim">⚡ 3D Focal Stimulation</button>
+    <button class="tab-btn" data-tab="conn">🕸️ Connectome &amp; CAB-NP Networks</button>
+    <button class="tab-btn" data-tab="lesion">🩹 Virtual Lesion &amp; Diaschisis</button>
+    <button class="tab-btn" data-tab="hopf">🌊 10 Hz Hopf Oscillations</button>
+  </div>
+
   <main>
-    <section class="card">
-      <label for="modelSelect">Connectome Operator (<code>top_k=32, ||A||₂=0.50</code>)</label>
-      <select id="modelSelect">
-        <option value="hybrid_ensemble">hybrid_ensemble (4-scale raw + up_proj)</option>
-        <option value="base">base (off_diag, 85M)</option>
-      </select>
+    <!-- TAB 1: 3D FOCAL STIMULATION -->
+    <section id="tab-stim" class="tab-panel active">
+      <div class="layout">
+        <div class="card">
+          <label for="stim-model">Extracted Connectome Model</label>
+          <select id="stim-model">
+            <option value="up_ensemble">4-Scale up_proj Ensemble (Best HCP-FC r=+0.159, 36.3×)</option>
+            <option value="hybrid_ensemble">4-Scale Hybrid Ensemble (Best 89.4% Homo Top-1)</option>
+            <option value="base">Universal Brain Base (85M, 88.3% Homo Top-1)</option>
+          </select>
 
-      <label for="modeSelect">Simulation Mode</label>
-      <select id="modeSelect">
-        <option value="stim">Focal Stimulation (x_{t+1} = u₀ + A x_t)</option>
-        <option value="lesion">Virtual Lesion Diaschisis (Δx under drive)</option>
-      </select>
+          <label for="stim-parcel">Target Cortical Parcel (Glasser-360)</label>
+          <select id="stim-parcel"></select>
 
-      <label for="parcelSelect">Target Parcel (or click on brain map)</label>
-      <select id="parcelSelect"></select>
+          <label>Quick Presets</label>
+          <div class="preset-grid">
+            <button class="preset-btn" data-parcel="0">👁️ Left V1 (Visual)</button>
+            <button class="preset-btn" data-parcel="7">🦾 Left M1 (Motor)</button>
+            <button class="preset-btn" data-parcel="73">🗣️ Broca Area 44</button>
+            <button class="preset-btn" data-parcel="83">🧩 Left DLPFC 46</button>
+            <button class="preset-btn" data-parcel="160">🌌 Default PCC</button>
+            <button class="preset-btn" data-parcel="180">👁️ Right V1 (Visual)</button>
+          </div>
 
-      <label for="stepsInput">Simulation Steps (20 = near fixed point)</label>
-      <input id="stepsInput" type="number" min="1" max="100" value="20" />
+          <div class="row2">
+            <div>
+              <label for="stim-regime">Dynamical Regime</label>
+              <select id="stim-regime">
+                <option value="linear">Linear Contractive</option>
+                <option value="tanh">Leaky tanh</option>
+                <option value="hill">Leaky Hill</option>
+              </select>
+            </div>
+            <div>
+              <label for="stim-color">3D Node Color</label>
+              <select id="stim-color">
+                <option value="activity">Activation x(T)</option>
+                <option value="network">CAB-NP Network</option>
+              </select>
+            </div>
+          </div>
 
-      <button id="runBtn">Run Simulation</button>
+          <div class="row2">
+            <div>
+              <label for="stim-steps">Steps</label>
+              <input id="stim-steps" type="number" min="5" max="60" value="20" />
+            </div>
+            <div>
+              <label for="stim-amp">Drive Amplitude</label>
+              <input id="stim-amp" type="number" min="0.2" max="3.0" step="0.1" value="1.0" />
+            </div>
+          </div>
 
-      <div class="stats">
-        <div class="stat"><div class="k">Browser Latency</div><div class="v" id="statTime">—</div></div>
-        <div class="stat"><div class="k">Contralateral Homolog</div><div class="v" id="statHomo">—</div></div>
-        <div class="stat"><div class="k">Homolog Rank (/180)</div><div class="v" id="statRank">—</div></div>
-        <div class="stat"><div class="k">Target Network</div><div class="v" id="statNet">—</div></div>
+          <div class="row2">
+            <div>
+              <label for="stim-leak">Leak (0 = standard)</label>
+              <input id="stim-leak" type="number" min="0" max="0.9" step="0.1" value="0.0" />
+            </div>
+            <div>
+              <label for="stim-edges">3D Edges Drawn</label>
+              <input id="stim-edges" type="number" min="0" max="80" step="4" value="32" />
+            </div>
+          </div>
+
+          <button id="stim-run" class="primary">Run Focal Stimulation</button>
+          <p class="hint">Drag to rotate the 3D MNI brain · Scroll to zoom · Hover any parcel for MNI coordinates, CAB-NP network, and activation.</p>
+        </div>
+
+        <div class="card">
+          <div class="stats">
+            <div class="stat"><div class="k">Contralateral Mirror</div><div class="v" id="st-mirror">—</div></div>
+            <div class="stat"><div class="k">Opp. Hemisphere Rank</div><div class="v good" id="st-rank">—</div></div>
+            <div class="stat"><div class="k">Mirror / Remote Ratio</div><div class="v" id="st-ratio">—</div></div>
+            <div class="stat"><div class="k">Mirror Activation</div><div class="v" id="st-mval">—</div></div>
+          </div>
+          <div id="stim-3d" class="plot-box"></div>
+          <div id="stim-trace" class="plot-box short"></div>
+          <table>
+            <thead><tr><th>Idx</th><th>Parcel</th><th>Hemi</th><th>CAB-NP Network</th><th>Final Activity</th></tr></thead>
+            <tbody id="stim-table"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <section class="viz-grid">
-      <div class="card">
-        <h3 style="margin:0 0 0.75rem;font-size:1rem;">Axial MNI Brain Map (360 Glasser Parcels)</h3>
-        <canvas id="brainCanvas" width="520" height="520"></canvas>
-        <p style="margin:0.5rem 0 0;color:var(--muted);font-size:0.8rem;">
-          Click any parcel to stimulate/lesion it. Cyan ring = target parcel; Green ring = contralateral homolog.
-        </p>
+    <!-- TAB 2: CONNECTOME & NETWORKS -->
+    <section id="tab-conn" class="tab-panel">
+      <div class="card" style="margin-bottom: 1.15rem;">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; align-items: end;">
+          <div>
+            <label for="conn-model">Extracted Connectome Model</label>
+            <select id="conn-model">
+              <option value="up_ensemble">4-Scale up_proj Ensemble</option>
+              <option value="hybrid_ensemble">4-Scale Hybrid Ensemble</option>
+              <option value="base">Universal Brain Base (85M)</option>
+            </select>
+          </div>
+          <div>
+            <label for="conn-sort">Parcel Ordering</label>
+            <select id="conn-sort">
+              <option value="network">CAB-NP 12 Functional Networks</option>
+              <option value="hemi">Hemisphere (L 180 | R 180)</option>
+            </select>
+          </div>
+          <div>
+            <button id="conn-run" class="primary" style="margin-top:0;">Refresh Connectome Matrices</button>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <h3 style="margin:0 0 0.75rem;font-size:1rem;">Top 14 Responding Regions</h3>
-        <table>
-          <thead>
-            <tr><th>#</th><th>Parcel</th><th>Hemi</th><th>CAB-NP Network</th><th>Response</th></tr>
-          </thead>
-          <tbody id="topTable"></tbody>
-        </table>
+      <div class="stats">
+        <div class="stat"><div class="k">Within-Network Mean</div><div class="v good" id="cn-within">—</div></div>
+        <div class="stat"><div class="k">Between-Network Mean</div><div class="v" id="cn-between">—</div></div>
+        <div class="stat"><div class="k">CAB-NP Enrichment</div><div class="v good" id="cn-enrich">—</div></div>
+        <div class="stat"><div class="k">Homotopic L–R Edges</div><div class="v" id="cn-edges">—</div></div>
+      </div>
+      <div class="two-col">
+        <div class="card"><div id="conn-mat" class="plot-box"></div></div>
+        <div class="card"><div id="conn-net" class="plot-box"></div></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: VIRTUAL LESION & DIASCHISIS -->
+    <section id="tab-lesion" class="tab-panel">
+      <div class="layout">
+        <div class="card">
+          <label for="les-model">Extracted Connectome Model</label>
+          <select id="les-model">
+            <option value="up_ensemble">4-Scale up_proj Ensemble</option>
+            <option value="hybrid_ensemble">4-Scale Hybrid Ensemble</option>
+            <option value="base">Universal Brain Base (85M)</option>
+          </select>
+
+          <label for="les-target">Lesion Target (Network or Parcel)</label>
+          <select id="les-target"></select>
+
+          <label for="les-mode">Silencing Mode</label>
+          <select id="les-mode">
+            <option value="both">Both (Incoming + Outgoing)</option>
+            <option value="outgoing">Outgoing Only</option>
+            <option value="incoming">Incoming Only</option>
+          </select>
+
+          <label for="les-probe">Stimulation Probe Parcel</label>
+          <select id="les-probe"></select>
+
+          <label for="les-steps">Steps</label>
+          <input id="les-steps" type="number" min="5" max="60" value="20" />
+
+          <button id="les-run" class="primary">Run Virtual Lesion</button>
+          <p class="hint">Silences all edges touching the lesioned target and measures diaschisis (Δx = Lesioned − Baseline) across the cortex.</p>
+        </div>
+
+        <div class="card">
+          <div class="stats">
+            <div class="stat"><div class="k">Probe Mirror |Δx|</div><div class="v" id="ls-mdrop">—</div></div>
+            <div class="stat"><div class="k">Remote Cortex Mean |Δx|</div><div class="v" id="ls-rdrop">—</div></div>
+            <div class="stat"><div class="k">Diaschisis Specificity</div><div class="v good" id="ls-ratio">—</div></div>
+          </div>
+          <div id="les-3d" class="plot-box"></div>
+          <div id="les-bar" class="plot-box short"></div>
+          <table>
+            <thead><tr><th>Idx</th><th>Parcel</th><th>Hemi</th><th>Network</th><th>Baseline</th><th>Lesioned</th><th>Δx</th></tr></thead>
+            <tbody id="les-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: HOPF OSCILLATIONS -->
+    <section id="tab-hopf" class="tab-panel">
+      <div class="layout">
+        <div class="card">
+          <label for="hopf-model">Extracted Connectome Model</label>
+          <select id="hopf-model">
+            <option value="up_ensemble">4-Scale up_proj Ensemble</option>
+            <option value="hybrid_ensemble">4-Scale Hybrid Ensemble</option>
+            <option value="base">Universal Brain Base (85M)</option>
+          </select>
+
+          <label for="hopf-parcel">Oscillatory Drive Parcel</label>
+          <select id="hopf-parcel"></select>
+
+          <div class="row2">
+            <div>
+              <label for="hopf-freq">Frequency (Hz)</label>
+              <input id="hopf-freq" type="number" min="1" max="40" step="0.5" value="10.0" />
+            </div>
+            <div>
+              <label for="hopf-mu">Bifurcation μ</label>
+              <input id="hopf-mu" type="number" min="-1.5" max="0.2" step="0.05" value="-0.5" />
+            </div>
+          </div>
+
+          <div class="row2">
+            <div>
+              <label for="hopf-gain">Coupling Gain g</label>
+              <input id="hopf-gain" type="number" min="0" max="1.5" step="0.05" value="0.5" />
+            </div>
+            <div>
+              <label for="hopf-steps">Steps (dt = 5 ms)</label>
+              <input id="hopf-steps" type="number" min="40" max="240" step="20" value="120" />
+            </div>
+          </div>
+
+          <button id="hopf-run" class="primary">Simulate Hopf Waves</button>
+          <p class="hint">Coupled Stuart–Landau oscillators: z<sub>t+1</sub> = z<sub>t</sub> + dt·[(μ + iω − |z<sub>t</sub>|²)z<sub>t</sub> + g·A·z<sub>t</sub> + u<sub>t</sub>].</p>
+        </div>
+
+        <div class="card">
+          <div class="stats">
+            <div class="stat"><div class="k">Contralateral Mirror</div><div class="v" id="hp-mirror">—</div></div>
+            <div class="stat"><div class="k">Opp. Hemisphere Rank</div><div class="v good" id="hp-rank">—</div></div>
+            <div class="stat"><div class="k">Mirror / Remote Ratio</div><div class="v good" id="hp-ratio">—</div></div>
+          </div>
+          <div id="hopf-3d" class="plot-box"></div>
+          <div id="hopf-wave" class="plot-box short"></div>
+          <table>
+            <thead><tr><th>Idx</th><th>Parcel</th><th>Hemi</th><th>CAB-NP Network</th><th>Amplitude |z|</th></tr></thead>
+            <tbody id="hopf-table"></tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <strong>Provenance & License:</strong> Code is Apache-2.0; derived connectome operators from <code>facebook/universal-brain-*</code> are CC-BY-NC-4.0 (non-commercial research only). Building on weight-compiled neural execution (RASP / Tracr / looped transformers), this simulator extracts an empirical connectome operator with zero SGD. Not validated for clinical or surgical use.
-  </footer>
-
   <script>
-    let DATA = null;
-    let ADJ = {};
-    let LAST_RESP = null;
-    let TARGET_ID = 0;
+    const CABNP_COLORS = {
+      "Visual1": "#6366f1", "Visual2": "#3b82f6", "Somatomotor": "#06b6d4",
+      "Cingulo-Opercular": "#a855f7", "Dorsal-Attention": "#10b981", "Language": "#84cc16",
+      "Frontoparietal": "#f59e0b", "Auditory": "#ec4899", "Default": "#ef4444",
+      "Posterior-Multimodal": "#14b8a6", "Ventral-Multimodal": "#f97316", "Orbito-Affective": "#eab308",
+      "Subcortex": "#94a3b8"
+    };
+    const BG_PAPER = "#0b1120";
+    const BG_PLOT = "#0f172a";
+    const GRID = "#1e293b";
+    const FONT = "#e2e8f0";
 
-    function buildAdj(edges, n) {
+    let DATA = null;
+    let NET_NAMES = [];
+
+    function buildAdj(modelKey) {
+      const n = DATA.n_regions;
       const adj = Array.from({ length: n }, () => []);
-      for (const [i, j, w] of edges) {
-        adj[i].push([j, w]);
-        adj[j].push([i, w]);
+      const edges = DATA.models[modelKey] || [];
+      for (const [u, v, w] of edges) {
+        adj[u].push([v, w]);
+        adj[v].push([u, w]);
       }
       return adj;
     }
 
-    function runSteps(adj, u0, steps, lesionIdx = -1) {
+    function mirrorOf(idx) {
+      return idx < 180 ? idx + 180 : idx - 180;
+    }
+
+    function applyPhi(val, regime) {
+      if (regime === "tanh") return Math.tanh(val);
+      if (regime === "hill") return val / (1.0 + val * val);
+      return val;
+    }
+
+    function simulateLinearOrNonlinear(adj, targetIdx, steps, amp, regime, leak) {
       const n = adj.length;
       let x = new Float64Array(n);
-      let next = new Float64Array(n);
-      for (let s = 0; s < steps; s++) {
+      const traces = [x.slice()];
+      for (let t = 0; t < steps; t++) {
+        const next = new Float64Array(n);
         for (let i = 0; i < n; i++) {
-          if (i === lesionIdx) { next[i] = 0; continue; }
-          let acc = u0[i];
+          let coupled = 0.0;
           const nbrs = adj[i];
           for (let k = 0; k < nbrs.length; k++) {
             const [j, w] = nbrs[k];
-            if (j !== lesionIdx) acc += w * x[j];
+            coupled += w * applyPhi(x[j], regime);
           }
-          next[i] = acc;
+          const u = i === targetIdx ? amp : 0.0;
+          next[i] = leak === 0.0 ? (u + coupled) : ((1.0 - leak) * x[i] + leak * (u + coupled));
         }
-        const tmp = x; x = next; next = tmp;
+        x = next;
+        traces.push(x.slice());
       }
-      return x;
+      return traces;
     }
 
-    function simulate() {
-      if (!DATA) return;
-      const modelKey = document.getElementById("modelSelect").value;
-      const mode = document.getElementById("modeSelect").value;
-      TARGET_ID = parseInt(document.getElementById("parcelSelect").value, 10);
-      const steps = Math.max(1, Math.min(100, parseInt(document.getElementById("stepsInput").value, 10) || 20));
-      const adj = ADJ[modelKey];
-      const n = DATA.n_regions;
+    function plot3DBrain(divId, values, adj, title, highlights, mirrorIdx, edgeSourceIdx, edgeCount, colorMode, cbarTitle, diverging) {
+      const parcels = DATA.parcels.slice(0, 360);
+      const xs = parcels.map(p => p.xyz[0]);
+      const ys = parcels.map(p => p.xyz[1]);
+      const zs = parcels.map(p => p.xyz[2]);
+      const vals = Array.from(values.slice(0, 360));
+      const traces = [];
 
-      const t0 = performance.now();
-      let resp;
-      if (mode === "stim") {
-        const u0 = new Float64Array(n);
-        u0[TARGET_ID] = 1.0;
-        resp = runSteps(adj, u0, steps, -1);
-      } else {
-        const u0 = new Float64Array(n);
-        u0.fill(0.1);
-        const intact = runSteps(adj, u0, steps, -1);
-        const lesioned = runSteps(adj, u0, steps, TARGET_ID);
-        resp = new Float64Array(n);
-        for (let i = 0; i < n; i++) resp[i] = Math.abs(intact[i] - lesioned[i]);
-      }
-      const dt = performance.now() - t0;
-      LAST_RESP = resp;
+      if (edgeCount > 0 && edgeSourceIdx !== null && edgeSourceIdx >= 0 && edgeSourceIdx < 360) {
+        const nbrs = adj[edgeSourceIdx]
+          .filter(([j, w]) => j < 360 && Math.abs(w) > 1e-6)
+          .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
+          .slice(0, edgeCount);
 
-      const parcel = DATA.parcels[TARGET_ID];
-      const homoId = TARGET_ID < 180 ? TARGET_ID + 180 : (TARGET_ID < 360 ? TARGET_ID - 180 : -1);
-      document.getElementById("statTime").textContent = dt.toFixed(2) + " ms";
-      document.getElementById("statNet").textContent = parcel.net;
-
-      if (homoId >= 0) {
-        const hemiStart = TARGET_ID < 180 ? 180 : 0;
-        const homoScore = Math.abs(resp[homoId]);
-        let rank = 1;
-        for (let i = hemiStart; i < hemiStart + 180; i++) {
-          if (i !== homoId && Math.abs(resp[i]) > homoScore) rank++;
+        for (const [sign, col, label] of [
+          [1, "rgba(56,189,248,0.58)", "Excitatory (+)"],
+          [-1, "rgba(244,63,94,0.48)", "Inhibitory (-)"]
+        ]) {
+          const ex = [], ey = [], ez = [];
+          for (const [j, w] of nbrs) {
+            if ((w > 0 && sign > 0) || (w < 0 && sign < 0)) {
+              ex.push(xs[edgeSourceIdx], xs[j], null);
+              ey.push(ys[edgeSourceIdx], ys[j], null);
+              ez.push(zs[edgeSourceIdx], zs[j], null);
+            }
+          }
+          if (ex.length) {
+            traces.push({
+              type: "scatter3d", mode: "lines", x: ex, y: ey, z: ez,
+              line: { color: col, width: 3 }, hoverinfo: "skip", name: label
+            });
+          }
         }
-        document.getElementById("statHomo").textContent = DATA.parcels[homoId].name;
-        document.getElementById("statRank").textContent = `${rank} / 180`;
-      } else {
-        document.getElementById("statHomo").textContent = "Subcortical";
-        document.getElementById("statRank").textContent = "—";
       }
 
-      const items = [];
+      const absMax = Math.max(1e-6, ...vals.map(v => Math.abs(v)));
+      const sizes = vals.map((v, i) => {
+        let s = 5 + 10 * (Math.abs(v) / absMax);
+        if (highlights.includes(i)) s = 14;
+        if (i === mirrorIdx) s = Math.max(s, 12);
+        return s;
+      });
+      const texts = parcels.map((p, i) =>
+        `<b>${p.name}</b> (idx ${p.id})<br>${p.hemi} · ${p.net}<br>MNI: (${p.xyz.join(", ")})<br>Value: ${vals[i].toFixed(4)}`
+      );
+
+      let marker;
+      if (colorMode === "network") {
+        marker = {
+          size: sizes,
+          color: parcels.map(p => CABNP_COLORS[p.net] || "#94a3b8"),
+          opacity: 0.92,
+          line: { color: BG_PAPER, width: 0.5 }
+        };
+      } else {
+        marker = {
+          size: sizes,
+          color: vals,
+          colorscale: diverging ? "RdBu" : "Plasma",
+          reversescale: diverging,
+          cmin: diverging ? -absMax : 0,
+          cmax: diverging ? absMax : Math.max(1e-6, ...vals),
+          colorbar: { title: cbarTitle, thickness: 13, len: 0.65 },
+          opacity: 0.92,
+          line: { color: BG_PAPER, width: 0.5 }
+        };
+      }
+
+      traces.push({
+        type: "scatter3d", mode: "markers", x: xs, y: ys, z: zs,
+        marker, text: texts, hoverinfo: "text", name: "Glasser-360"
+      });
+
+      const hValid = highlights.filter(i => i >= 0 && i < 360);
+      if (hValid.length) {
+        traces.push({
+          type: "scatter3d", mode: "markers",
+          x: hValid.map(i => xs[i]), y: hValid.map(i => ys[i]), z: hValid.map(i => zs[i]),
+          marker: { size: 11, color: "#facc15", symbol: "diamond", line: { color: "#000", width: 1.5 } },
+          text: hValid.map(i => `TARGET: ${parcels[i].name} (${vals[i].toFixed(4)})`),
+          hoverinfo: "text", name: "Target"
+        });
+      }
+      if (mirrorIdx !== null && mirrorIdx >= 0 && mirrorIdx < 360 && !hValid.includes(mirrorIdx)) {
+        traces.push({
+          type: "scatter3d", mode: "markers",
+          x: [xs[mirrorIdx]], y: [ys[mirrorIdx]], z: [zs[mirrorIdx]],
+          marker: { size: 10, color: "#10b981", symbol: "diamond-open", line: { color: "#10b981", width: 2.5 } },
+          text: [`MIRROR: ${parcels[mirrorIdx].name} (${vals[mirrorIdx].toFixed(4)})`],
+          hoverinfo: "text", name: "Contralateral Mirror"
+        });
+      }
+
+      Plotly.react(divId, traces, {
+        title: { text: title, font: { size: 14, color: FONT } },
+        paper_bgcolor: BG_PAPER,
+        plot_bgcolor: BG_PAPER,
+        font: { color: FONT },
+        margin: { l: 0, r: 0, t: 40, b: 0 },
+        height: 500,
+        scene: {
+          bgcolor: BG_PAPER,
+          xaxis: { title: "X (MNI)", gridcolor: GRID, zeroline: false },
+          yaxis: { title: "Y (MNI)", gridcolor: GRID, zeroline: false },
+          zaxis: { title: "Z (MNI)", gridcolor: GRID, zeroline: false },
+          aspectmode: "data",
+          camera: { eye: { x: 1.45, y: -1.35, z: 0.85 } }
+        },
+        legend: { bgcolor: "rgba(15,23,42,0.8)", bordercolor: GRID, borderwidth: 1 }
+      }, { responsive: true });
+    }
+
+    function runStimulation() {
+      const modelKey = document.getElementById("stim-model").value;
+      const idx = parseInt(document.getElementById("stim-parcel").value, 10);
+      const regime = document.getElementById("stim-regime").value;
+      const colorMode = document.getElementById("stim-color").value;
+      const steps = Math.max(5, Math.min(60, parseInt(document.getElementById("stim-steps").value, 10) || 20));
+      const amp = parseFloat(document.getElementById("stim-amp").value) || 1.0;
+      const leak = Math.max(0, Math.min(0.95, parseFloat(document.getElementById("stim-leak").value) || 0.0));
+      const edgeCount = Math.max(0, Math.min(80, parseInt(document.getElementById("stim-edges").value, 10) || 32));
+
+      const adj = buildAdj(modelKey);
+      const traces = simulateLinearOrNonlinear(adj, idx, steps, amp, regime, leak);
+      const final = traces[traces.length - 1];
+      const mirror = mirrorOf(idx);
+
+      const oppStart = idx < 180 ? 180 : 0;
+      let rank = 1, remoteSum = 0;
+      for (let j = oppStart; j < oppStart + 180; j++) {
+        if (j !== mirror) {
+          if (final[j] > final[mirror]) rank++;
+          remoteSum += Math.abs(final[j]);
+        }
+      }
+      const ratio = Math.abs(final[mirror]) / Math.max(remoteSum / 179, 1e-12);
+
+      document.getElementById("st-mirror").textContent = DATA.parcels[mirror].name;
+      document.getElementById("st-rank").textContent = `#${rank} / 180`;
+      document.getElementById("st-ratio").textContent = `${ratio.toFixed(2)}×`;
+      document.getElementById("st-mval").textContent = `${final[mirror] >= 0 ? "+" : ""}${final[mirror].toFixed(4)}`;
+
+      plot3DBrain(
+        "stim-3d", final, adj,
+        `3D Connectome Response — Stimulating ${DATA.parcels[idx].name} (${DATA.parcels[idx].net})`,
+        [idx], mirror, idx, edgeCount, colorMode, "Response x(T)", true
+      );
+
+      const topOthers = Array.from({ length: 360 }, (_, i) => i)
+        .filter(i => i !== idx && i !== mirror)
+        .sort((a, b) => Math.abs(final[b]) - Math.abs(final[a]))
+        .slice(0, 5);
+      const tAxis = Array.from({ length: traces.length }, (_, t) => t);
+      const plotTraces = [
+        { x: tAxis, y: traces.map(r => r[idx]), mode: "lines+markers", name: `Target: ${DATA.parcels[idx].name}`, line: { color: "#facc15", width: 3 } },
+        { x: tAxis, y: traces.map(r => r[mirror]), mode: "lines+markers", name: `Mirror: ${DATA.parcels[mirror].name}`, line: { color: "#10b981", width: 2.8, dash: "dash" } }
+      ];
+      const pal = ["#38bdf8", "#a855f7", "#f97316", "#ec4899", "#84cc16"];
+      topOthers.forEach((j, k) => {
+        plotTraces.push({
+          x: tAxis, y: traces.map(r => r[j]), mode: "lines",
+          name: `${DATA.parcels[j].name} (${DATA.parcels[j].net})`, line: { color: pal[k], width: 1.8 }
+        });
+      });
+
+      Plotly.react("stim-trace", plotTraces, {
+        title: { text: "Regional Activation Trajectory x(t)", font: { size: 13, color: FONT } },
+        paper_bgcolor: BG_PAPER, plot_bgcolor: BG_PLOT, font: { color: FONT },
+        margin: { l: 50, r: 18, t: 38, b: 40 }, height: 300,
+        xaxis: { title: "Step t", gridcolor: GRID }, yaxis: { title: "Activation", gridcolor: GRID },
+        legend: { bgcolor: "rgba(15,23,42,0.8)", bordercolor: GRID, borderwidth: 1 }
+      }, { responsive: true });
+
+      const top12 = Array.from({ length: 407 }, (_, i) => i)
+        .sort((a, b) => Math.abs(final[b]) - Math.abs(final[a]))
+        .slice(0, 12);
+      document.getElementById("stim-table").innerHTML = top12.map(i => `
+        <tr>
+          <td>${i}</td><td>${DATA.parcels[i].name}</td><td>${DATA.parcels[i].hemi}</td>
+          <td><span class="badge">${DATA.parcels[i].net}</span></td>
+          <td>${final[i].toFixed(5)}</td>
+        </tr>`).join("");
+    }
+
+    function runConnectomeView() {
+      const modelKey = document.getElementById("conn-model").value;
+      const sortBy = document.getElementById("conn-sort").value;
+      const edges = DATA.models[modelKey] || [];
+      const mat = Array.from({ length: 360 }, () => new Float64Array(360));
+      for (const [u, v, w] of edges) {
+        if (u < 360 && v < 360) {
+          mat[u][v] = w;
+          mat[v][u] = w;
+        }
+      }
+
+      let order;
+      if (sortBy === "network") {
+        order = Array.from({ length: 360 }, (_, i) => i)
+          .sort((a, b) => NET_NAMES.indexOf(DATA.parcels[a].net) - NET_NAMES.indexOf(DATA.parcels[b].net) || a - b);
+      } else {
+        order = Array.from({ length: 360 }, (_, i) => i);
+      }
+
+      const z = order.map(i => order.map(j => mat[i][j]));
+      const labels = order.map(i => `${DATA.parcels[i].name} (${DATA.parcels[i].net})`);
+
+      Plotly.react("conn-mat", [{
+        type: "heatmap", z, x: labels, y: labels,
+        colorscale: "RdBu", reversescale: true, zmid: 0, zmin: -0.06, zmax: 0.06,
+        colorbar: { title: "A_ij", thickness: 12 }
+      }], {
+        title: { text: `360×360 Extracted Operator A (${sortBy})`, font: { size: 14, color: FONT } },
+        paper_bgcolor: BG_PAPER, plot_bgcolor: BG_PLOT, font: { color: FONT },
+        margin: { l: 30, r: 20, t: 44, b: 30 }, height: 500,
+        xaxis: { showticklabels: false }, yaxis: { showticklabels: false, autorange: "reversed" }
+      }, { responsive: true });
+
+      // 12x12 CAB-NP network block matrix
+      const nNets = NET_NAMES.length;
+      const netIdx = NET_NAMES.map(name => Array.from({ length: 360 }, (_, i) => i).filter(i => DATA.parcels[i].net === name));
+      const netMat = Array.from({ length: nNets }, () => new Array(nNets).fill(0));
+      let withinSum = 0, betweenSum = 0, betweenCount = 0;
+
+      for (let a = 0; a < nNets; a++) {
+        for (let b = 0; b < nNets; b++) {
+          let sum = 0, cnt = 0;
+          for (const i of netIdx[a]) {
+            for (const j of netIdx[b]) {
+              if (a === b && i === j) continue;
+              sum += mat[i][j];
+              cnt++;
+            }
+          }
+          const mean = cnt > 0 ? sum / cnt : 0;
+          netMat[a][b] = mean;
+          if (a === b) withinSum += mean;
+          else { betweenSum += mean; betweenCount++; }
+        }
+      }
+      const wMean = withinSum / nNets;
+      const bMean = betweenSum / Math.max(betweenCount, 1);
+
+      document.getElementById("cn-within").textContent = wMean.toFixed(5);
+      document.getElementById("cn-between").textContent = bMean.toFixed(5);
+      document.getElementById("cn-enrich").textContent = `${(wMean - bMean) >= 0 ? "+" : ""}${(wMean - bMean).toFixed(5)}`;
+      document.getElementById("cn-edges").textContent = `${edges.length.toLocaleString()} edges`;
+
+      Plotly.react("conn-net", [{
+        type: "heatmap", z: netMat, x: NET_NAMES, y: NET_NAMES,
+        colorscale: "RdBu", reversescale: true, zmid: 0,
+        text: netMat.map(row => row.map(v => v.toFixed(4))),
+        texttemplate: "%{text}",
+        colorbar: { title: "Mean", thickness: 12 }
+      }], {
+        title: { text: "12×12 CAB-NP Network Block Coupling", font: { size: 14, color: FONT } },
+        paper_bgcolor: BG_PAPER, plot_bgcolor: BG_PLOT, font: { color: FONT },
+        margin: { l: 125, r: 20, t: 44, b: 105 }, height: 500,
+        xaxis: { tickangle: -35 }, yaxis: { autorange: "reversed" }
+      }, { responsive: true });
+    }
+
+    function runLesion() {
+      const modelKey = document.getElementById("les-model").value;
+      const targetVal = document.getElementById("les-target").value;
+      const mode = document.getElementById("les-mode").value;
+      const probeIdx = parseInt(document.getElementById("les-probe").value, 10);
+      const steps = Math.max(5, Math.min(60, parseInt(document.getElementById("les-steps").value, 10) || 20));
+      const mirror = mirrorOf(probeIdx);
+
+      let lesionSet;
+      if (targetVal.startsWith("NET:")) {
+        const netName = targetVal.slice(4);
+        lesionSet = new Set(Array.from({ length: 360 }, (_, i) => i).filter(i => DATA.parcels[i].net === netName));
+      } else {
+        lesionSet = new Set([parseInt(targetVal, 10)]);
+      }
+
+      const adjBase = buildAdj(modelKey);
+      const adjLes = adjBase.map((nbrs, i) => {
+        if ((mode === "both" || mode === "incoming") && lesionSet.has(i)) return [];
+        if (mode === "both" || mode === "outgoing") return nbrs.filter(([j]) => !lesionSet.has(j));
+        return nbrs;
+      });
+
+      const baseTraces = simulateLinearOrNonlinear(adjBase, probeIdx, steps, 1.0, "linear", 0.0);
+      const lesTraces = simulateLinearOrNonlinear(adjLes, probeIdx, steps, 1.0, "linear", 0.0);
+      const baseFinal = baseTraces[baseTraces.length - 1];
+      const lesFinal = lesTraces[lesTraces.length - 1];
+      const delta = new Float64Array(407);
+      for (let i = 0; i < 407; i++) delta[i] = lesFinal[i] - baseFinal[i];
+
+      const mirrorDrop = Math.abs(delta[mirror]);
+      let remSum = 0, remCnt = 0;
+      for (let i = 0; i < 360; i++) {
+        if (i !== probeIdx && i !== mirror && !lesionSet.has(i)) {
+          remSum += Math.abs(delta[i]);
+          remCnt++;
+        }
+      }
+      const remoteDrop = remSum / Math.max(remCnt, 1);
+      const ratio = mirrorDrop / Math.max(remoteDrop, 1e-12);
+
+      document.getElementById("ls-mdrop").textContent = mirrorDrop.toFixed(4);
+      document.getElementById("ls-rdrop").textContent = remoteDrop.toFixed(5);
+      document.getElementById("ls-ratio").textContent = `${ratio.toFixed(2)}×`;
+
+      plot3DBrain(
+        "les-3d", delta, adjLes,
+        `Virtual Lesion Δx (Lesioned − Baseline) | Probe: ${DATA.parcels[probeIdx].name}`,
+        Array.from(lesionSet), mirror, probeIdx, 24, "activity", "Δx (Diaschisis)", true
+      );
+
+      const showIdx = [probeIdx, mirror].concat(
+        Array.from({ length: 360 }, (_, i) => i)
+          .filter(i => i !== probeIdx && i !== mirror)
+          .sort((a, b) => Math.abs(baseFinal[b]) - Math.abs(baseFinal[a]))
+          .slice(0, 6)
+      );
+      const names = showIdx.map(i => DATA.parcels[i].name);
+      Plotly.react("les-bar", [
+        { type: "bar", name: "Baseline", x: names, y: showIdx.map(i => baseFinal[i]), marker: { color: "#38bdf8" } },
+        { type: "bar", name: "Post-Lesion", x: names, y: showIdx.map(i => lesFinal[i]), marker: { color: "#f43f5e" } }
+      ], {
+        title: { text: "Baseline vs Post-Lesion Regional Response", font: { size: 13, color: FONT } },
+        barmode: "group", paper_bgcolor: BG_PAPER, plot_bgcolor: BG_PLOT, font: { color: FONT },
+        margin: { l: 50, r: 18, t: 38, b: 60 }, height: 300,
+        xaxis: { gridcolor: GRID }, yaxis: { title: "Activation", gridcolor: GRID }
+      }, { responsive: true });
+
+      const top12 = Array.from({ length: 407 }, (_, i) => i)
+        .sort((a, b) => Math.abs(delta[b]) - Math.abs(delta[a]))
+        .slice(0, 12);
+      document.getElementById("les-table").innerHTML = top12.map(i => `
+        <tr>
+          <td>${i}</td><td>${DATA.parcels[i].name}</td><td>${DATA.parcels[i].hemi}</td>
+          <td><span class="badge">${DATA.parcels[i].net}</span></td>
+          <td>${baseFinal[i].toFixed(4)}</td><td>${lesFinal[i].toFixed(4)}</td><td>${delta[i].toFixed(4)}</td>
+        </tr>`).join("");
+    }
+
+    function runHopf() {
+      const modelKey = document.getElementById("hopf-model").value;
+      const idx = parseInt(document.getElementById("hopf-parcel").value, 10);
+      const freq = parseFloat(document.getElementById("hopf-freq").value) || 10.0;
+      const mu = parseFloat(document.getElementById("hopf-mu").value) || -0.5;
+      const g = parseFloat(document.getElementById("hopf-gain").value) || 0.5;
+      const steps = Math.max(40, Math.min(240, parseInt(document.getElementById("hopf-steps").value, 10) || 120));
+      const dt = 0.005;
+      const omega = 2.0 * Math.PI * freq;
+      const adj = buildAdj(modelKey);
+      const n = adj.length;
+
+      let x = new Float64Array(n);
+      let y = new Float64Array(n);
+      const xHist = [x.slice()];
+      const yHist = [y.slice()];
+
+      for (let t = 0; t < steps; t++) {
+        const ux = Math.cos(omega * t * dt);
+        const uy = Math.sin(omega * t * dt);
+        const nx = new Float64Array(n);
+        const ny = new Float64Array(n);
+        for (let i = 0; i < n; i++) {
+          let ax = 0, ay = 0;
+          const nbrs = adj[i];
+          for (let k = 0; k < nbrs.length; k++) {
+            const [j, w] = nbrs[k];
+            ax += w * x[j];
+            ay += w * y[j];
+          }
+          const r2 = x[i] * x[i] + y[i] * y[i];
+          const dx = (mu - r2) * x[i] - omega * y[i] + g * ax + (i === idx ? ux : 0);
+          const dy = (mu - r2) * y[i] + omega * x[i] + g * ay + (i === idx ? uy : 0);
+          nx[i] = x[i] + dt * dx;
+          ny[i] = y[i] + dt * dy;
+        }
+        x = nx; y = ny;
+        xHist.push(x.slice());
+        yHist.push(y.slice());
+      }
+
+      const tail = Math.min(40, steps);
+      const amps = new Float64Array(n);
       for (let i = 0; i < n; i++) {
-        if (i === TARGET_ID) continue;
-        items.push({ id: i, val: resp[i], abs: Math.abs(resp[i]) });
-      }
-      items.sort((a, b) => b.abs - a.abs);
-
-      const tbody = document.getElementById("topTable");
-      tbody.innerHTML = items.slice(0, 14).map((it, idx) => {
-        const p = DATA.parcels[it.id];
-        const isHomo = it.id === homoId;
-        return `<tr class="${isHomo ? "homo-row" : ""}">
-          <td>${idx + 1}</td>
-          <td>${p.name}${isHomo ? " ★" : ""}</td>
-          <td>${p.hemi}</td>
-          <td><span class="badge">${p.net}</span></td>
-          <td>${it.val >= 0 ? "+" : ""}${it.val.toFixed(4)}</td>
-        </tr>`;
-      }).join("");
-
-      drawBrain(resp, TARGET_ID, homoId);
-    }
-
-    function drawBrain(resp, targetId, homoId) {
-      const canvas = document.getElementById("brainCanvas");
-      const ctx = canvas.getContext("2d");
-      const W = canvas.width, H = canvas.height;
-      ctx.clearRect(0, 0, W, H);
-
-      let maxAbs = 1e-6;
-      for (let i = 0; i < 360; i++) {
-        if (i !== targetId) maxAbs = Math.max(maxAbs, Math.abs(resp[i]));
+        let s = 0;
+        for (let t = xHist.length - tail; t < xHist.length; t++) {
+          s += xHist[t][i] ** 2 + yHist[t][i] ** 2;
+        }
+        amps[i] = Math.sqrt(s / tail);
       }
 
-      const mapX = (x) => W / 2 + x * 2.55;
-      const mapY = (y) => H / 2 - y * 2.15 + 35;
-
-      for (let i = 0; i < 360; i++) {
-        const xyz = DATA.parcels[i].xyz;
-        if (!xyz) continue;
-        const px = mapX(xyz[0]);
-        const py = mapY(xyz[1]);
-        const norm = Math.min(1, Math.abs(resp[i]) / maxAbs);
-        const r = 3.5 + norm * 5.5;
-        ctx.beginPath();
-        ctx.arc(px, py, r, 0, Math.PI * 2);
-        if (i === targetId) {
-          ctx.fillStyle = "#38bdf8";
-          ctx.fill();
-          ctx.lineWidth = 2.5;
-          ctx.strokeStyle = "#ffffff";
-          ctx.stroke();
-        } else if (i === homoId) {
-          ctx.fillStyle = "#10b981";
-          ctx.fill();
-          ctx.lineWidth = 2.5;
-          ctx.strokeStyle = "#a7f3d0";
-          ctx.stroke();
-        } else {
-          const alpha = 0.25 + 0.75 * norm;
-          ctx.fillStyle = resp[i] >= 0 ? `rgba(245, 158, 11, ${alpha})` : `rgba(99, 102, 241, ${alpha})`;
-          ctx.fill();
+      const mirror = mirrorOf(idx);
+      const oppStart = idx < 180 ? 180 : 0;
+      let rank = 1, remSum = 0;
+      for (let j = oppStart; j < oppStart + 180; j++) {
+        if (j !== mirror) {
+          if (amps[j] > amps[mirror]) rank++;
+          remSum += amps[j];
         }
       }
+      const ratio = amps[mirror] / Math.max(remSum / 179, 1e-12);
+
+      document.getElementById("hp-mirror").textContent = DATA.parcels[mirror].name;
+      document.getElementById("hp-rank").textContent = `#${rank} / 180`;
+      document.getElementById("hp-ratio").textContent = `${ratio.toFixed(2)}×`;
+
+      plot3DBrain(
+        "hopf-3d", amps, adj,
+        `${freq.toFixed(1)} Hz Hopf Oscillation Amplitude |z| — Driving ${DATA.parcels[idx].name}`,
+        [idx], mirror, idx, 28, "activity", "Amplitude |z|", false
+      );
+
+      const tMs = Array.from({ length: xHist.length }, (_, t) => t * dt * 1000.0);
+      const topOthers = Array.from({ length: 360 }, (_, i) => i)
+        .filter(i => i !== idx && i !== mirror)
+        .sort((a, b) => amps[b] - amps[a])
+        .slice(0, 3);
+      const waves = [
+        { x: tMs, y: xHist.map(r => r[idx]), mode: "lines", name: `Re(z) Target: ${DATA.parcels[idx].name}`, line: { color: "#facc15", width: 2.5 } },
+        { x: tMs, y: xHist.map(r => r[mirror]), mode: "lines", name: `Re(z) Mirror: ${DATA.parcels[mirror].name}`, line: { color: "#10b981", width: 2.4, dash: "dash" } }
+      ];
+      ["#38bdf8", "#a855f7", "#f97316"].forEach((col, k) => {
+        const j = topOthers[k];
+        waves.push({ x: tMs, y: xHist.map(r => r[j]), mode: "lines", name: `Re(z) ${DATA.parcels[j].name}`, line: { color: col, width: 1.6 } });
+      });
+
+      Plotly.react("hopf-wave", waves, {
+        title: { text: `Oscillatory Phase Waveforms Re(z(t)) @ ${freq.toFixed(1)} Hz`, font: { size: 13, color: FONT } },
+        paper_bgcolor: BG_PAPER, plot_bgcolor: BG_PLOT, font: { color: FONT },
+        margin: { l: 50, r: 18, t: 38, b: 40 }, height: 300,
+        xaxis: { title: "Time (ms)", gridcolor: GRID }, yaxis: { title: "Re(z)", gridcolor: GRID },
+        legend: { bgcolor: "rgba(15,23,42,0.8)", bordercolor: GRID, borderwidth: 1 }
+      }, { responsive: true });
+
+      const top12 = Array.from({ length: 407 }, (_, i) => i)
+        .sort((a, b) => amps[b] - amps[a])
+        .slice(0, 12);
+      document.getElementById("hopf-table").innerHTML = top12.map(i => `
+        <tr>
+          <td>${i}</td><td>${DATA.parcels[i].name}</td><td>${DATA.parcels[i].hemi}</td>
+          <td><span class="badge">${DATA.parcels[i].net}</span></td>
+          <td>${amps[i].toFixed(5)}</td>
+        </tr>`).join("");
     }
 
     async function init() {
-      const res = await fetch("connectome_data.json");
-      DATA = await res.json();
-      ADJ.base = buildAdj(DATA.models.base, DATA.n_regions);
-      ADJ.hybrid_ensemble = buildAdj(DATA.models.hybrid_ensemble, DATA.n_regions);
+      const resp = await fetch("connectome_data.json");
+      DATA = await resp.json();
+      const seen = new Set();
+      for (let i = 0; i < 360; i++) {
+        const net = DATA.parcels[i].net;
+        if (!seen.has(net)) { seen.add(net); NET_NAMES.push(net); }
+      }
 
-      const sel = document.getElementById("parcelSelect");
-      sel.innerHTML = DATA.parcels.map(p =>
-        `<option value="${p.id}">[${p.hemi}] ${p.name} (${p.net})</option>`
-      ).join("");
+      const opts = DATA.parcels.slice(0, 360).map(p => `<option value="${p.id}">${p.id}: ${p.name} (${p.net})</option>`).join("");
+      document.getElementById("stim-parcel").innerHTML = opts;
+      document.getElementById("les-probe").innerHTML = opts;
+      document.getElementById("les-probe").value = "180";
+      document.getElementById("hopf-parcel").innerHTML = opts;
 
-      document.getElementById("runBtn").addEventListener("click", simulate);
-      document.getElementById("modelSelect").addEventListener("change", simulate);
-      document.getElementById("modeSelect").addEventListener("change", simulate);
-      document.getElementById("parcelSelect").addEventListener("change", simulate);
+      const netOpts = NET_NAMES.map(n => `<option value="NET:${n}">Network: ${n}</option>`).join("");
+      document.getElementById("les-target").innerHTML = netOpts + opts;
 
-      document.getElementById("brainCanvas").addEventListener("click", (ev) => {
-        const canvas = ev.target;
-        const rect = canvas.getBoundingClientRect();
-        const cx = (ev.clientX - rect.left) * (canvas.width / rect.width);
-        const cy = (ev.clientY - rect.top) * (canvas.height / rect.height);
-        let bestId = 0, bestD = Infinity;
-        for (let i = 0; i < 360; i++) {
-          const xyz = DATA.parcels[i].xyz;
-          const px = canvas.width / 2 + xyz[0] * 2.55;
-          const py = canvas.height / 2 - xyz[1] * 2.15 + 35;
-          const d = (px - cx) ** 2 + (py - cy) ** 2;
-          if (d < bestD) { bestD = d; bestId = i; }
-        }
-        document.getElementById("parcelSelect").value = String(bestId);
-        simulate();
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+          window.dispatchEvent(new Event("resize"));
+        });
       });
 
-      simulate();
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("stim-parcel").value = btn.dataset.parcel;
+          runStimulation();
+        });
+      });
+
+      document.getElementById("stim-run").addEventListener("click", runStimulation);
+      document.getElementById("stim-model").addEventListener("change", runStimulation);
+      document.getElementById("stim-parcel").addEventListener("change", runStimulation);
+      document.getElementById("stim-color").addEventListener("change", runStimulation);
+
+      document.getElementById("conn-run").addEventListener("click", runConnectomeView);
+      document.getElementById("conn-model").addEventListener("change", runConnectomeView);
+      document.getElementById("conn-sort").addEventListener("change", runConnectomeView);
+
+      document.getElementById("les-run").addEventListener("click", runLesion);
+      document.getElementById("les-model").addEventListener("change", runLesion);
+
+      document.getElementById("hopf-run").addEventListener("click", runHopf);
+      document.getElementById("hopf-model").addEventListener("change", runHopf);
+
+      runStimulation();
+      runConnectomeView();
+      runLesion();
+      runHopf();
     }
+
     init();
   </script>
 </body>
