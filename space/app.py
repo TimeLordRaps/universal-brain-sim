@@ -86,6 +86,22 @@ def build_demo() -> gr.Blocks:
                         with gr.Row():
                             stim_leak = gr.Slider(0.0, 0.9, value=0.0, step=0.1, label="Leak (0 = standard)")
                             stim_edges = gr.Slider(0, 80, value=32, step=4, label="3D Edges Drawn")
+                        gr.Markdown("**Brain Slices & Pull-Out Model:**")
+                        with gr.Row():
+                            stim_axis = gr.Radio(
+                                choices=["Axial (Z)", "Coronal (Y)", "Sagittal (X)"],
+                                value="Axial (Z)",
+                                label="Slice Axis",
+                            )
+                            stim_nslices = gr.Slider(4, 12, value=8, step=1, label="Slices")
+                        with gr.Row():
+                            stim_explode = gr.Slider(0, 30, value=10, step=2, label="Slide / Explode Gap (mm)")
+                            stim_pull = gr.Dropdown(
+                                choices=["None"] + [f"Slice {i}" for i in range(1, 13)],
+                                value="None",
+                                label="Pull Out Slice",
+                            )
+                        stim_pulldist = gr.Slider(0, 160, value=95, step=5, label="Pull-Out Distance (mm)")
                         stim_btn = gr.Button("Run Focal Stimulation", variant="primary")
 
                     with gr.Column(scale=2):
@@ -110,12 +126,22 @@ def build_demo() -> gr.Blocks:
                     stim_amp,
                     stim_edges,
                     stim_color,
+                    stim_axis,
+                    stim_nslices,
+                    stim_explode,
+                    stim_pull,
+                    stim_pulldist,
                 ]
                 stim_outputs = [stim_3d, stim_trace, stim_summary, stim_table]
                 stim_btn.click(run_stimulation, inputs=stim_inputs, outputs=stim_outputs)
                 stim_model.change(run_stimulation, inputs=stim_inputs, outputs=stim_outputs)
                 stim_parcel.change(run_stimulation, inputs=stim_inputs, outputs=stim_outputs)
                 stim_color.change(run_stimulation, inputs=stim_inputs, outputs=stim_outputs)
+                stim_axis.change(run_stimulation, inputs=stim_inputs, outputs=stim_outputs)
+                stim_nslices.change(run_stimulation, inputs=stim_inputs, outputs=stim_outputs)
+                stim_explode.change(run_stimulation, inputs=stim_inputs, outputs=stim_outputs)
+                stim_pull.change(run_stimulation, inputs=stim_inputs, outputs=stim_outputs)
+                stim_pulldist.change(run_stimulation, inputs=stim_inputs, outputs=stim_outputs)
 
                 for preset_name, btn in preset_btns:
                     idx = PRESET_PARCELS[preset_name]

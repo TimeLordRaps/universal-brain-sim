@@ -14,6 +14,7 @@ if str(SPACE_DIR) not in sys.path:
 from engine import (  # noqa: E402
     MODEL_CATALOG,
     build_connectome_view,
+    compute_brain_slices,
     load_parcel_metadata,
     run_hopf_experiment,
     run_lesion_experiment,
@@ -78,6 +79,34 @@ def test_lesion_and_hopf_experiments() -> None:
     assert isinstance(fig_wave, go.Figure)
     assert "Hopf Oscillatory Summary" in hopf_md
     assert len(hopf_table) == 12
+
+
+def test_brain_slices_pull_out_and_attached_lines() -> None:
+    meta = load_parcel_metadata()
+    xyz = meta["centroids"]
+    xyz_t, slice_ids, contours, pulled_idx = compute_brain_slices(
+        xyz,
+        slice_axis="Axial (Z)",
+        n_slices=8,
+        explode_gap=12.0,
+        pull_slice="Slice 4",
+        pull_distance=95.0,
+    )
+    assert pulled_idx == 3
+    assert len(contours) >= 6
+    pulled_mask = slice_ids == 3
+    assert (xyz_t[pulled_mask, 0] - xyz[pulled_mask, 0]).min() > 90.0
+
+    fig_3d, _, _, _ = run_stimulation(
+        model_key="up_ensemble",
+        parcel_label="0: L_V1_ROI (Visual1)",
+        slice_axis="Axial (Z)",
+        n_slices=8,
+        explode_gap=12.0,
+        pull_slice="Slice 4",
+        pull_distance=95.0,
+    )
+    assert any(tr.type == "mesh3d" for tr in fig_3d.data)
 
 
 def test_gradio_blocks_builds() -> None:

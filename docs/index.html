@@ -275,8 +275,37 @@
             </div>
           </div>
 
+          <label style="color:var(--accent); font-weight:600; margin-top:1rem;">🧠 Brain Slices &amp; Pull-Out Model</label>
+          <div class="row2">
+            <div>
+              <label for="slice-axis">Slice Axis</label>
+              <select id="slice-axis">
+                <option value="Z">Axial (Z: Inf → Sup)</option>
+                <option value="Y">Coronal (Y: Post → Ant)</option>
+                <option value="X">Sagittal (X: L → R)</option>
+              </select>
+            </div>
+            <div>
+              <label for="slice-count">Slices</label>
+              <input id="slice-count" type="number" min="4" max="12" value="8" />
+            </div>
+          </div>
+
+          <label for="slice-explode">Slide / Explode Gap: <span id="slice-explode-val">10</span> mm</label>
+          <input id="slice-explode" type="range" min="0" max="30" step="1" value="10" style="padding:0;" />
+
+          <label for="slice-pull">Pull Out Slice (one by one)</label>
+          <div style="display:grid; grid-template-columns: 36px 1fr 36px; gap:0.35rem; align-items:center;">
+            <button id="slice-prev" class="preset-btn" title="Previous slice" style="height:34px;">◀</button>
+            <select id="slice-pull"></select>
+            <button id="slice-next" class="preset-btn" title="Next slice" style="height:34px;">▶</button>
+          </div>
+
+          <label for="slice-pulldist">Pull-Out Distance: <span id="slice-pulldist-val">95</span> mm</label>
+          <input id="slice-pulldist" type="range" min="0" max="160" step="5" value="95" style="padding:0;" />
+
           <button id="stim-run" class="primary">Run Focal Stimulation</button>
-          <p class="hint">Drag to rotate the 3D MNI brain · Scroll to zoom · Hover any parcel for MNI coordinates, CAB-NP network, and activation.</p>
+          <p class="hint">Slide slices apart or pull any slice out with ◀ / ▶ — parcels stay inside their slice and connectome attachment lines stay attached.</p>
         </div>
 
         <div class="card">
@@ -495,30 +524,193 @@
       return traces;
     }
 
+    function convexHull2D(pts) {
+      if (pts.length <= 2) return pts;
+      const sorted = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+      const lower = [];
+      for (const p of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
+        lower.push(p);
+      }
+      const upper = [];
+      for (let i = sorted.length - 1; i >= 0; i--) {
+        const p = sorted[i];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
+        upper.push(p);
+      }
+      lower.pop();
+      upper.pop();
+      return lower.concat(upper);
+    }
+
+    function computeBrainSlices(parcels) {
+      const axisChar = document.getElementById("slice-axis").value;
+      const ax = axisChar === "X" ? 0 : axisChar === "Y" ? 1 : 2;
+      const other = [0, 1, 2].filter(i => i !== ax);
+      const nSlices = Math.max(4, Math.min(12, parseInt(document.getElementById("slice-count").value, 10) || 8));
+      const explodeGap = parseFloat(document.getElementById("slice-explode").value) || 0;
+      const pullVal = document.getElementById("slice-pull").value;
+      const pulledIdx = pullVal === "none" ? -1 : parseInt(pullVal, 10);
+      const pullDist = parseFloat(document.getElementById("slice-pulldist").value) || 0;
+
+      const coords = parcels.map(p => p.xyz[ax]);
+      const cMin = Math.min(...coords);
+      const cMax = Math.max(...coords);
+      const span = Math.max(cMax - cMin, 1e-6);
+
+      const sliceIds = coords.map(c => Math.min(nSlices - 1, Math.max(0, Math.floor(((c - cMin) / span) * nSlices))));
+      const centerS = (nSlices - 1) / 2.0;
+      const offsets = Array.from({ length: nSlices }, (_, s) => {
+        const off = [0, 0, 0];
+        off[ax] = (s - centerS) * explodeGap;
+        if (s === pulledIdx) {
+          const pullAx = ax === 0 ? 1 : 0;
+          off[pullAx] += pullDist;
+        }
+        return off;
+      });
+
+      const xs = [], ys = [], zs = [];
+      for (let i = 0; i < parcels.length; i++) {
+        const off = offsets[sliceIds[i]];
+        xs.push(parcels[i].xyz[0] + off[0]);
+        ys.push(parcels[i].xyz[1] + off[1]);
+        zs.push(parcels[i].xyz[2] + off[2]);
+      }
+
+      const contours = [];
+      for (let s = 0; s < nSlices; s++) {
+        const idxs = [];
+        for (let i = 0; i < parcels.length; i++) if (sliceIds[i] === s) idxs.push(i);
+        if (!idxs.length) continue;
+
+        let planePos = 0;
+        const pts2d = [];
+        for (const i of idxs) {
+          const pt = [xs[i], ys[i], zs[i]];
+          planePos += pt[ax];
+          pts2d.push([pt[other[0]], pt[other[1]]]);
+        }
+        planePos /= idxs.length;
+        const c2d = [
+          pts2d.reduce((a, p) => a + p[0], 0) / pts2d.length,
+          pts2d.reduce((a, p) => a + p[1], 0) / pts2d.length
+        ];
+
+        let ring2d;
+        if (pts2d.length >= 3) {
+          const hull = convexHull2D(pts2d);
+          ring2d = hull.map(p => {
+            const dx = p[0] - c2d[0], dy = p[1] - c2d[1];
+            const norm = Math.max(Math.hypot(dx, dy), 1e-6);
+            return [p[0] + (dx / norm) * 7.0, p[1] + (dy / norm) * 7.0];
+          });
+        } else {
+          ring2d = Array.from({ length: 16 }, (_, k) => {
+            const th = (2 * Math.PI * k) / 16;
+            return [c2d[0] + 16 * Math.cos(th), c2d[1] + 16 * Math.sin(th)];
+          });
+        }
+
+        const ring3d = ring2d.map(p2 => {
+          const p3 = [0, 0, 0];
+          p3[ax] = planePos;
+          p3[other[0]] = p2[0];
+          p3[other[1]] = p2[1];
+          return p3;
+        });
+        const center3d = [0, 0, 0];
+        center3d[ax] = planePos;
+        center3d[other[0]] = c2d[0];
+        center3d[other[1]] = c2d[1];
+
+        contours.push({ sliceIdx: s, isPulled: s === pulledIdx, nParcels: idxs.length, ring: ring3d, center: center3d });
+      }
+
+      return { xs, ys, zs, sliceIds, contours, pulledIdx };
+    }
+
     function plot3DBrain(divId, values, adj, title, highlights, mirrorIdx, edgeSourceIdx, edgeCount, colorMode, cbarTitle, diverging) {
       const parcels = DATA.parcels.slice(0, 360);
-      const xs = parcels.map(p => p.xyz[0]);
-      const ys = parcels.map(p => p.xyz[1]);
-      const zs = parcels.map(p => p.xyz[2]);
+      const { xs, ys, zs, sliceIds, contours, pulledIdx } = computeBrainSlices(parcels);
       const vals = Array.from(values.slice(0, 360));
       const traces = [];
 
-      if (edgeCount > 0 && edgeSourceIdx !== null && edgeSourceIdx >= 0 && edgeSourceIdx < 360) {
-        const nbrs = adj[edgeSourceIdx]
-          .filter(([j, w]) => j < 360 && Math.abs(w) > 1e-6)
-          .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
-          .slice(0, edgeCount);
+      // 0. Translucent Anatomical Brain Slice Plates + Perimeter Rings
+      for (const sl of contours) {
+        const m = sl.ring.length;
+        const verts = [sl.center, ...sl.ring];
+        const iIdx = new Array(m).fill(0);
+        const jIdx = Array.from({ length: m }, (_, k) => k + 1);
+        const kIdx = Array.from({ length: m }, (_, k) => (k + 1 < m ? k + 2 : 1));
+        traces.push({
+          type: "mesh3d",
+          x: verts.map(v => v[0]), y: verts.map(v => v[1]), z: verts.map(v => v[2]),
+          i: iIdx, j: jIdx, k: kIdx,
+          color: sl.isPulled ? "#38bdf8" : "#64748b",
+          opacity: sl.isPulled ? 0.22 : 0.08,
+          hoverinfo: "skip",
+          showscale: false,
+          name: `Slice ${sl.sliceIdx + 1} (${sl.nParcels} parcels)`,
+          showlegend: sl.isPulled
+        });
+        const closed = [...sl.ring, sl.ring[0]];
+        traces.push({
+          type: "scatter3d", mode: "lines",
+          x: closed.map(v => v[0]), y: closed.map(v => v[1]), z: closed.map(v => v[2]),
+          line: { color: sl.isPulled ? "#38bdf8" : "rgba(148,163,184,0.35)", width: sl.isPulled ? 4 : 1.5 },
+          hoverinfo: "skip", showlegend: false
+        });
+      }
+
+      // 1. Connectome Attachment Lines (stay attached to transformed slice coordinates!)
+      if (edgeCount > 0) {
+        const edges = [];
+        const seen = new Set();
+        const addEdge = (u, v, w) => {
+          const key = u < v ? `${u}:${v}` : `${v}:${u}`;
+          if (!seen.has(key) && Math.abs(w) > 1e-6) {
+            seen.add(key);
+            edges.push([u, v, w]);
+          }
+        };
+
+        if (edgeSourceIdx !== null && edgeSourceIdx >= 0 && edgeSourceIdx < 360) {
+          const nbrs = adj[edgeSourceIdx]
+            .filter(([j, w]) => j < 360 && Math.abs(w) > 1e-6)
+            .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
+            .slice(0, edgeCount);
+          for (const [j, w] of nbrs) addEdge(edgeSourceIdx, j, w);
+        }
+
+        if (pulledIdx >= 0) {
+          const cross = [];
+          for (let u = 0; u < 360; u++) {
+            if (sliceIds[u] !== pulledIdx) continue;
+            for (const [v, w] of adj[u]) {
+              if (v < 360 && sliceIds[v] !== pulledIdx && Math.abs(w) > 1e-6) {
+                cross.push([Math.abs(w), u, v, w]);
+              }
+            }
+          }
+          cross.sort((a, b) => b[0] - a[0]);
+          const limit = Math.max(16, Math.floor(edgeCount / 2));
+          for (let k = 0; k < Math.min(limit, cross.length); k++) {
+            addEdge(cross[k][1], cross[k][2], cross[k][3]);
+          }
+        }
 
         for (const [sign, col, label] of [
-          [1, "rgba(56,189,248,0.58)", "Excitatory (+)"],
-          [-1, "rgba(244,63,94,0.48)", "Inhibitory (-)"]
+          [1, "rgba(56,189,248,0.58)", "Excitatory attachment (+)"],
+          [-1, "rgba(244,63,94,0.48)", "Inhibitory attachment (-)"]
         ]) {
           const ex = [], ey = [], ez = [];
-          for (const [j, w] of nbrs) {
+          for (const [u, v, w] of edges) {
             if ((w > 0 && sign > 0) || (w < 0 && sign < 0)) {
-              ex.push(xs[edgeSourceIdx], xs[j], null);
-              ey.push(ys[edgeSourceIdx], ys[j], null);
-              ez.push(zs[edgeSourceIdx], zs[j], null);
+              ex.push(xs[u], xs[v], null);
+              ey.push(ys[u], ys[v], null);
+              ez.push(zs[u], zs[v], null);
             }
           }
           if (ex.length) {
@@ -538,7 +730,7 @@
         return s;
       });
       const texts = parcels.map((p, i) =>
-        `<b>${p.name}</b> (idx ${p.id})<br>${p.hemi} · ${p.net}<br>MNI: (${p.xyz.join(", ")})<br>Value: ${vals[i].toFixed(4)}`
+        `<b>${p.name}</b> (idx ${p.id}, Slice ${sliceIds[i] + 1})<br>${p.hemi} · ${p.net}<br>MNI: (${p.xyz.join(", ")})<br>Value: ${vals[i].toFixed(4)}`
       );
 
       let marker;
@@ -958,6 +1150,49 @@
 
       const netOpts = NET_NAMES.map(n => `<option value="NET:${n}">Network: ${n}</option>`).join("");
       document.getElementById("les-target").innerHTML = netOpts + opts;
+
+      function refreshSliceOptions() {
+        const n = Math.max(4, Math.min(12, parseInt(document.getElementById("slice-count").value, 10) || 8));
+        const sel = document.getElementById("slice-pull");
+        const prev = sel.value;
+        let html = `<option value="none">None (Full Stack)</option>`;
+        for (let s = 0; s < n; s++) html += `<option value="${s}">Slice ${s + 1} / ${n}</option>`;
+        sel.innerHTML = html;
+        sel.value = prev !== "" && parseInt(prev, 10) < n ? prev : "none";
+      }
+      refreshSliceOptions();
+
+      function refreshAll3D() {
+        runStimulation();
+        runLesion();
+        runHopf();
+      }
+
+      document.getElementById("slice-axis").addEventListener("change", refreshAll3D);
+      document.getElementById("slice-count").addEventListener("change", () => { refreshSliceOptions(); refreshAll3D(); });
+      document.getElementById("slice-explode").addEventListener("input", e => {
+        document.getElementById("slice-explode-val").textContent = e.target.value;
+        refreshAll3D();
+      });
+      document.getElementById("slice-pulldist").addEventListener("input", e => {
+        document.getElementById("slice-pulldist-val").textContent = e.target.value;
+        refreshAll3D();
+      });
+      document.getElementById("slice-pull").addEventListener("change", refreshAll3D);
+      document.getElementById("slice-prev").addEventListener("click", () => {
+        const n = Math.max(4, Math.min(12, parseInt(document.getElementById("slice-count").value, 10) || 8));
+        const sel = document.getElementById("slice-pull");
+        const cur = sel.value === "none" ? 0 : (parseInt(sel.value, 10) - 1 + n) % n;
+        sel.value = String(cur);
+        refreshAll3D();
+      });
+      document.getElementById("slice-next").addEventListener("click", () => {
+        const n = Math.max(4, Math.min(12, parseInt(document.getElementById("slice-count").value, 10) || 8));
+        const sel = document.getElementById("slice-pull");
+        const cur = sel.value === "none" ? 0 : (parseInt(sel.value, 10) + 1) % n;
+        sel.value = String(cur);
+        refreshAll3D();
+      });
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {

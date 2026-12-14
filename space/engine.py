@@ -214,6 +214,109 @@ def _style_2d_layout(fig: go.Figure, title: str, x_title: str = "", y_title: str
     return fig
 
 
+def _convex_hull_2d(pts: np.ndarray) -> np.ndarray:
+    """Andrew's monotone chain 2D convex hull, returning CCW vertices (K, 2)."""
+    if len(pts) <= 2:
+        return pts
+    sorted_pts = pts[np.lexsort((pts[:, 1], pts[:, 0]))]
+
+    def cross(o: np.ndarray, a: np.ndarray, b: np.ndarray) -> float:
+        return float((a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]))
+
+    lower: list[np.ndarray] = []
+    for p in sorted_pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    upper: list[np.ndarray] = []
+    for p in reversed(sorted_pts):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    return np.array(lower[:-1] + upper[:-1], dtype=np.float64)
+
+
+def compute_brain_slices(
+    xyz: np.ndarray,
+    *,
+    slice_axis: str = "Axial (Z)",
+    n_slices: int = 8,
+    explode_gap: float = 10.0,
+    pull_slice: str | int = "None",
+    pull_distance: float = 95.0,
+) -> tuple[np.ndarray, np.ndarray, list[dict[str, Any]], int | None]:
+    """Partition cortical parcels into anatomical slices, apply slide/pull offsets, and build slice contours."""
+    axis_map = {"Axial (Z)": 2, "Coronal (Y)": 1, "Sagittal (X)": 0}
+    ax = axis_map.get(slice_axis, 2)
+    other_axes = [i for i in (0, 1, 2) if i != ax]
+
+    n_sl = max(2, min(14, int(n_slices)))
+    coords = xyz[:, ax]
+    c_min, c_max = float(np.min(coords)), float(np.max(coords))
+    span = max(c_max - c_min, 1e-6)
+    slice_ids = np.clip(np.floor((coords - c_min) / span * n_sl).astype(int), 0, n_sl - 1)
+
+    if pull_slice in (None, "", "None"):
+        pulled_idx: int | None = None
+    elif isinstance(pull_slice, (int, np.integer)):
+        pulled_idx = int(pull_slice) if 0 <= int(pull_slice) < n_sl else None
+    else:
+        # e.g. "Slice 4" (1-indexed in UI)
+        raw = str(pull_slice).replace("Slice", "").strip()
+        val = int(raw) - 1
+        pulled_idx = val if 0 <= val < n_sl else None
+
+    center_s = (n_sl - 1) / 2.0
+    offsets = np.zeros((n_sl, 3), dtype=np.float64)
+    for s in range(n_sl):
+        offsets[s, ax] = (s - center_s) * float(explode_gap)
+    if pulled_idx is not None:
+        pull_ax = 1 if ax == 0 else 0  # slide out laterally (+X) for Axial/Coronal, anteriorly (+Y) for Sagittal
+        offsets[pulled_idx, pull_ax] += float(pull_distance)
+
+    xyz_t = xyz + offsets[slice_ids]
+
+    contours: list[dict[str, Any]] = []
+    for s in range(n_sl):
+        mask = slice_ids == s
+        if not np.any(mask):
+            continue
+        pts_3d = xyz_t[mask]
+        plane_pos = float(np.mean(pts_3d[:, ax]))
+        pts_2d = pts_3d[:, other_axes]
+        center_2d = np.mean(pts_2d, axis=0)
+
+        if len(pts_2d) >= 3:
+            hull = _convex_hull_2d(pts_2d)
+            # Pad outward by 7mm so the slice frame wraps the parcels cleanly
+            vecs = hull - center_2d
+            norms = np.maximum(np.linalg.norm(vecs, axis=1, keepdims=True), 1e-6)
+            ring_2d = hull + (vecs / norms) * 7.0
+        else:
+            angles = np.linspace(0, 2 * np.pi, 16, endpoint=False)
+            ring_2d = center_2d + 16.0 * np.column_stack([np.cos(angles), np.sin(angles)])
+
+        ring_3d = np.zeros((len(ring_2d), 3), dtype=np.float64)
+        ring_3d[:, ax] = plane_pos
+        ring_3d[:, other_axes[0]] = ring_2d[:, 0]
+        ring_3d[:, other_axes[1]] = ring_2d[:, 1]
+
+        center_3d = np.zeros(3, dtype=np.float64)
+        center_3d[ax] = plane_pos
+        center_3d[other_axes[0]] = center_2d[0]
+        center_3d[other_axes[1]] = center_2d[1]
+
+        contours.append({
+            "slice_idx": s,
+            "is_pulled": s == pulled_idx,
+            "n_parcels": int(np.sum(mask)),
+            "ring": ring_3d,
+            "center": center_3d,
+        })
+
+    return xyz_t, slice_ids, contours, pulled_idx
+
+
 def _build_3d_brain_figure(
     values: np.ndarray,
     operator: np.ndarray,
@@ -226,39 +329,116 @@ def _build_3d_brain_figure(
     color_mode: str = "Activity",
     colorbar_title: str = "Activity",
     diverging: bool = True,
+    slice_axis: str = "Axial (Z)",
+    n_slices: int = 8,
+    explode_gap: float = 10.0,
+    pull_slice: str | int = "None",
+    pull_distance: float = 95.0,
+    show_slices: bool = True,
 ) -> go.Figure:
-    """Build an interactive 3D MNI cortical connectome + activity figure."""
+    """Build an interactive 3D MNI cortical connectome + sliceable brain model figure."""
     meta = load_parcel_metadata()
     parcels = meta["parcels"][:N_GLASSER_CORTEX]
-    xyz = meta["centroids"]
+    xyz_raw = meta["centroids"]
+    xyz, slice_ids, contours, pulled_idx = compute_brain_slices(
+        xyz_raw,
+        slice_axis=slice_axis,
+        n_slices=n_slices,
+        explode_gap=explode_gap,
+        pull_slice=pull_slice,
+        pull_distance=pull_distance,
+    )
     vals = np.asarray(values[:N_GLASSER_CORTEX], dtype=np.float64)
     highlights = set(highlight_indices or [])
 
     fig = go.Figure()
 
-    # 1. 3D Connectome Edges (excitatory positive vs inhibitory negative)
+    # 0. Translucent Anatomical Brain Slices (mesh plates + perimeter rings)
+    if show_slices:
+        for sl in contours:
+            ring = sl["ring"]
+            center = sl["center"]
+            is_pulled = sl["is_pulled"]
+            m = len(ring)
+            verts = np.vstack([center[None, :], ring])
+            i_idx = np.zeros(m, dtype=int)
+            j_idx = np.arange(1, m + 1, dtype=int)
+            k_idx = np.append(np.arange(2, m + 1, dtype=int), 1)
+
+            fig.add_trace(
+                go.Mesh3d(
+                    x=verts[:, 0],
+                    y=verts[:, 1],
+                    z=verts[:, 2],
+                    i=i_idx,
+                    j=j_idx,
+                    k=k_idx,
+                    color="#38bdf8" if is_pulled else "#64748b",
+                    opacity=0.22 if is_pulled else 0.08,
+                    hoverinfo="skip",
+                    showscale=False,
+                    name=f"Slice {sl['slice_idx'] + 1} ({sl['n_parcels']} parcels)",
+                    showlegend=is_pulled,
+                )
+            )
+            closed_ring = np.vstack([ring, ring[0:1]])
+            fig.add_trace(
+                go.Scatter3d(
+                    x=closed_ring[:, 0],
+                    y=closed_ring[:, 1],
+                    z=closed_ring[:, 2],
+                    mode="lines",
+                    line=dict(
+                        color="#38bdf8" if is_pulled else "rgba(148, 163, 184, 0.35)",
+                        width=4.0 if is_pulled else 1.5,
+                    ),
+                    hoverinfo="skip",
+                    showlegend=False,
+                )
+            )
+
+    # 1. 3D Connectome Edges (attachment lines stay attached to transformed slice coords xyz!)
     if edge_count > 0:
         op_cort = operator[:N_GLASSER_CORTEX, :N_GLASSER_CORTEX]
         edges: list[tuple[int, int, float]] = []
+        seen_pairs: set[tuple[int, int]] = set()
+
+        def _add_edge(u: int, v: int, w: float) -> None:
+            pair = (min(u, v), max(u, v))
+            if pair not in seen_pairs and abs(w) > 1e-6:
+                seen_pairs.add(pair)
+                edges.append((u, v, w))
+
         if edge_source_idx is not None and 0 <= edge_source_idx < N_GLASSER_CORTEX:
             row = op_cort[edge_source_idx]
-            order = np.argsort(np.abs(row))[::-1]
-            for j in order:
-                if j != edge_source_idx and abs(row[j]) > 1e-6:
-                    edges.append((edge_source_idx, int(j), float(row[j])))
+            for j in np.argsort(np.abs(row))[::-1]:
+                if j != edge_source_idx:
+                    _add_edge(edge_source_idx, int(j), float(row[j]))
                 if len(edges) >= edge_count:
                     break
-        else:
+
+        # Also show cross-slice attachment lines when a slice is pulled out
+        if pulled_idx is not None:
+            pulled_nodes = np.where(slice_ids == pulled_idx)[0]
+            if len(pulled_nodes) > 0:
+                cross_candidates: list[tuple[float, int, int, float]] = []
+                for u in pulled_nodes:
+                    for v in range(N_GLASSER_CORTEX):
+                        if slice_ids[v] != pulled_idx and abs(op_cort[u, v]) > 1e-6:
+                            cross_candidates.append((abs(float(op_cort[u, v])), int(u), int(v), float(op_cort[u, v])))
+                cross_candidates.sort(reverse=True)
+                for _, u, v, w in cross_candidates[: max(16, edge_count // 2)]:
+                    _add_edge(u, v, w)
+
+        if not edges:
             iu = np.triu_indices(N_GLASSER_CORTEX, k=1)
             w = op_cort[iu]
-            order = np.argsort(np.abs(w))[::-1][:edge_count]
-            for idx in order:
-                if abs(w[idx]) > 1e-6:
-                    edges.append((int(iu[0][idx]), int(iu[1][idx]), float(w[idx])))
+            for idx in np.argsort(np.abs(w))[::-1][:edge_count]:
+                _add_edge(int(iu[0][idx]), int(iu[1][idx]), float(w[idx]))
 
         for sign, color, name in (
-            (1, "rgba(56, 189, 248, 0.55)", "Excitatory coupling (+)"),
-            (-1, "rgba(244, 63, 94, 0.45)", "Inhibitory coupling (-)"),
+            (1, "rgba(56, 189, 248, 0.58)", "Excitatory attachment (+)"),
+            (-1, "rgba(244, 63, 94, 0.48)", "Inhibitory attachment (-)"),
         ):
             ex, ey, ez = [], [], []
             for u, v, w in edges:
@@ -281,7 +461,7 @@ def _build_3d_brain_figure(
 
     # 2. Cortical Parcel Nodes
     hover_text = [
-        f"<b>{p['name']}</b> (idx {p['id']})<br>"
+        f"<b>{p['name']}</b> (idx {p['id']}, Slice {slice_ids[i] + 1})<br>"
         f"Hemisphere: {p['hemi']} | Network: {p['net']}<br>"
         f"MNI: ({p['xyz'][0]:.1f}, {p['xyz'][1]:.1f}, {p['xyz'][2]:.1f})<br>"
         f"Value: {vals[i]:+.4f}"
@@ -377,6 +557,11 @@ def run_stimulation(
     amplitude: float = 1.0,
     edge_count: int = 32,
     color_mode: str = "Activity",
+    slice_axis: str = "Axial (Z)",
+    n_slices: int = 8,
+    explode_gap: float = 10.0,
+    pull_slice: str | int = "None",
+    pull_distance: float = 95.0,
 ) -> tuple[go.Figure, go.Figure, str, list[list[Any]]]:
     """Run focal stimulation and build 3D brain, trajectory, summary, and top table."""
     meta = load_parcel_metadata()
@@ -416,6 +601,11 @@ def run_stimulation(
         color_mode=color_mode,
         colorbar_title="Response x(T)",
         diverging=True,
+        slice_axis=slice_axis,
+        n_slices=int(n_slices),
+        explode_gap=float(explode_gap),
+        pull_slice=pull_slice,
+        pull_distance=float(pull_distance),
     )
 
     # Time-course trajectory plot
