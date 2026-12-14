@@ -8,6 +8,7 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab?logo=python&logoColor=white)](pyproject.toml)
 [![Base model](https://img.shields.io/badge/Base%20model-facebook%2Funiversal--brain--base-2563eb)](https://huggingface.co/facebook/universal-brain-base)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-TimeLordRaps%2Funiversal--brain--sim-ffd21e?logo=huggingface&logoColor=black)](https://huggingface.co/TimeLordRaps/universal-brain-sim)
+[![HF Space](https://img.shields.io/badge/HF%20Space-3D%20Connectome%20Lab-ff7e00?logo=huggingface&logoColor=white)](https://huggingface.co/spaces/TimeLordRaps/universal-brain-sim)
 [![GitHub](https://img.shields.io/badge/GitHub-TimeLordRaps%2Funiversal--brain--sim-181717?logo=github)](https://github.com/TimeLordRaps/universal-brain-sim)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-10b981)](https://timelordraps.github.io/universal-brain-sim/)
 
@@ -131,6 +132,10 @@ python scripts/validate_universal_brain.py
 
 # Simulate focal stimulation of Left parcel 0
 universal-brain-sim stimulate --region 0 --steps 20 --top 5
+
+# Launch the interactive 3D Connectome & Perturbation Gradio Space locally
+pip install -e ".[space]"
+python space/app.py
 
 # Re-extract directly from Hugging Face facebook/universal-brain-base (zero SGD)
 pip install -e ".[extract]"

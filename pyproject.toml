@@ -25,6 +25,10 @@ ub = [
     "safetensors",
     "universal-brain",
 ]
+space = [
+    "gradio>=5.0",
+    "plotly>=5.24",
+]
 dev = ["pytest"]
 
 [project.scripts]
