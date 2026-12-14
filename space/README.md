@@ -9,7 +9,7 @@ python_version: '3.12'
 app_file: app.py
 pinned: false
 license: apache-2.0
-short_description: 3D Connectome & Perturbation Lab extracted from Universal Brain
+short_description: 3D Connectome & Perturbation Lab for Universal Brain
 models:
   - TimeLordRaps/universal-brain-sim
 ---
