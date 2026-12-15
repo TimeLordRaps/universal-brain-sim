@@ -147,6 +147,45 @@ def build_coupling_operator(
     return a
 
 
+def build_directed_operator(
+    matrix: np.ndarray,
+    *,
+    spectral_cap: float = 0.50,
+    top_k: int | None = 32,
+    signed: bool = True,
+) -> np.ndarray:
+    """Build a directed (asymmetric) contractive coupling matrix ``A`` with ``||A||_2 < 1``.
+
+    Rows represent target parcels and columns represent source parcels
+    (``y = A @ x``). Keeps row-wise top-``k`` incoming couplings without
+    symmetrizing ``0.5 * (A + A.T)``, preserving feedforward/feedback asymmetry.
+    """
+    if not (0.0 < spectral_cap < 1.0):
+        raise ValueError(f"spectral_cap must be in (0, 1), got {spectral_cap}")
+    a = _require_real_2d(matrix, "matrix").copy()
+    if a.shape[0] != a.shape[1] or a.shape[0] == 0:
+        raise ValueError(f"matrix must be square non-empty 2D, got {a.shape}")
+    np.fill_diagonal(a, 0.0)
+    if not signed:
+        a = np.maximum(a, 0.0)
+
+    n = a.shape[0]
+    if top_k is not None:
+        if top_k < 1 or top_k >= n:
+            raise ValueError(f"top_k must be in [1, {n - 1}], got {top_k}")
+        mask = np.zeros_like(a, dtype=bool)
+        for i in range(n):
+            idx = np.argsort(np.abs(a[i]))[-top_k:]
+            mask[i, idx] = True
+        np.fill_diagonal(mask, False)
+        a = np.where(mask, a, 0.0)
+
+    sn = spectral_norm(a)
+    if sn > spectral_cap:
+        a = a * (spectral_cap / sn)
+    return a
+
+
 @dataclass(frozen=True)
 class BrainOperator:
     """Immutable connectome operator bundle extracted from a frozen checkpoint.

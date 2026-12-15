@@ -1,0 +1,130 @@
+{
+  "model": "facebook/universal-brain-base",
+  "device": "cuda",
+  "encoder_trace_gate": {
+    "passed": true,
+    "max_relative_error": 3.822856561959671e-07,
+    "min_correlation": 0.9999999999998747
+  },
+  "directed_compiled_brain_gate": {
+    "passed": true,
+    "max_relative_error": 1.127897215459587e-16,
+    "min_correlation": 0.9999999999999999,
+    "n_probes": 3,
+    "steps": 16,
+    "dtype": "torch.float64",
+    "nonlinearity": "linear",
+    "leak": 0.0
+  },
+  "hybrid_directed_compiled_brain_gate": {
+    "passed": true,
+    "max_relative_error": 1.2341730921339788e-16,
+    "min_correlation": 0.9999999999999998,
+    "n_probes": 3,
+    "steps": 16,
+    "dtype": "torch.float64",
+    "nonlinearity": "linear",
+    "leak": 0.0
+  },
+  "asymmetry_frobenius_ratio_mean_space": 0.5745067114065424,
+  "asymmetry_frobenius_ratio_svd1_nospace": 0.24800877881585573,
+  "asymmetry_frobenius_ratio_hybrid": 0.9531711919236807,
+  "state_conditioning": {
+    "visual_vs_rest_rel_frobenius": 0.39801668592894646,
+    "visual_vs_motor_rel_frobenius": 0.39800919802298584
+  },
+  "arms": {
+    "jacobian_mean_space_raw": {
+      "homo_top1": 0.0,
+      "homo_med_rank": 180.0,
+      "lr_r": 0.8071134212591383,
+      "cabnp_enrichment": -0.00018003446750765954,
+      "cabnp_ci95": [
+        -0.00019949411582565683,
+        -0.00015826858580517478
+      ],
+      "hcp_all_r": -0.20132079323743,
+      "hcp_all_ci95": [
+        -0.21227038373142287,
+        -0.19147463719263128
+      ],
+      "hcp_distance_partial_r": -0.02523787210683217,
+      "hcp_long60_r": -0.061946951566743215
+    },
+    "jacobian_svd1_nospace_raw": {
+      "homo_top1": 0.011111111111111112,
+      "homo_med_rank": 125.0,
+      "lr_r": 0.3749767421262754,
+      "cabnp_enrichment": 6.245167707437382e-05,
+      "cabnp_ci95": [
+        -0.00043392979690477513,
+        0.0006044025935251844
+      ],
+      "hcp_all_r": 0.06929389237696529,
+      "hcp_all_ci95": [
+        0.06127376401518616,
+        0.07811022260180435
+      ],
+      "hcp_distance_partial_r": 0.07374149447016011,
+      "hcp_long60_r": 0.07191022626071569
+    },
+    "jacobian_svd1_nospace_resolvent": {
+      "homo_top1": 0.016666666666666666,
+      "homo_med_rank": 42.0,
+      "lr_r": 0.1409201196216568,
+      "cabnp_enrichment": -4.872988475757028e-05,
+      "cabnp_ci95": [
+        -8.164647423410516e-05,
+        -1.9587305168273485e-05
+      ],
+      "hcp_all_r": 0.02073856762043748,
+      "hcp_all_ci95": [
+        0.01255632303653571,
+        0.027814183905884454
+      ],
+      "hcp_distance_partial_r": 0.025830115708881184,
+      "hcp_long60_r": 0.031462618951712366
+    },
+    "hybrid_v1_plus_trunk_directed": {
+      "homo_top1": 0.5055555555555555,
+      "homo_med_rank": 1.0,
+      "lr_r": 0.5344328973066252,
+      "cabnp_enrichment": 0.0004203781477618945,
+      "cabnp_ci95": [
+        0.0003389199949878177,
+        0.0004973608331526687
+      ],
+      "hcp_all_r": 0.1520613885309252,
+      "hcp_all_ci95": [
+        0.13989357274397665,
+        0.1631292318359723
+      ],
+      "hcp_distance_partial_r": 0.12273123916505033,
+      "hcp_long60_r": 0.09510019242224355
+    },
+    "hybrid_v1_plus_trunk_resolvent": {
+      "homo_top1": 0.49444444444444446,
+      "homo_med_rank": 2.0,
+      "lr_r": 0.680041668696382,
+      "cabnp_enrichment": 0.0005398962337171553,
+      "cabnp_ci95": [
+        0.00044052168978911117,
+        0.0006409099150642451
+      ],
+      "hcp_all_r": 0.14165664656991855,
+      "hcp_all_ci95": [
+        0.12935228521762412,
+        0.1527769138790887
+      ],
+      "hcp_distance_partial_r": 0.11230461108745861,
+      "hcp_long60_r": 0.0832293819782323
+    }
+  },
+  "crossmodal_eeg_to_fmri": {
+    "n_sensors": 19,
+    "n_parcels": 360,
+    "corr_abs_coupling_vs_inv_dist": 0.3820099828920064,
+    "top5_coupled_mean_dist_mm": 48.4162315268618,
+    "random_baseline_mean_dist_mm": 91.39439504145359
+  }
+}

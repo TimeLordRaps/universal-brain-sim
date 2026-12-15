@@ -7,6 +7,13 @@ from .controls import (
     size_only_similarity,
 )
 from .dynamics import ReferenceBrain
+from .encoder import (
+    UniversalBrainEncoder,
+    extract_directed_jacobian,
+    numpy_encoder_forward,
+    probe_crossmodal_coupling,
+    verify_encoder_replay,
+)
 from .extract import (
     extract_brain_operator,
     extract_multiscale_operator,
@@ -21,6 +28,7 @@ from .operator import (
     N_GLASSER_HEMI,
     BrainOperator,
     build_coupling_operator,
+    build_directed_operator,
     centered_cosine_matrix,
     fuse_operators,
     parcel_gram_features,
@@ -56,8 +64,14 @@ __all__ = [
     "ReferenceBrain",
     "SPEC_CORRELATION",
     "SPEC_RELATIVE_ERROR",
+    "UniversalBrainEncoder",
     "build_coupling_operator",
+    "build_directed_operator",
     "centered_cosine_matrix",
+    "extract_directed_jacobian",
+    "numpy_encoder_forward",
+    "probe_crossmodal_coupling",
+    "verify_encoder_replay",
     "evaluate_cabnp_network_modularity",
     "evaluate_hemispheric_connectome_symmetry",
     "evaluate_homotopic_symmetry",

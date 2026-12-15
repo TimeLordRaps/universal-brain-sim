@@ -2,7 +2,7 @@
 
 <h3>Universal Brain Sim: extracting an executable neural dynamics simulator from Meta FAIR's Universal Brain weights</h3>
 
-<p><strong>Zero-SGD simulator extraction for human brain connectomics:</strong> read a 407-region dynamical coupling operator directly out of frozen <code>facebook/universal-brain-base</code> weights with zero SGD, compile it into an exact PyTorch replay module under a fail-closed trace gate, and simulate focal stimulation and virtual lesions — extending the foundation-model simulator-extraction approach of <a href="https://github.com/TimeLordRaps/cellgemma-plus">CellSim</a> and <a href="https://github.com/TimeLordRaps/esmfold2-simulator">ESMFold2 Simulator</a> (building on the broader Program-As-Weights / neural compilation paradigm of RASP, Tracr, and looped transformers).</p>
+<p><strong>Zero-SGD simulator extraction for human brain connectomics:</strong> read a 407-region static connectome operator <em>and</em> the full 12-layer <code>TitanTransformer</code> trunk directly out of frozen <code>facebook/universal-brain-base</code> weights with zero SGD, compile them into exact PyTorch / NumPy replay modules under fail-closed trace gates, and simulate focal stimulation, state-conditioned asymmetric perturbations, cross-modal EEG→fMRI coupling, and virtual lesions — extending the foundation-model simulator-extraction approach of <a href="https://github.com/TimeLordRaps/cellgemma-plus">CellSim</a> and <a href="https://github.com/TimeLordRaps/esmfold2-simulator">ESMFold2 Simulator</a> (building on the broader Program-As-Weights / neural compilation paradigm of RASP, Tracr, and looped transformers).</p>
 
 [![CI](https://github.com/TimeLordRaps/universal-brain-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/TimeLordRaps/universal-brain-sim/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-10b981.svg)](LICENSE)
@@ -120,13 +120,24 @@ Combining the four checkpoint scales (`xtiny` 0.15, `tiny` 0.20, `small` 0.25, `
 
 Full 500-bootstrap CIs and fail-closed trace gates (`linear` `2.15e-16`, `tanh_leaky` `1.14e-16`, `hill_leaky` `5.71e-17`, `hopf` `5.42e-20`) are saved in [`refined_benchmark_results.json`](refined_benchmark_results.json), with pre-extracted operators in [`data/universal_brain_up_ensemble_connectome.npz`](data/universal_brain_up_ensemble_connectome.npz) and [`data/universal_brain_ensemble_connectome.npz`](data/universal_brain_ensemble_connectome.npz).
 
+### v2 General Trunk, State-Conditioned Directed Jacobians & Cross-Modal EEG→fMRI (`src/universal_brain_sim/encoder.py`, `scripts/validate_v2_directed_trunk.py`)
+
+In v1, extracting solely from the symmetric Gram matrix $\hat{G}_i$ of `tokenizers.fmri.input_proj.module.weight` produced a **symmetric, state-independent** 407-region fMRI coupling operator ($A = A^\top$). **v2** adds a standalone pure-NumPy + PyTorch mirror of the full 12-layer `TitanTransformer` trunk (`UniversalBrainEncoder`: 4 register tokens, Pre-RMSNorm `eps=1e-5`, SwiGLU, Fourier 3D spatial + temporal embeddings) verified directly against the frozen `facebook/universal-brain-base` checkpoint on RTX 4090:
+
+- **Full 12-layer encoder trace gate (`verify_encoder_replay`):** **PASS** at `max_rel_err = 3.823e-07`, `corr = 1.00000000` (pure-NumPy vs PyTorch forward pass with `float64` stability fixes in `_RMSNorm` and attention softmax).
+- **State-conditioned asymmetric directed Jacobians (`extract_directed_jacobian`):** Probing parcel responses through the full 12-layer trunk produces a genuinely asymmetric directed coupling operator (`||J - J^T|| / ||J|| = 0.5745`) that shifts across brain states (`vis-rest` divergence `0.3980`, `vis-mot` divergence `0.3980`).
+- **Measured generality boundary (1-D scalar probing vs 64-D bottleneck + hybrid):** Scalar 1-D parcel probing through the trunk loses the 64-D vertex subspace (`HomoTop1 = 0.0%` raw mean-space, `1.1%` `svd1_nospace`), although `svd1_nospace` still yields empirical HCP partial correlation (`+0.0737`) and compiles cleanly into an asymmetric `CompiledBrain` (`rel = 1.128e-16`, `asym = 0.2480`). Combining v1 `up_ensemble` with `svd1_nospace` directed trunk (`hybrid_v1_plus_trunk_directed`) preserves asymmetric directionality (`asym = 0.9532`, gate `1.234e-16`), **50.6% Homo Top-1** (median rank `1.0`), **L–R $r = +0.5344$** (`+0.6800` resolvent), and **HCP-FC $r = +0.1521$** ($r_{\text{partial}} = +0.1227$).
+- **Cross-modal EEG→fMRI probing (`probe_crossmodal_coupling`):** Perturbing standard 19-channel 10–20 EEG inputs and reading out all 360 Glasser cortical parcels through the joint encoder shows statistically localized coupling (`corr(|coup|, 1/d) = +0.3820`; top-5 coupled EEG-to-parcel pairs have mean MNI distance **48.4 mm** vs **91.4 mm** random baseline).
+
+Machine-readable v2 results and pre-extracted asymmetric Jacobian are saved in [`directed_trunk_results.json`](directed_trunk_results.json) and [`data/universal_brain_base_directed_jacobian.npz`](data/universal_brain_base_directed_jacobian.npz). Note on remaining scope limits: exact 64-D vertex-resolved fMRI token replay requires passing all 1,678 vertices per parcel rather than 1-D scalar parcel drives, and arbitrary subject-specific cortical surfaces still require vertex-wise projection into the Glasser-407 / 10–20 sensor layouts.
+
 ---
 
 ## Quickstart
 
 ```bash
 pip install -e ".[dev]"                # CPU-only: spec, CompiledBrain, trace gate, controls
-python -m pytest tests -v              # 37 tests (incl. RK4 Hopf + Space), ~6 s
+python -m pytest tests -v              # 40 tests (incl. v2 encoder, RK4 Hopf & Space), ~50 s
 
 # Run the full CPU validation suite on the extracted 407-region operator (~15 s)
 python scripts/validate_universal_brain.py
