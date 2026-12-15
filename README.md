@@ -4,6 +4,7 @@
 
 <p><strong>Zero-SGD simulator extraction for human brain connectomics:</strong> read a 407-region dynamical coupling operator directly out of frozen <code>facebook/universal-brain-base</code> weights with zero SGD, compile it into an exact PyTorch replay module under a fail-closed trace gate, and simulate focal stimulation and virtual lesions — extending the foundation-model simulator-extraction approach of <a href="https://github.com/TimeLordRaps/cellgemma-plus">CellSim</a> and <a href="https://github.com/TimeLordRaps/esmfold2-simulator">ESMFold2 Simulator</a> (building on the broader Program-As-Weights / neural compilation paradigm of RASP, Tracr, and looped transformers).</p>
 
+[![CI](https://github.com/TimeLordRaps/universal-brain-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/TimeLordRaps/universal-brain-sim/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-10b981.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab?logo=python&logoColor=white)](pyproject.toml)
 [![Base model](https://img.shields.io/badge/Base%20model-facebook%2Funiversal--brain--base-2563eb)](https://huggingface.co/facebook/universal-brain-base)
@@ -125,7 +126,7 @@ Full 500-bootstrap CIs and fail-closed trace gates (`linear` `2.15e-16`, `tanh_l
 
 ```bash
 pip install -e ".[dev]"                # CPU-only: spec, CompiledBrain, trace gate, controls
-python -m pytest tests -v              # 30 tests, ~3 s
+python -m pytest tests -v              # 37 tests (incl. RK4 Hopf + Space), ~6 s
 
 # Run the full CPU validation suite on the extracted 407-region operator (~15 s)
 python scripts/validate_universal_brain.py
@@ -150,7 +151,16 @@ python scripts/extract_connectome.py --model facebook/universal-brain-base --mod
 - **Zero-SGD, Specification-First, Fail-Closed Trace-Gated Simulator Extraction (Tyler Roost):** Rather than hand-writing a symbolic program or training a surrogate, this line of work extracts empirical dynamical operators directly from frozen pretrained scientific foundation model weights with zero gradient updates, compiles them into exact PyTorch replay modules under a fail-closed trace gate against a NumPy specification, and validates them against negative controls and external benchmarks:
   - **[CellSim (`cellgemma-plus`)](https://github.com/TimeLordRaps/cellgemma-plus):** extracts a sparse, spectrally-capped gene regulatory operator from `google/cellgemma-e4b` embeddings and compiles it into an exact trace-gated virtual-cell simulator.
   - **[ESMFold2 Simulator (`esmfold2-simulator`)](https://github.com/TimeLordRaps/esmfold2-simulator):** extracts a pairwise residue energy landscape from `biohub/ESMFold2.1-Fast-Cutoff2025` distogram logits and compiles gradient minimization under a fail-closed trace gate.
-  - **`universal-brain-sim`:** extracts a 407-region human cortical/subcortical connectome operator from `facebook/universal-brain-*` fMRI Gram subspaces and compiles focal-stimulation, virtual-lesion, and Hopf oscillatory dynamics under the same fail-closed trace-gate and negative-control discipline.
+  - **`universal-brain-sim`:** extracts a 407-region human cortical/subcortical connectome operator from `facebook/universal-brain-*` fMRI Gram subspaces and compiles focal-stimulation, virtual-lesion, and Hopf oscillatory dynamics (Euler and RK4 integrators) under the same fail-closed trace-gate and negative-control discipline.
+
+## Zero-SGD Simulator Extraction Family
+
+| Domain | Base Model | GitHub Repo | Hugging Face Model | Live Space |
+|---|---|---|---|---|
+| **Single-Cell GRN (CellSim / CellGemma+)** | `google/cellgemma-e4b` | [`cellgemma-plus`](https://github.com/TimeLordRaps/cellgemma-plus) | [`TimeLordRaps/cellsim`](https://huggingface.co/TimeLordRaps/cellsim) · [`cellgemma-plus`](https://huggingface.co/TimeLordRaps/cellgemma-plus) | [CellGemma+ Studio](https://huggingface.co/spaces/TimeLordRaps/cellgemma-plus) |
+| **Protein Structure (ESM-Sim)** | `biohub/ESMFold2.1-Cutoff2025` | [`esmfold2-simulator`](https://github.com/TimeLordRaps/esmfold2-simulator) | [`TimeLordRaps/esm-sim`](https://huggingface.co/TimeLordRaps/esm-sim) | [ESM-Sim v2 Demo](https://huggingface.co/spaces/TimeLordRaps/esm-sim-demo) |
+| **Materials (MACE-Materials-Sim)** | `mace_mp` (small) | [`mace-materials-sim`](https://github.com/TimeLordRaps/mace-materials-sim) | [`TimeLordRaps/mace-materials-sim`](https://huggingface.co/TimeLordRaps/mace-materials-sim) | [MACE EOS Explorer](https://huggingface.co/spaces/TimeLordRaps/mace-materials-sim-demo) |
+| **Human Connectome (Universal Brain Sim)** | `facebook/universal-brain-*` | [`universal-brain-sim`](https://github.com/TimeLordRaps/universal-brain-sim) | [`TimeLordRaps/universal-brain-sim`](https://huggingface.co/TimeLordRaps/universal-brain-sim) | [3D Connectome Lab](https://huggingface.co/spaces/TimeLordRaps/universal-brain-sim) |
 
 ---
 

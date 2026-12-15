@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Universal Brain Sim: Zero-SGD Connectome Simulator Extracted from Frozen Universal Brain Weights"
+message: "If you use this software or extracted connectome operators, please cite it as below."
+type: software
+authors:
+  - family-names: Roost
+    given-names: Tyler
+repository-code: "https://github.com/TimeLordRaps/universal-brain-sim"
+url: "https://huggingface.co/TimeLordRaps/universal-brain-sim"
+license: Apache-2.0
+keywords:
+  - neuroscience
+  - connectomics
+  - fmri
+  - hopf-oscillator
+  - simulator-extraction
+  - program-as-weights

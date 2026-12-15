@@ -41,6 +41,7 @@ class HopfBrain:
     mu: float = -0.5
     coupling_gain: float = 0.25
     dt: float = 0.005
+    integrator: Literal["euler", "rk4"] = "euler"
 
     def __post_init__(self) -> None:
         op = np.asarray(self.operator, dtype=np.float64)
@@ -71,6 +72,8 @@ class HopfBrain:
             raise ValueError("coupling_gain must be finite and non-negative")
         if not math.isfinite(dt) or dt <= 0.0:
             raise ValueError("dt must be finite and positive")
+        if self.integrator not in ("euler", "rk4"):
+            raise ValueError(f"integrator must be 'euler' or 'rk4', got {self.integrator!r}")
 
         object.__setattr__(self, "operator", op)
         object.__setattr__(self, "freq_hz", f_arr)
@@ -86,8 +89,31 @@ class HopfBrain:
     def omega(self) -> np.ndarray:
         return 2.0 * np.pi * self.freq_hz
 
+    def _rhs(self, z: np.ndarray, u: np.ndarray) -> np.ndarray:
+        x = z[:, 0]
+        y = z[:, 1]
+        r2 = x * x + y * y
+        w = self.omega
+        ax = self.operator @ x
+        ay = self.operator @ y
+        dx = (self.mu - r2) * x - w * y + self.coupling_gain * ax + u[:, 0]
+        dy = (self.mu - r2) * y + w * x + self.coupling_gain * ay + u[:, 1]
+        return np.stack([dx, dy], axis=-1)
+
+    def check_stability(self) -> dict[str, float | bool]:
+        """Compute explicit-integrator linear step-size stability metric."""
+        op_norm = spectral_norm(self.operator)
+        max_rate = abs(self.mu) + float(np.max(self.omega)) + self.coupling_gain * op_norm
+        cfl = self.dt * max_rate
+        return {
+            "cfl": float(cfl),
+            "max_angular_freq_rad_s": float(np.max(self.omega)),
+            "euler_linearly_stable": bool(cfl < 1.0),
+            "rk4_linearly_stable": bool(cfl < 2.78),
+        }
+
     def step(self, state: np.ndarray, drive: np.ndarray) -> np.ndarray:
-        """Advance state ``(N, 2)`` [real, imag] by one Euler-Maruyama/Euler step."""
+        """Advance state ``(N, 2)`` [real, imag] by one step (euler or rk4)."""
         z = np.asarray(state, dtype=np.float64)
         u = np.asarray(drive, dtype=np.float64)
         if z.shape != (self.n_regions, 2):
@@ -95,16 +121,14 @@ class HopfBrain:
         if u.shape != (self.n_regions, 2):
             raise ValueError(f"drive must have shape ({self.n_regions}, 2), got {u.shape}")
 
-        x = z[:, 0]
-        y = z[:, 1]
-        r2 = x * x + y * y
-        w = self.omega
-        ax = self.operator @ x
-        ay = self.operator @ y
-
-        dx = (self.mu - r2) * x - w * y + self.coupling_gain * ax + u[:, 0]
-        dy = (self.mu - r2) * y + w * x + self.coupling_gain * ay + u[:, 1]
-        return np.stack([x + self.dt * dx, y + self.dt * dy], axis=-1)
+        if self.integrator == "euler":
+            return z + self.dt * self._rhs(z, u)
+        dt = self.dt
+        k1 = self._rhs(z, u)
+        k2 = self._rhs(z + 0.5 * dt * k1, u)
+        k3 = self._rhs(z + 0.5 * dt * k2, u)
+        k4 = self._rhs(z + dt * k3, u)
+        return z + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
 
     def trace(
         self,
@@ -148,6 +172,7 @@ class HopfBrain:
             mu=self.mu,
             coupling_gain=self.coupling_gain,
             dt=self.dt,
+            integrator=self.integrator,
         )
 
 
@@ -165,6 +190,7 @@ class CompiledHopfBrain(nn.Module):
         self.mu = float(reference.mu)
         self.coupling_gain = float(reference.coupling_gain)
         self.dt = float(reference.dt)
+        self.integrator = reference.integrator
 
         self.coupling = nn.Linear(
             self.n_regions, self.n_regions, bias=False, device=device, dtype=dtype
@@ -179,7 +205,7 @@ class CompiledHopfBrain(nn.Module):
             torch.as_tensor(reference.omega, dtype=dtype, device=device),
         )
 
-    def step(self, state: torch.Tensor, drive: torch.Tensor) -> torch.Tensor:
+    def _rhs(self, state: torch.Tensor, drive: torch.Tensor) -> torch.Tensor:
         x = state[:, 0]
         y = state[:, 1]
         r2 = x * x + y * y
@@ -187,7 +213,17 @@ class CompiledHopfBrain(nn.Module):
         ay = self.coupling(y)
         dx = (self.mu - r2) * x - self.omega * y + self.coupling_gain * ax + drive[:, 0]
         dy = (self.mu - r2) * y + self.omega * x + self.coupling_gain * ay + drive[:, 1]
-        return torch.stack([x + self.dt * dx, y + self.dt * dy], dim=-1)
+        return torch.stack([dx, dy], dim=-1)
+
+    def step(self, state: torch.Tensor, drive: torch.Tensor) -> torch.Tensor:
+        if self.integrator == "euler":
+            return state + self.dt * self._rhs(state, drive)
+        dt = self.dt
+        k1 = self._rhs(state, drive)
+        k2 = self._rhs(state + 0.5 * dt * k1, drive)
+        k3 = self._rhs(state + 0.5 * dt * k2, drive)
+        k4 = self._rhs(state + dt * k3, drive)
+        return state + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
 
     def forward(
         self,

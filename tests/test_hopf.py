@@ -57,3 +57,34 @@ def test_hopf_oscillatory_impulse_decays_and_propagates() -> None:
     # Contralateral/coupled regions oscillate with nonzero amplitude
     amp_others = np.sqrt(tr[-20:, 1:, 0] ** 2 + tr[-20:, 1:, 1] ** 2).mean()
     assert amp_others > 1e-3
+
+
+def test_hopf_rk4_trace_gate_and_high_freq_stability() -> None:
+    op = _make_hopf(12).operator
+    ref_rk4 = HopfBrain(
+        operator=op, freq_hz=40.0, mu=-0.5, coupling_gain=0.3, dt=0.005, integrator="rk4"
+    )
+    stab = ref_rk4.check_stability()
+    assert stab["euler_linearly_stable"] is False
+    assert stab["rk4_linearly_stable"] is True
+
+    rng = np.random.default_rng(7)
+    probes = [rng.normal(0.0, 0.2, size=(20, 12, 2)) for _ in range(2)]
+    res = verify_hopf_replay(ref_rk4, probes, dtype=torch.float64)
+    assert res["passed"] is True
+    assert res["max_relative_error"] < 1e-12
+    assert res["min_correlation"] > 0.999999999
+
+    # At 40 Hz with dt=0.005, Euler blows up / inflates while RK4 remains bounded
+    ref_euler = HopfBrain(
+        operator=op, freq_hz=40.0, mu=-0.5, coupling_gain=0.3, dt=0.005, integrator="euler"
+    )
+    drive = np.zeros((100, 12, 2))
+    drive[0, 0, 0] = 0.5
+    with np.errstate(over="ignore", invalid="ignore"):
+        tr_euler = ref_euler.trace(drive)
+    tr_rk4 = ref_rk4.trace(drive)
+    amp_euler = np.linalg.norm(tr_euler[-1])
+    amp_rk4 = np.linalg.norm(tr_rk4[-1])
+    assert np.isfinite(amp_rk4) and amp_rk4 < 0.5
+    assert amp_euler > amp_rk4 * 5.0 or not np.isfinite(amp_euler)
